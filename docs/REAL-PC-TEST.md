@@ -630,6 +630,21 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gr. Quill: macros (1 January 2027, round 118)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill F9, 8, Enter on *Record a new macro* | a red *REC* at the top right |
+| 2 | Type your name, Enter, then F9, T and *Heading 1*, then type `Diary` | writing works as always |
+| 3 | Click *REC*, type `diary`, Enter | *Kept* |
+| 4 | T, then Ctrl+D; Esc | the key stands beside the name |
+| 5 | On a new line press Ctrl+D | it all happens again, the heading is a heading |
+| 6 | In Neo DOS `QUILL MACRO SHOW diary` | a readable program with `ADDRESS QUILL` |
+
+The same as a list: 1) begin the record; 2) work; 3) end it; 4) give it a key; 5) play it; 6) look at the program.
+
 ## 4gq. Quill: the writing mode (1 January 2027, round 117)
 
 About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**

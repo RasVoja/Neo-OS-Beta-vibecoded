@@ -630,6 +630,21 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gr. Pero: makroi (1. januar 2027, runda 118)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Peru F9, 8, Enter na *Snimi nov makro* | gore desno crveno *REC* |
+| 2 | Ukucaj svoje ime, Enter, pa F9, L i *Naslov 1*, pa ukucaj `Dnevnik` | piše se kao i inače |
+| 3 | Klikni *REC*, ukucaj `dnevnik`, Enter | *Sačuvano* |
+| 4 | T, pa Ctrl+D; Esc | taster stoji pored imena |
+| 5 | U novom redu pritisni Ctrl+D | sve se ponovi, naslov je naslov |
+| 6 | U Neo DOS-u `QUILL MACRO SHOW dnevnik` | čitljiv program sa `ADDRESS QUILL` |
+
+Isto kao lista: 1) počni snimak; 2) radi; 3) završi; 4) daj taster; 5) pusti; 6) pogledaj program.
+
 ## 4gq. Pero: režim pisanja (1. januar 2027, runda 117)
 
 Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

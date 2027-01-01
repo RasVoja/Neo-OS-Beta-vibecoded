@@ -189,6 +189,13 @@ impl Picker {
         p
     }
 
+    /// The phrases with `name` under the cursor (a macro's).
+    pub fn on(shell: &Shell, name: &str) -> Option<Picker> {
+        let mut p = Picker::phrases(shell, false);
+        p.at = p.found.words[..p.found.n].iter().position(|x| same(x.0.as_str(), name))?;
+        Some(p)
+    }
+
     /// The synonyms of the word at `part` in the text, beside `near`.
     pub fn words(shell: &Shell, word: &str, part: (usize, usize), near: (i32, i32)) -> Option<Picker> {
         let found = synonyms(shell, word);

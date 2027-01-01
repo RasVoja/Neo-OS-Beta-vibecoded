@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 20] = [
+const GUIDE: [Pair; 21] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -101,12 +101,16 @@ const GUIDE: [Pair; 20] = [
         "Writing mode (F11, or F9 then 7): the page over the whole screen, the line you write stays in the middle, the other paragraphs fade, and notifications wait. At the bottom are the typewriter sound, the paper, the fading and the words of today; a click changes each. F11 or Esc brings the window back.",
     ),
     (
+        "Makro (F9 pa 8): Enter na Snimi nov makro, pa radi šta inače radiš; dugme REC ili opet F9 i 8 završava i pita za ime. Enter na imenu ga pušta, T mu daje taster. Pamte se tasteri i ono što izabereš u listama, a mesto koje klikneš mišem ne: po tekstu idi strelicama.",
+        "A macro (F9 then 8): Enter on Record a new macro, then do what you do; the REC button or F9 and 8 again ends it and asks for a name. Enter on a name plays it, T gives it a key. Keys and what you pick in lists are kept, but not the place you click with the mouse: move in the text with the arrows.",
+    ),
+    (
         "Brzo pisanje bez imena: PERO PIŠI <tekst> čuva u DH0:Documents/ sa imenom iz prvog reda.",
         "Quick writing without a name: QUILL WRITE <text> keeps it in DH0:Documents/, named from the first line.",
     ),
 ];
 
-const REFERENCE: [Pair; 49] = [
+const REFERENCE: [Pair; 50] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -157,6 +161,10 @@ const REFERENCE: [Pair; 49] = [
     (
         "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   fraze (;;tel)",
         "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   phrases (;;tel)",
+    ),
+    (
+        "QUILL MACRO LIST|SHOW, PLAY ime fajl, KEY ime ctrl+m; ADDRESS QUILL \"bold\"",
+        "QUILL MACRO LIST|SHOW, PLAY name file, KEY name ctrl+m; ADDRESS QUILL \"bold\"",
     ),
     (
         "QUILL WRITE MODE <fajl>, ON|OFF, SOUND ON, PAPER NIGHT, GOAL 500",

@@ -286,12 +286,12 @@ impl Text<'_> {
         let mut same = true;
         let (first, tail) = (b.outer.0, self.n - e.min(self.n));
         blocks(self.text(), self.kind, &mut |q| {
-            if q.outer.0 >= first && q.outer.0 <= e && q.what != What::Empty {
+            if q.outer.0 >= first && q.outer.0 <= e && (q.what != What::Empty || q.outer.0 == first) {
                 same &= q.what == what;
             }
         });
         if !same {
-            self.set_blocks(s, e, what);
+            self.set_blocks_to(s, e, what);
         }
         let named = matches!(st, Style::Title | Style::Note).then_some(st);
         let e = self.n.saturating_sub(tail).max(first);

@@ -1477,6 +1477,14 @@ rm -rf "$takes" "$tone"
 mv "$kept" "$rwdisk"
 diskfile=$olddiskfile
 diskopt=$olddiskopt
+# A macro's commands (step 1666): typed, and a style from the list.
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "basic address quill \"type ab\": address quill \"style quote\"\\rquill open ram:m.md page\\r{sleep 2}{sendkey esc}{sleep 1}type ram:m.md\\rendcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "Quill's macro: exit status $status, expected 33"
+expect "^> ab"
 
 # PRODUCTION 885, 886, 888 (round 91): a song made, changed, written out as
 # MIDI and WAV and read back, without the window; then the demo plays.

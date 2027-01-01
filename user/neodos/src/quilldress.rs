@@ -366,6 +366,12 @@ impl Panel {
         }
     }
 
+    /// As if typed into the list: a size, or a colour as #c00020.
+    pub fn write(&mut self, t: &str) {
+        self.typed = Txt::new();
+        self.typed.push(t);
+    }
+
     /// A letter, Enter, Tab or Backspace; Esc is the window's.
     pub fn key(&mut self, b: u8) -> Answer {
         let enter = matches!(b, b'\r' | b'\n');
@@ -382,7 +388,7 @@ impl Panel {
                 return Answer::Stay;
             }
             if let Kind::Words(k) = self.field[self.sel].kind {
-                return self.write(k, b);
+                return self.write_words(k, b);
             }
         }
         match b {
@@ -432,7 +438,7 @@ impl Panel {
         }
     }
 
-    fn write(&mut self, k: usize, b: u8) -> Answer {
+    fn write_words(&mut self, k: usize, b: u8) -> Answer {
         match b {
             0x08 | 0x7F => cut(&mut self.words[k]),
             0x15 => self.words[k] = Txt::new(),

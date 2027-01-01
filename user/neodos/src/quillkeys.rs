@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 58] = [
+const ACTS: [Act; 59] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -94,6 +94,7 @@ const ACTS: [Act; 58] = [
     Act("phrase", "Fraze", "Phrases", b"\x1b{Y"),
     Act("synonyms", "Sinonimi reči", "Synonyms of the word", b"\x1b{S"),
     Act("writing", "Režim pisanja", "Writing mode", b"\x1bOZ"),
+    Act("macro", "Makroi", "Macros", b"\x1b{M"),
     Act("commands", "Komandna linija", "The command line", b"\x1bOX"),
     Act("deleteleft", "Briši slovo levo", "Delete the letter before", b"\x08"),
     Act("deleteright", "Briši slovo desno", "Delete the letter after", b"\x1b[3~"),
@@ -111,6 +112,20 @@ fn bytes(name: &str) -> &'static [u8] {
         "prompts" => PROMPTS,
         _ => ACTS.iter().find(|a| a.0 == name).map_or(b"", |a| a.3),
     }
+}
+
+impl Stroke {
+    pub const NONE: Stroke = Stroke(0, 0);
+}
+
+/// The bytes of an action, for macros (step 1666); empty when unknown.
+pub fn action(name: &str) -> &'static [u8] {
+    ACTS.iter().find(|a| a.0.eq_ignore_ascii_case(name)).map_or(b"", |a| a.3)
+}
+
+/// The action of these bytes, or nothing.
+pub fn action_of(keys: &[u8]) -> &'static str {
+    ACTS.iter().find(|a| a.3 == keys).map_or("", |a| a.0)
 }
 
 type Map = &'static [(u8, u8, &'static str)];
@@ -215,7 +230,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 28] = [
+const COMMANDS: [Command; 29] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -291,6 +306,11 @@ const COMMANDS: [Command; 28] = [
         ('7', "7 writing", "the page on the whole screen, the line in the middle (F11)"),
         "writing",
     ),
+    (
+        ('8', "8 makro", "snimi šta radiš, pa pusti opet jednim tasterom"),
+        ('8', "8 macro", "record what you do, play it again with one key"),
+        "macro",
+    ),
     (('?', "? pomoć", "tasteri u prozoru"), ('?', "? help", "the keys, in the window"), "help"),
 ];
 
@@ -343,7 +363,7 @@ fn set_named(word: &str) -> Option<usize> {
     (0..4).find(|&k| word.eq_ignore_ascii_case(SETS[k].0) || also(k))
 }
 
-fn name(s: Stroke) -> Txt {
+pub fn name(s: Stroke) -> Txt {
     let mut t = Txt::new();
     for (bit, word) in [(CTRL, "Ctrl+"), (ALT, "Alt+"), (SHIFT, "Shift+")] {
         if s.0 & bit != 0 {
@@ -362,7 +382,7 @@ fn name(s: Stroke) -> Txt {
     t
 }
 
-fn parse(s: &str) -> Option<Stroke> {
+pub fn parse(s: &str) -> Option<Stroke> {
     let mut held = 0;
     let mut key = None;
     for w in s.split('+').map(str::trim) {
@@ -786,7 +806,7 @@ fn first(at: usize) -> usize {
 
 /// The key `b` ends, after `esc` of the window's own counting: 0 alone, 2
 /// after ESC [, 3 after ESC O.
-fn stroke(esc: u8, b: u8) -> Option<Stroke> {
+pub fn stroke(esc: u8, b: u8) -> Option<Stroke> {
     let m = neo_gfx::modifiers() as u8 & 7;
     match (esc, b) {
         (0, 0x08 | 0x7F) if m & CTRL == 0 && m & ALT != 0 => Some(Stroke(m, BACK)),
@@ -799,7 +819,7 @@ fn stroke(esc: u8, b: u8) -> Option<Stroke> {
 }
 
 /// As `name`, but the same in both languages: for the file.
-fn file_name(s: Stroke) -> Txt {
+pub fn file_name(s: Stroke) -> Txt {
     match s.1 {
         LEFT | RIGHT => {
             let mut t = name(Stroke(s.0, b'q'));

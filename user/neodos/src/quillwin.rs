@@ -28,6 +28,7 @@ use crate::quillcodes::Reveal;
 use crate::quilldress::{self, Answer, Panel};
 use crate::quillfix::Fixer;
 use crate::quillkeys::{Did, Keys};
+use crate::quillmacro::{self, Ear, Macros};
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
 use crate::quillphrase::{self, Got, Picker};
@@ -480,6 +481,18 @@ fn phrase_typed(doc: &mut Doc, page: &mut Page, shell: &Shell, c: char) -> bool 
     doc.at = (doc.at + long).min(doc.n);
     doc.step();
     true
+}
+
+/// Runs a macro's program; what it asked for is done next.
+fn play(shell: &mut Shell, name: &str) -> &'static str {
+    if quillmacro::records() {
+        return tr_static("Prvo završi snimanje (F9 pa 8).", "End the recording first (F9 then 8).");
+    }
+    if quillmacro::run(shell, name) {
+        ""
+    } else {
+        tr_static("Tog makroa nema.", "There is no such macro.")
+    }
 }
 
 /// Step 1665: the writing mode, and how the window was before it.
@@ -1351,6 +1364,10 @@ fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
 
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
 pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
+    if quillmacro::runs() {
+        println!("{}", tr("Makro već ima prozor Pera.", "The macro already has Quill's window."));
+        return;
+    }
     crate::drawer::close_window();
     let Ok(win) = Window::open_sized("Quill", 640, 400, LARGEST.0, LARGEST.1) else {
         println!("{}", tr("PERO OTVORI treba radni sto.", "QUILL OPEN needs the desk."));
@@ -1568,6 +1585,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     if quillwrite::begins() {
         ctx.feed(b"\x1bOZ");
     }
+    // Step 1666: macros, recorded from the keys that reach the text and
+    // played a step a turn.
+    let mut macros = Macros::new(shell);
+    let mut ear = Ear::new();
     let mut again = keys.asks;
     'run: loop {
         let mut redraw = core::mem::take(&mut again);
@@ -1584,6 +1605,37 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             }
             Some(crate::assist::Want::Again) => {
                 crate::assist::beside(shell, file, &doc.b[..doc.n]);
+            }
+            _ => {}
+        }
+        let mut lent = 0u64;
+        match quillmacro::next() {
+            Some(quillmacro::Step::Keys(b, n, held)) => {
+                lent = held as u64;
+                ctx.feed(&b[..n]);
+            }
+            Some(quillmacro::Step::List(c, word, say)) => {
+                let sel = range(anchor, doc.at);
+                let p = crate::quilldo::open(&page, &doc, Env { shell: &*shell, folder }, c, sel);
+                panel = p.and_then(|mut p| quillmacro::set(&mut p, &word, &say).then_some(p));
+                if panel.is_some() {
+                    ctx.feed(b"\r");
+                } else {
+                    quillmacro::stop();
+                    count_note = neo_rt::lang::Txt::new();
+                    note = tr_static("Makro je stao: toga ovde nema.", "The macro stopped: that is not here.");
+                    redraw = true;
+                }
+            }
+            Some(quillmacro::Step::Phrase(name)) => {
+                picker = Picker::on(shell, name.as_str());
+                if picker.is_some() {
+                    ctx.feed(b"\r");
+                }
+            }
+            Some(quillmacro::Step::Open(t)) if t.as_str() != file => {
+                next = Some(t);
+                break 'run;
             }
             _ => {}
         }
@@ -1617,6 +1669,28 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 redraw = true;
                 continue;
             }
+            if macros.window.is_some() {
+                // Step 1666: the list of macros.
+                let did = match e {
+                    Event::Quit => break 'run,
+                    Event::Key(b) => macros.key(shell, b),
+                    Event::Click { x, y, .. } => macros.click(shell, x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => {
+                        macros.wheel(s as i32);
+                        quillmacro::Did::Stay
+                    }
+                    _ => quillmacro::Did::Stay,
+                };
+                if let quillmacro::Did::Play(name) = did {
+                    macros.window = None;
+                    note = play(shell, name.as_str());
+                } else if quillmacro::records() && macros.window.is_none() {
+                    note = tr_static("Snimam; F9 pa 8 završava.", "Recording; F9 then 8 ends it.");
+                }
+                ear.forget();
+                redraw = true;
+                continue;
+            }
             if let Some(p) = picker.as_mut() {
                 // Step 1664: a list of phrases or of synonyms.
                 redraw = true;
@@ -1643,6 +1717,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         (anchor, last_kind, typed_since) = (None, 0, true);
                     }
                     Got::Phrase(name) => {
+                        quillmacro::phrase(name.as_str());
                         let mut b = [0u8; quillphrase::MAX + 64];
                         if let Some(t) = quillphrase::text(shell, name.as_str(), &mut b) {
                             doc.step();
@@ -1708,6 +1783,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         typed_since = true;
                     }
                     last_kind = 0;
+                    quillmacro::picked(&p, k);
                     let sel = range(anchor, doc.at);
                     let env = Env { shell: &*shell, folder };
                     match crate::quilldo::panel(&mut page, &mut doc, env, &p, k, sel) {
@@ -1754,19 +1830,28 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     // Step 1662: a key of the chosen set, or the person's own.
                     let writing = !finding && !exporting && !picking && !help;
                     if writing && !ctx.fed && page.ask.is_none() && outline.is_none() && manual.is_none() {
+                        if let Some(name) = macros.of(esc, b) {
+                            esc = 0;
+                            ear.forget();
+                            note = play(shell, name.as_str());
+                            continue;
+                        }
                         if let Some(k) = keys.take(esc, b) {
                             esc = 0;
+                            ear.forget();
                             ctx.feed(k);
                             continue;
                         }
                     }
+                    let held = if ctx.fed { lent } else { neo_gfx::modifiers() };
+                    ear.hear(b, held);
                     typed_since = true;
                     page.follow = true;
                     if esc == 0 {
                         note = "";
                         count_note = neo_rt::lang::Txt::new();
                     }
-                    let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
+                    let shift = held & neo_keys::SHIFT != 0;
                     if exporting && esc == 0 {
                         // Esc is waited for below: arrows begin with it too.
                         exporting = b == 0x1B;
@@ -2025,6 +2110,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 );
                             }
                         }
+                        (7, b'M') => {
+                            let said = macros.open(shell);
+                            note = if said.is_empty() { note } else { said };
+                        }
                         (7, b'L') => keys.window = Some((0, false)),
                         (7, b'P') => {
                             keys.switch_prompts();
@@ -2060,6 +2149,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 page.place.step(c == b'r');
                             } else {
                                 panel = crate::quilldo::open(&page, &doc, env, c, sel);
+                                if panel.is_some() {
+                                    quillmacro::opened(c);
+                                }
                             }
                         }
                         (7, _) => {}
@@ -2205,7 +2297,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             } else {
                                 anchor = None;
                             }
-                            let ctrl = neo_gfx::modifiers() & neo_keys::CTRL != 0;
+                            let ctrl = held & neo_keys::CTRL != 0;
                             match k {
                                 // Ctrl+Home and Ctrl+End: the whole text.
                                 b'H' | b'F' if ctrl => {
@@ -2343,7 +2435,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             anchor = still(&mut doc, sel, was);
                             last_kind = 0;
                         }
-                        (_, b'\t') if styled && neo_gfx::modifiers() & neo_keys::CTRL != 0 => {
+                        (_, b'\t') if styled && held & neo_keys::CTRL != 0 => {
                             // Ctrl+I comes as Tab with Ctrl held.
                             doc.step();
                             let sel = range(anchor, doc.at);
@@ -2489,6 +2581,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     esc = 0;
                 }
                 Event::Click { x, y, .. } if exporting => ctx.feed(export_hit(x, y)),
+                Event::Click { x, y, .. } if quillmacro::on_sign(x, y) => ctx.feed(b"\x1b{M"),
                 Event::Click { x, y, buttons } if quillwrite::on() && buttons & 1 != 0 && y >= h() - LH - 6 => {
                     // Step 1665: the quiet row.
                     if quillwrite::click(x, quiet.words(big.tally(doc.text())[0])) {
@@ -2687,6 +2780,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         if keys.open() && keys.escape() || fixer.window.is_some() && fixer.escape() {
             redraw = true;
         }
+        if macros.escape() {
+            redraw = true;
+        }
         if picker.as_mut().is_some_and(Picker::escape) {
             (picker, redraw) = (None, true);
         }
@@ -2703,6 +2799,19 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         if ctx.settle() {
             redraw = true;
+        }
+        if esc == 1
+            && (exporting
+                || picking
+                || finding
+                || help
+                || outline.is_some()
+                || page.ask.is_some()
+                || page.strip.is_some()
+                || page.codes.focus
+                || quiet.before.is_some())
+        {
+            ear.alone();
         }
         if esc == 1 && panel.is_some() {
             panel = None;
@@ -2817,6 +2926,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 p.draw(&win.canvas, &Set::of(&doc, kind, shell, folder));
             }
             keys.draw(&win.canvas);
+            macros.draw(&win.canvas);
             fixer.draw(&win.canvas);
             if let Some(p) = &picker {
                 p.draw(&win.canvas);

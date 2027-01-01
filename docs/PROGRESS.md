@@ -4440,6 +4440,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 118 of 1 January 2027: macros in Quill (1666)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1666 | F9 then 8: record what you do, give it a name and a key, play it again. A red *REC* shows that it records | `QUILL MACRO LIST\|SHOW\|PLAY\|RECORD\|KEY\|DELETE\|DO`, programs in `DH0:Macros/`, keys in `DH0:Macros/keys.txt`, Neo BASIC `ADDRESS QUILL "bold"` |
+
+- A macro is a Neo BASIC program with one `ADDRESS QUILL` a step. What was picked in a list is kept by its name (`font Inter`, `style Heading 1`), not by the arrows pressed.
+- `ADDRESS` is ARexx's word; Quill is the first port. The commands wait in line and the window does them through the keys and lists a person uses.
+- Found and fixed: a style picked on an empty line (Enter, then *Heading 1*, then typing) was lost.
+- Found and fixed: the Neo BASIC machine was built with 96 KB of stack, so a program inside Quill's window ended Quill; the compiler makes it now.
+- Not recorded: the place clicked with the mouse, synonyms, *Open* and *Save as*.
+- Checked: host tests, the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4gr).
+- About 160 h (1 person-month). Running total about 356.1 person-months, 6.66 % of 5 350.
+
 ## Round 117 of 1 January 2027: Quill's writing mode (1665)
 
 | Step | End user | Power user |

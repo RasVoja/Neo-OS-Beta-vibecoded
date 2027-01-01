@@ -225,6 +225,11 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     } else if is("fix", "ispravljac") {
         // Step 1663.
         crate::quillfix::dos(shell, rest);
+    } else if is("macro", "makro") {
+        // Step 1666.
+        if let Some(file) = crate::quillmacro::dos(shell, rest) {
+            crate::quillwin::open(shell, file, None);
+        }
     } else if is("phrase", "fraza") || is("phrases", "fraze") {
         // Step 1664.
         crate::quillphrase::dos(shell, rest);

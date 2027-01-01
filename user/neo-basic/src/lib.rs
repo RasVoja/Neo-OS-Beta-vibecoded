@@ -34,6 +34,12 @@ pub trait Host {
     fn dos(&mut self, command: &str) -> i64;
     /// `LUX "…"`: calls a program's action.
     fn lux(&mut self, words: &str) -> i64;
+    /// `ADDRESS QUILL "…"` (step 1666): a command for a program's port. 0,
+    /// negative when no such port is known, positive when the program does
+    /// not take the command.
+    fn address(&mut self, _port: &str, _words: &str) -> i64 {
+        -1
+    }
     /// Step 261: the local wall clock, seconds since 1 January 1970 (the
     /// user's time zone already added), for `DATE`, `DATE$`, `DAY$` and
     /// `TIME$`. 0 when the program carrying Neo BASIC has no clock.
@@ -213,6 +219,14 @@ impl Error {
                 "Broj i tekst su pomešani. Tekst ide u promenljive sa $ na kraju (ime$).",
                 "A number and a text are mixed up. Texts go in variables ending in $ (name$).",
             ),
+            "no such port" => (
+                "ADDRESS šalje naredbu programu koji je zna: za sada ADDRESS QUILL \"bold\".",
+                "ADDRESS sends a command to a program that takes them: ADDRESS QUILL \"bold\" for now.",
+            ),
+            "the program refused it" => (
+                "Program ne zna tu naredbu, ili ih već previše čeka. Snimi makro u Peru i pogledaj kako se pišu.",
+                "The program does not know that command, or too many wait. Record a macro in Quill to see how they look.",
+            ),
             "division by zero" => (
                 "Deliš nulom. Proveri pre deljenja: IF b <> 0 THEN ...",
                 "You divide by zero. Check first: IF b <> 0 THEN ...",
@@ -252,6 +266,8 @@ impl Error {
     pub fn serbian(&self) -> &'static str {
         match self.what {
             "syntax error" => "greška u pisanju",
+            "no such port" => "nema tog priključka",
+            "the program refused it" => "program to nije prihvatio",
             "type mismatch" => "broj i tekst se ne slažu",
             "division by zero" => "deljenje nulom",
             "no such line" => "nema tog reda",
@@ -931,6 +947,22 @@ impl<'p> Basic<'p> {
         }
         if let Some(q) = self.kw(p, end, "NOTIFY") {
             return self.notify(host, q, end).map(Flow::Next);
+        }
+        // Step 1666: ARexx's word. Without a name after it, and a text
+        // after that, `address` stays free for a variable.
+        if let Some(q) = self.kw(p, end, "ADDRESS").map(|q| self.ws(q, end)) {
+            let n = self.src[q..end].iter().take_while(|b| b.is_ascii_alphabetic()).count();
+            let after = self.ws(q + n, end);
+            if n > 0 && after > q + n {
+                let (v, p) = self.expr(host, after, end)?;
+                let Val::Str(t) = v else { return Err("type mismatch") };
+                let port = core::str::from_utf8(&self.src[q..q + n]).unwrap_or("");
+                return match host.address(port, t.as_str()) {
+                    0 => Ok(Flow::Next(p)),
+                    k if k < 0 => Err("no such port"),
+                    _ => Err("the program refused it"),
+                };
+            }
         }
         if let Some(p) = self.kw(p, end, "LUX") {
             let (v, p) = self.expr(host, p, end)?;
@@ -3563,7 +3595,7 @@ fn num(v: Val) -> R<i64> {
 }
 
 /// Step 259: the error numbers (as ERR gives them) and their words.
-const ERRORS: [(&str, i64); 25] = [
+const ERRORS: [(&str, i64); 27] = [
     ("syntax error", 1),
     ("type mismatch", 2),
     ("division by zero", 3),
@@ -3589,6 +3621,8 @@ const ERRORS: [(&str, i64); 25] = [
     ("out of DATA", 23),
     ("out of range", 24),
     ("out of memory", 25),
+    ("no such port", 26),
+    ("the program refused it", 27),
 ];
 
 /// Step 260: a Host's FILE_* code as an error.
@@ -3641,6 +3675,9 @@ impl Host for FileOut<'_> {
     fn lux(&mut self, words: &str) -> i64 {
         self.host.lux(words)
     }
+    fn address(&mut self, port: &str, words: &str) -> i64 {
+        self.host.address(port, words)
+    }
     fn now(&mut self) -> u64 {
         self.host.now()
     }
@@ -3671,7 +3708,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 86] = [
+const WORDS: [&str; 87] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3753,6 +3790,7 @@ const WORDS: [&str; 86] = [
     "QUILLKEYS",
     "QUILLFIX",
     "QUILLWRITE",
+    "ADDRESS",
     "ZVUKIGRE",
     "CHANNELS",
     "BGET",

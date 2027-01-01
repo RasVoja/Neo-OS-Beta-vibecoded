@@ -176,6 +176,7 @@ mod quillfix;
 mod quillfont;
 mod quillhelp;
 mod quillkeys;
+mod quillmacro;
 mod quillnow;
 mod quillout;
 mod quillpage;
