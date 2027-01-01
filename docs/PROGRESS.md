@@ -4440,6 +4440,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 115 of 1 January 2027: Quill corrects as you type (1663)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1663 | While you type: quotes of the language („a“, “a”), dashes, three dots, ©, ®, ™ and the arrow, a capital after a full stop, common slips; a note says what changed and Ctrl+U takes back only that. F9 then I: each rule on or off, pairs of your own | `QUILL FIX ON\|OFF\|LIST\|ADD\|REMOVE\|TRY`, `QUILL FIX DASHES OFF`, `QUOTES SR\|EN`, Neo BASIC `QUILLFIX 0`, Prefs, `DH0:quillfix.txt`, `ENVARC:quillfix`, `quillrules`, `quillquotes` |
+
+- The rules are in `neo_page::quick`, without the window, so other fields can use them. The slips are those of `SPELL`.
+- No capital after short forms (npr., dr., e.g.), single letters and numbers; inches (`24"`) stay; code is left alone.
+- The screen fonts got “ ‘ ’ ® ™ →.
+- *My words* (905) is a 1.1 step; until then the own pairs are Quill's alone.
+- Checked: `neo-page` tests, the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4go).
+- About 160 h (1 person-month). Running total about 353.1 person-months, 6.60 % of 5 350.
+
 ## Round 114 of 1 January 2027: Quill's command line and keys as in other programs (1662)
 
 | Step | End user | Power user |

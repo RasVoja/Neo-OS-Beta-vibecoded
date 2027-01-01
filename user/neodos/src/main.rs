@@ -172,6 +172,7 @@ mod quillcmd;
 mod quillcodes;
 mod quilldo;
 mod quilldress;
+mod quillfix;
 mod quillfont;
 mod quillhelp;
 mod quillkeys;

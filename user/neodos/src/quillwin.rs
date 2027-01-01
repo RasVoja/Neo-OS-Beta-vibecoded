@@ -26,6 +26,7 @@
 use crate::quillbig::{Big, MAX};
 use crate::quillcodes::Reveal;
 use crate::quilldress::{self, Answer, Panel};
+use crate::quillfix::Fixer;
 use crate::quillkeys::{Did, Keys};
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
@@ -1475,6 +1476,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut tapped = (0u64, 0i32, 0i32);
     // Step 1662: the command line and the key sets.
     let mut keys = Keys::new(shell);
+    // Step 1663: quick correct.
+    let mut fixer = Fixer::new(shell);
     // Step 1661: Enter on a code; it is done when the events are read.
     let mut change_code = false;
     // Whether the document came with fonts and colours (step 1600): a note
@@ -1525,6 +1528,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 };
                 if let Did::Type(b) = did {
                     ctx.feed(b);
+                }
+                redraw = true;
+                continue;
+            }
+            if fixer.window.is_some() {
+                // Step 1663: the window of quick correct.
+                match e {
+                    Event::Quit => break 'run,
+                    Event::Key(b) => fixer.key(shell, b),
+                    Event::Click { x, y, .. } => fixer.click(shell, x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => fixer.wheel(s as i32),
+                    _ => {}
                 }
                 redraw = true;
                 continue;
@@ -1853,6 +1868,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             continue;
                         }
                         (3, b'X') => keys.menu = Some(0),
+                        (7, b'X') => fixer.window = Some(0),
                         (7, b'L') => keys.window = Some((0, false)),
                         (7, b'P') => {
                             keys.switch_prompts();
@@ -2258,6 +2274,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 false
                             };
                             anchor = None;
+                            // The letter that is whole now (step 1663).
+                            let mut whole = (c.is_ascii_graphic() || c == b' ').then_some(c as char);
+                            if page.on && matches!(c, b'\r' | b'\n') {
+                                if let Some(t) = fixer.typed(&mut doc, &page, '\n', keys.shown("undo")) {
+                                    count_note = t;
+                                }
+                            }
                             match c {
                                 0x08 | 0x7F if !had_sel && page.on => page.backspace(&mut doc),
                                 0x08 | 0x7F if !had_sel => doc.backspace(),
@@ -2282,6 +2305,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                         _ => 1,
                                     };
                                     if have == need {
+                                        whole = core::str::from_utf8(&utf[..have]).ok().and_then(|t| t.chars().next());
                                         if page.on {
                                             page.letter(&mut doc, &utf[..have]);
                                         } else {
@@ -2292,6 +2316,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 }
                                 c if page.on => page.letter(&mut doc, &[c]),
                                 c => doc.insert(&[c]),
+                            }
+                            if let Some(c) = whole.filter(|_| page.on) {
+                                if let Some(t) = fixer.typed(&mut doc, &page, c, keys.shown("undo")) {
+                                    count_note = t;
+                                    last_kind = 0;
+                                }
                             }
                         }
                         _ => {}
@@ -2486,7 +2516,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 _ => {}
             }
         }
-        if keys.open() && keys.escape() {
+        if keys.open() && keys.escape() || fixer.window.is_some() && fixer.escape() {
             redraw = true;
         }
         if core::mem::take(&mut change_code) {
@@ -2593,6 +2623,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 p.draw(&win.canvas, &Set::of(&doc, kind, shell, folder));
             }
             keys.draw(&win.canvas);
+            fixer.draw(&win.canvas);
             if ctx.at.is_some() {
                 let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                 ctx.draw(win, &entries, &MENU_COLORS);

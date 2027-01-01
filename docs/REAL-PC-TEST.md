@@ -630,6 +630,21 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4go. Quill: quick correct (1 January 2027, round 115)
+
+About 5 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open a document and type `He said "hi" -- ok...` and a space | curly quotes, a dash, three dots; a note at the bottom says what changed |
+| 2 | Type `teh`, a space, then Ctrl+U | *the*, and after Ctrl+U *teh* again |
+| 3 | Type `End. then` | *End. Then* |
+| 4 | F9, I; click *Dashes*; × ; type `a -- b` | the two hyphens stay |
+| 5 | F9, I; type `omw on my way`, Enter; Esc; type `omw` and a space | *on my way* |
+| 6 | Prefs › Language and keyboard › *Quill: quick correct* › Off, open Quill again | nothing is corrected |
+
+The same as a list: 1) quotes, dash, dots; 2) undo one correction; 3) the capital; 4) a rule off; 5) a pair of your own; 6) Prefs.
+
 ## 4gn. Quill: the command line and your keys (1 January 2027, round 114)
 
 About 10 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**

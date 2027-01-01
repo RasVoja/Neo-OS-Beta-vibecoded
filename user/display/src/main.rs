@@ -5959,6 +5959,13 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             82,
             &["quill keys neo", "quill keys word", "quill keys wp", "quill keys ql"],
         ),
+        // Step 1663.
+        Ctl::Drop(
+            ("Pero: brzi ispravljač", "Quill: quick correct"),
+            &[("Isključen", "Off"), ("Uključen", "On")],
+            83,
+            &["quill fix off", "quill fix on"],
+        ),
     ],
     &[
         Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
@@ -6368,6 +6375,7 @@ fn prefs_now(id: u8) -> Option<u64> {
         }),
         35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL.load(Ordering::Relaxed) & 15),
+        83 => Some(QUILL.load(Ordering::Relaxed) >> 20 & 1),
         82 => Some(QUILL.load(Ordering::Relaxed) >> 16 & 3),
         81 => Some(QUILL.load(Ordering::Relaxed) >> 12 & 1),
         44 | 45 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 43) * 4) & 15),

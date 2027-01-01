@@ -1219,6 +1219,8 @@ quill save s.odt as docx
 quill save s.docx as md t.md
 type t.md
 quill export s.docx pdf
+quill fix add omw on my way
+quill fix try "omw -- ok"
 endcli
 '
 boot "neo.shell"
@@ -1229,6 +1231,8 @@ expect "^header: Neo |  | {page}"
 expect "^style.normal: .*font=\"Open Sans\" size=13"
 expect "^style.h1: .*size=22 color=#2040a0"
 expect "^Quill, export: s.docx → s.pdf (PDF, 3 pages"
+# Quick correct (step 1663).
+expect "^on my way – ok"
 input='cd dh0:
 quill print s.docx pages 1 to s.pcl
 quill save s.odt as template skola

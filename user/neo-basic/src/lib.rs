@@ -869,6 +869,7 @@ impl<'p> Basic<'p> {
             "QUILLSTATS",
             "QUILLCODES",
             "QUILLKEYS",
+            "QUILLFIX",
         ] {
             if let Some(q) = self.kw(p, end, word) {
                 let q = self.ws(q, end);
@@ -3659,7 +3660,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 84] = [
+const WORDS: [&str; 85] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3739,6 +3740,7 @@ const WORDS: [&str; 84] = [
     "QUILLSTATS",
     "QUILLCODES",
     "QUILLKEYS",
+    "QUILLFIX",
     "ZVUKIGRE",
     "CHANNELS",
     "BGET",

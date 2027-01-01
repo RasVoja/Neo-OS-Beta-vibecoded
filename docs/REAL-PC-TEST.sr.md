@@ -630,6 +630,21 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4go. Pero: brzi ispravljač (1. januar 2027, runda 115)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori dokument i ukucaj `Kaže "zdravo" -- dobro...` i razmak | srpski navodnici, crta, tri tačke; poruka na dnu kaže šta je promenjeno |
+| 2 | Ukucaj `nebi`, razmak, pa Ctrl+U | *ne bi*, a posle Ctrl+U opet *nebi* |
+| 3 | Ukucaj `Kraj. onda` | *Kraj. Onda* |
+| 4 | F9, U; klikni *Crte*; × ; ukucaj `a -- b` | dve crtice ostaju |
+| 5 | F9, U; ukucaj `npm na primer`, Enter; Esc; ukucaj `npm` i razmak | *na primer* |
+| 6 | Prefs › Jezik i tastatura › *Pero: brzi ispravljač* › Isključen, otvori Pero ponovo | ništa se ne ispravlja |
+
+Isto kao lista: 1) navodnici, crta, tačke; 2) poništi jednu ispravku; 3) veliko slovo; 4) isključi pravilo; 5) svoj par; 6) Prefs.
+
 ## 4gn. Pero: komandna linija i tvoji tasteri (1. januar 2027, runda 114)
 
 Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

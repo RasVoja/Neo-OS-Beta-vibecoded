@@ -20,7 +20,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 CYRILLIC = "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШЅабвгдђежзијклљмнњопрстћуфхцчџшѕ"
-CHARS = "".join(chr(c) for c in range(32, 127)) + "čćžšđČĆŽŠĐ·" + CYRILLIC + "›…–"
+CHARS = "".join(chr(c) for c in range(32, 127)) + "čćžšđČĆŽŠĐ·" + CYRILLIC + "›…–„”—€№°×©“‘’®™→"
 BASELINE = 12  # the baseline row inside the 16-row cell
 INK = 100      # threshold for a set pixel
 SQUEEZE = 120  # threshold after squeezing a wide letter

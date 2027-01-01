@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 54] = [
+const ACTS: [Act; 55] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -90,6 +90,7 @@ const ACTS: [Act; 54] = [
     Act("codes", "Oznake ispod strane", "Codes under the page", b"\x1b{K"),
     Act("words", "Brojanje i svojstva", "Counting and properties", b"\x1b{o"),
     Act("fix", "Ispravi reč", "Fix the word", b"\x1bOV"),
+    Act("quickfix", "Brzi ispravljač", "Quick correct", b"\x1b{X"),
     Act("commands", "Komandna linija", "The command line", b"\x1bOX"),
     Act("deleteleft", "Briši slovo levo", "Delete the letter before", b"\x08"),
     Act("deleteright", "Briši slovo desno", "Delete the letter after", b"\x1b[3~"),
@@ -209,7 +210,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 24] = [
+const COMMANDS: [Command; 25] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -251,6 +252,11 @@ const COMMANDS: [Command; 24] = [
         ('c', "prečiCe", "Neo, Word, WordPerfect ili QL Quill"),
         ('k', "Keys", "Neo, Word, WordPerfect or QL Quill"),
         "keys",
+    ),
+    (
+        ('u', "aUtoispravka", "navodnici, crte, česte greške i tvoji parovi"),
+        ('i', "quIck fix", "quotes, dashes, common slips and your pairs"),
+        "quickfix",
     ),
     (('b', "taBela", "klikni koliko polja"), ('b', "taBle", "click how many cells"), "table"),
     (('1', "1 slika", "ukucaj ime fajla"), ('1', "1 picture", "type the name of the file"), "picture"),
@@ -443,6 +449,11 @@ impl Keys {
         let set = SETS[self.set].2;
         own.or_else(|| from(set, &|s| !taken(s, true)))
             .or_else(|| from(&NEO, &|s| !taken(s, true) && !set.iter().any(|k| (k.0, k.1) == (s.0, s.1))))
+    }
+
+    /// The key of an action now, by its word, as it is shown.
+    pub fn shown(&self, act: &str) -> Txt {
+        ACTS.iter().position(|a| a.0 == act).and_then(|a| self.key_for(a)).map_or(Txt::new(), name)
     }
 
     /// Whether the menu or the window is open and takes keys and clicks.
@@ -727,7 +738,7 @@ impl Keys {
 }
 
 const ACROSS: usize = 6;
-const DOWN: i32 = 4;
+const DOWN: i32 = 5;
 const ROW: i32 = 18;
 const ASK: i32 = 24;
 const WIDE: i32 = 580;
