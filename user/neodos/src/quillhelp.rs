@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 18] = [
+const GUIDE: [Pair; 19] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -43,6 +43,10 @@ const GUIDE: [Pair; 18] = [
     (
         "Brzi ispravljač radi dok kucaš: \"a\" postaje „a“, -- crta, ... tri tačke, (c) znak ©, posle tačke ide veliko slovo, a nebi postaje ne bi. Ctrl+U vraća samo ispravku. F9, pa U: isključi pravilo ili dodaj svoj par.",
         "Quick correct works while you type: \"a\" becomes “a”, -- a dash, ... three dots, (c) the sign ©, a capital comes after a full stop, and teh becomes the. Ctrl+U takes only the correction back. F9, then I: switch a rule off or add a pair of your own.",
+    ),
+    (
+        "Gotov tekst na jedan klik: obeleži ga, F9 pa 5, ukucaj ime, Enter. Posle piši ;;ime i razmak, ili ga izaberi u istoj listi; ;;danas stavlja datum. Desni klik na englesku reč, pa Sinonimi, daje druge reči istog značenja.",
+        "Ready text by one click: mark it, F9 then 5, type a name, Enter. Then write ;;name and a space, or pick it in the same list; ;;today puts the date. A right click on an English word, then Synonyms, gives other words of the same meaning.",
     ),
     (
         "Zašto tekst izgleda baš tako: Alt+F3 (ili desni klik) otvara traku ispod strane, sa obojenom oznakom za svaki format. Klikni oznaku: Del briše format a reči ostaju, Enter ili drugi klik ga menja.",
@@ -98,7 +102,7 @@ const GUIDE: [Pair; 18] = [
     ),
 ];
 
-const REFERENCE: [Pair; 46] = [
+const REFERENCE: [Pair; 48] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -146,6 +150,11 @@ const REFERENCE: [Pair; 46] = [
         "QUILL FIX ON|OFF|LIST, ADD nebi ne bi, DASHES OFF, TRY \"a -- b\"",
         "QUILL FIX ON|OFF|LIST, ADD teh the, DASHES OFF, TRY \"a -- b\"",
     ),
+    (
+        "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   fraze (;;tel)",
+        "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   phrases (;;tel)",
+    ),
+    ("SYNONYM quick           sinonimi engleske reči", "SYNONYM quick           synonyms of an English word"),
     (
         "QUILL CODES ON|OFF, QUILL CODES <fajl>   oznake ispod strane; ispis",
         "QUILL CODES ON|OFF, QUILL CODES <file>   codes under the page; a list",

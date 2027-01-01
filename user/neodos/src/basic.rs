@@ -36,6 +36,9 @@ impl neo_basic::Host for DosHost<'_> {
         out[..n].copy_from_slice(&t.as_str().as_bytes()[..n]);
         n
     }
+    fn synonyms(&mut self, word: &str, out: &mut [u8]) -> usize {
+        crate::quillphrase::basic(self.shell, word, out)
+    }
     fn lux(&mut self, words: &str) -> i64 {
         crate::libapis::lux(self.shell, self.hist, words);
         0

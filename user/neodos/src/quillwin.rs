@@ -30,6 +30,7 @@ use crate::quillfix::Fixer;
 use crate::quillkeys::{Did, Keys};
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
+use crate::quillphrase::{self, Got, Picker};
 use crate::quillpics::Moment;
 use crate::quillstyle::{self, Hold};
 use crate::{tr, Shell};
@@ -458,6 +459,28 @@ fn word_at_cursor(doc: &Doc) -> (usize, usize) {
     (s, e.max(s))
 }
 
+/// Step 1664: whether there is a word the English thesaurus may know.
+fn english_at_cursor(doc: &Doc) -> bool {
+    let (s, e) = word_at_cursor(doc);
+    e > s + 1 && doc.text()[s..e].is_ascii()
+}
+
+/// Step 1664: `;;name`, ended by `c` (not in the text yet when it is
+/// Enter): the phrase goes in its place, as a step of its own.
+fn phrase_typed(doc: &mut Doc, page: &mut Page, shell: &Shell, c: char) -> bool {
+    let (from, long) = (page.block(doc).inner.0.min(doc.at), if c == '\n' { 0 } else { c.len_utf8() });
+    let end = doc.at.saturating_sub(long).max(from);
+    let Some((a, name)) = quillphrase::called(&doc.text()[from..end]) else { return false };
+    let mut b = [0u8; quillphrase::MAX + 64];
+    let Some(t) = quillphrase::text(shell, name, &mut b) else { return false };
+    doc.step();
+    doc.delete(from + a, end);
+    page.paste(doc, t);
+    doc.at = (doc.at + long).min(doc.n);
+    doc.step();
+    true
+}
+
 /// Step 1412: whether the word at the cursor has the red dots (F7 can fix it).
 fn mistake_at_cursor(doc: &Doc) -> bool {
     let (s, e) = word_at_cursor(doc);
@@ -474,7 +497,12 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 1
     let on_picture = page.on && page.block(doc).what == neo_page::What::Picture;
     (
         [
-            Entry::new(t("Ispravi ovu reč", "Fix this word"), "F7").when(mistake).then_line(),
+            // Step 1664: on a word without a mistake, its synonyms.
+            if mistake {
+                Entry::new(t("Ispravi ovu reč", "Fix this word"), "F7").then_line()
+            } else {
+                Entry::new(t("Sinonimi (engleski)…", "Synonyms…"), "").when(english_at_cursor(doc)).then_line()
+            },
             Entry::new(t("Iseci", "Cut"), "Ctrl+X").when(sel),
             Entry::new(t("Kopiraj", "Copy"), "Ctrl+C").when(sel),
             Entry::new(t("Nalepi", "Paste"), "Ctrl+V"),
@@ -518,7 +546,7 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 1
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
         [
-            b"\x1bOV",
+            if mistake { b"\x1bOV" } else { b"\x1b{S" },
             b"\x18",
             b"\x03",
             b"\x16",
@@ -1478,6 +1506,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut keys = Keys::new(shell);
     // Step 1663: quick correct.
     let mut fixer = Fixer::new(shell);
+    // Step 1664: the phrases, or the synonyms beside what was clicked.
+    let mut picker: Option<Picker> = None;
+    let mut near: Option<(i32, i32)> = None;
     // Step 1661: Enter on a code; it is done when the events are read.
     let mut change_code = false;
     // Whether the document came with fonts and colours (step 1600): a note
@@ -1530,6 +1561,52 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     ctx.feed(b);
                 }
                 redraw = true;
+                continue;
+            }
+            if let Some(p) = picker.as_mut() {
+                // Step 1664: a list of phrases or of synonyms.
+                redraw = true;
+                let marked = range(anchor, doc.at).map_or("", |(s, e)| &doc.text()[s..e]);
+                let got = match e {
+                    Event::Quit => break 'run,
+                    Event::Key(b) => p.key(shell, b, marked),
+                    Event::Click { x, y, .. } => p.click(shell, x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => {
+                        p.wheel(shell, s as i32);
+                        Got::Stay
+                    }
+                    _ => Got::Stay,
+                };
+                match got {
+                    Got::Stay => continue,
+                    Got::Close => {}
+                    Got::Word((s, e), word) => {
+                        let t = quillphrase::dressed(&doc.text()[s..e], word.as_str());
+                        doc.step();
+                        if doc.splice(s, e, t.as_str().as_bytes()) {
+                            doc.at = s + t.as_str().len();
+                        }
+                        (anchor, last_kind, typed_since) = (None, 0, true);
+                    }
+                    Got::Phrase(name) => {
+                        let mut b = [0u8; quillphrase::MAX + 64];
+                        if let Some(t) = quillphrase::text(shell, name.as_str(), &mut b) {
+                            doc.step();
+                            match range(anchor.take(), doc.at) {
+                                Some((s, e)) if page.on => page.delete_range(&mut doc, s, e),
+                                Some((s, e)) => doc.delete(s, e),
+                                None => {}
+                            }
+                            if page.on {
+                                page.paste(&mut doc, t);
+                            } else {
+                                doc.insert(t.as_bytes());
+                            }
+                            (last_kind, typed_since) = (0, true);
+                        }
+                    }
+                }
+                picker = None;
                 continue;
             }
             if fixer.window.is_some() {
@@ -1869,6 +1946,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         }
                         (3, b'X') => keys.menu = Some(0),
                         (7, b'X') => fixer.window = Some(0),
+                        (7, b'Y') => picker = Some(Picker::phrases(shell, range(anchor, doc.at).is_some())),
+                        (7, b'S') => {
+                            let part = word_at_cursor(&doc);
+                            let at = near.take().unwrap_or((w() / 2 - 130, 90));
+                            picker = Picker::words(shell, &doc.text()[part.0..part.1], part, at);
+                            if picker.is_none() {
+                                note = tr_static(
+                                    "Nema sinonima za ovu reč (rečnik je engleski).",
+                                    "No synonyms for this word.",
+                                );
+                            }
+                        }
                         (7, b'L') => keys.window = Some((0, false)),
                         (7, b'P') => {
                             keys.switch_prompts();
@@ -2276,7 +2365,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             anchor = None;
                             // The letter that is whole now (step 1663).
                             let mut whole = (c.is_ascii_graphic() || c == b' ').then_some(c as char);
-                            if page.on && matches!(c, b'\r' | b'\n') {
+                            if page.on && matches!(c, b'\r' | b'\n') && !phrase_typed(&mut doc, &mut page, shell, '\n')
+                            {
                                 if let Some(t) = fixer.typed(&mut doc, &page, '\n', keys.shown("undo")) {
                                     count_note = t;
                                 }
@@ -2318,7 +2408,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 c => doc.insert(&[c]),
                             }
                             if let Some(c) = whole.filter(|_| page.on) {
-                                if let Some(t) = fixer.typed(&mut doc, &page, c, keys.shown("undo")) {
+                                if !c.is_alphanumeric() && phrase_typed(&mut doc, &mut page, shell, c) {
+                                    last_kind = 0;
+                                } else if let Some(t) = fixer.typed(&mut doc, &page, c, keys.shown("undo")) {
                                     count_note = t;
                                     last_kind = 0;
                                 }
@@ -2440,6 +2532,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     }
                     let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                     ctx.open((x, y), &entries, (w(), h()));
+                    near = Some((x, y));
                     help = false;
                     picking = false;
                     redraw = true;
@@ -2518,6 +2611,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         if keys.open() && keys.escape() || fixer.window.is_some() && fixer.escape() {
             redraw = true;
+        }
+        if picker.as_mut().is_some_and(Picker::escape) {
+            (picker, redraw) = (None, true);
         }
         if core::mem::take(&mut change_code) {
             let env = Env { shell: &*shell, folder };
@@ -2624,6 +2720,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             }
             keys.draw(&win.canvas);
             fixer.draw(&win.canvas);
+            if let Some(p) = &picker {
+                p.draw(&win.canvas);
+            }
             if ctx.at.is_some() {
                 let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                 ctx.draw(win, &entries, &MENU_COLORS);

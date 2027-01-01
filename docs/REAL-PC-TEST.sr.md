@@ -630,6 +630,21 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gp. Pero: fraze i sinonimi (1. januar 2027, runda 116)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U dokumentu ukucaj `;;danas` i razmak | današnji datum |
+| 2 | Napiši svoje ime i telefon, obeleži ih, F9, 5, ukucaj `potpis`, Enter, Esc | *Sačuvano* |
+| 3 | U novom redu ukucaj `;;potpis` i razmak | tvoje ime i telefon |
+| 4 | F9, 5; strelice; Enter | ubacuje se izabrana fraza |
+| 5 | Ukucaj `a quick walk`; desni klik na *quick* › *Sinonimi (engleski)…*; klikni *speedy* | *a speedy walk* |
+| 6 | Isto na srpskoj reči | *Nema sinonima za ovu reč*, ili je red siv |
+
+Isto kao lista: 1) datum; 2) sačuvaj frazu; 3) pozovi je; 4) izaberi iz liste; 5) sinonim; 6) reč bez sinonima.
+
 ## 4go. Pero: brzi ispravljač (1. januar 2027, runda 115)
 
 Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

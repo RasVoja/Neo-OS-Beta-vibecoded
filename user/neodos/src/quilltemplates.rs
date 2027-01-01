@@ -91,7 +91,13 @@ pub fn named(word: &str) -> Option<usize> {
 /// Its text into `out`, with today's date; how long it is.
 pub fn write(k: usize, out: &mut [u8]) -> usize {
     let sr = crate::dos_lang() >= 2;
-    let t = ALL[k].text[!sr as usize];
+    fill(ALL[k].text[!sr as usize], out)
+}
+
+/// `t` into `out`, with today's date for `[DATUM]` or `[DATE]` and the year
+/// for `[GODINA]` or `[YEAR]`; how long it is.
+pub fn fill(t: &str, out: &mut [u8]) -> usize {
+    let sr = crate::dos_lang() >= 2;
     let (y, m, d, _, _, _) = crate::from_unix(neo_rt::clock());
     let mut date = crate::Txt::new();
     let mut year = crate::Txt::new();
@@ -126,10 +132,10 @@ pub fn write(k: usize, out: &mut [u8]) -> usize {
     while let Some(a) = rest.find('[') {
         put(&rest[..a]);
         rest = &rest[a..];
-        if let Some(r) = rest.strip_prefix("[DATUM]") {
+        if let Some(r) = rest.strip_prefix("[DATUM]").or_else(|| rest.strip_prefix("[DATE]")) {
             put(date.as_str());
             rest = r;
-        } else if let Some(r) = rest.strip_prefix("[GODINA]") {
+        } else if let Some(r) = rest.strip_prefix("[GODINA]").or_else(|| rest.strip_prefix("[YEAR]")) {
             put(year.as_str());
             rest = r;
         } else {

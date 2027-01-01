@@ -39,6 +39,15 @@ if [ "$kind" = boot ]; then
         python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1][:-4]+".z","wb").write(c.compress(d)+c.flush())' "$t"
         rm "$t"
     done
+    # The English synonyms (step 1664), packed as the programs are: a
+    # 4-byte length, then raw LZMA.
+    python3 -I - "$stage/tools/thesaurus/en" <<'PY'
+import lzma, struct, sys
+d = open(sys.argv[1] + ".txt", "rb").read()
+how = {"id": lzma.FILTER_LZMA1, "preset": 9 | lzma.PRESET_EXTREME, "dict_size": 1 << 23, "lc": 3, "lp": 0, "pb": 2}
+open(sys.argv[1] + ".z", "wb").write(struct.pack("<I", len(d)) + lzma.compress(d, format=lzma.FORMAT_RAW, filters=[how]))
+PY
+    rm "$stage/tools/thesaurus/en.txt"
     # FONTS: (step 1398): fonts over 64 KiB go in packed as raw deflate
     # (.z), about half the size; FONTS unpacks them. The small classic
     # fonts, the README and the licences stay as they are.

@@ -1221,6 +1221,9 @@ type t.md
 quill export s.docx pdf
 quill fix add omw on my way
 quill fix try "omw -- ok"
+quill phrase add tel 011 123
+quill phrase
+synonym quick
 endcli
 '
 boot "neo.shell"
@@ -1233,6 +1236,9 @@ expect "^style.h1: .*size=22 color=#2040a0"
 expect "^Quill, export: s.docx → s.pdf (PDF, 3 pages"
 # Quick correct (step 1663).
 expect "^on my way – ok"
+# Phrases and synonyms (step 1664).
+expect "^  tel .* yours .* 011 123"
+expect "^  adjective: agile, nimble"
 input='cd dh0:
 quill print s.docx pages 1 to s.pcl
 quill save s.odt as template skola

@@ -4440,6 +4440,19 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 116 of 1 January 2027: phrases and English synonyms (1664, the 1.0 part)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1664 | `;;name` or F9, 5 puts text kept under a name (ready ones: greetings and today's date); marked text becomes a phrase by typing a name. A right click on an English word › *Synonyms…* | `QUILL PHRASE LIST\|ADD\|SHOW\|DELETE`, files in `DH0:Phrases/`, `SYNONYM <word>`, Neo BASIC `SYNONYM$()` |
+
+- The thesaurus is Princeton WordNet (through MyThes), cut to common words by `scripts/make-thesaurus.py`: 9 099 sets, 203 KB of text, 73 KB packed on BOOT:. Its licence is beside it.
+- A synonym comes in the form of the word (*demonstrated* → *established*); strong verbs are left out of the past forms.
+- Phrases are in `DH0:Phrases/` and not in `ENVARC:`, so that they are easy to see, copy and back up.
+- The Serbian thesaurus stays in 1.1.
+- Checked: `neo-page` tests, the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4gp).
+- About 160 h (1 person-month). Running total about 354.1 person-months, 6.62 % of 5 350.
+
 ## Round 115 of 1 January 2027: Quill corrects as you type (1663)
 
 | Step | End user | Power user |

@@ -180,6 +180,7 @@ mod quillnow;
 mod quillout;
 mod quillpage;
 mod quillpaper;
+mod quillphrase;
 mod quillpics;
 mod quillstrip;
 mod quillstyle;
@@ -2369,6 +2370,8 @@ const COMMANDS: &[&str] = &[
     "meter",
     "spell",
     "pravopis",
+    "synonym",
+    "sinonim",
     "sheet",
     "tablica",
     "libstat",
@@ -7344,6 +7347,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         puma::meter(arg);
     } else if is("spell") || is("pravopis") {
         spell::command(shell, arg);
+    } else if is("synonym") || is("sinonim") {
+        // Step 1664.
+        quillphrase::command(shell, arg);
     } else if is("sheet") || is("tablica") {
         sheet::command(shell, arg);
     } else if is("energy") || is("energija") {

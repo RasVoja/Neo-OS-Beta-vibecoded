@@ -630,6 +630,21 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gp. Quill: phrases and synonyms (1 January 2027, round 116)
+
+About 5 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In a document type `;;today` and a space | today's date |
+| 2 | Write your name and phone, mark them, F9, 5, type `sign`, Enter, Esc | *Kept* |
+| 3 | On a new line type `;;sign` and a space | your name and phone |
+| 4 | F9, 5; the arrows; Enter | the phrase picked goes in |
+| 5 | Type `a quick walk`; right click on *quick* › *Synonyms…*; click *speedy* | *a speedy walk* |
+| 6 | The same on a Serbian word | *No synonyms for this word*, or the row is grey |
+
+The same as a list: 1) the date; 2) keep a phrase; 3) call it; 4) pick from the list; 5) a synonym; 6) a word that has none.
+
 ## 4go. Quill: quick correct (1 January 2027, round 115)
 
 About 5 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
