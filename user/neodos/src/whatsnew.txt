@@ -1,5 +1,12 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Svaki izgled ima svoje fontove, a ti biraš za sistem, ikone, dokumente i Neo DOS (Programi › Fontovi, FONTS SET)|Each look has its own fonts, and you choose for the system, the icons, documents and Neo DOS (Programs › Fonts, FONTS SET)
+Imena ispod ikona čitljiva na svakoj slici: oreol, do tri reda, a dugo ime se skrati u sredini (ICONS LABEL)|Names under icons readable on any picture: a halo, up to three lines, a long name is cut in the middle (ICONS LABEL)
+Reci Peru: Alt+Q, pa margine, font 14 ili zum 150, i komanda je tu (QUILL DO)|Tell Quill: Alt+Q, then margins, font 14 or zoom 150, and the command is there (QUILL DO)
+U Peru vidiš font, boju i stil na tekstu pre nego što izabereš; četkica prenosi izgled na drugi tekst (QUILL PREVIEW, QUILL BRUSH)|In Quill you see a font, colour or style on the text before choosing; the brush carries a look to other text (QUILL PREVIEW, QUILL BRUSH)
+Pero se otvara sa slikama šablona i skorašnjih dokumenata; N je prazna strana (QUILL START)|Quill opens with pictures of templates and recent documents; N is a blank page (QUILL START)
+Navigacija u Peru: naslovi, strane i nađeno, sa strane; prevuci naslov i seli se poglavlje (QUILL NAV)|Navigation in Quill: headings, pages and hits at the side; pull a heading and its chapter moves (QUILL NAV)
+Slajdovi iz dokumenta: Prikaz › Slajdovi, svaki Naslov 1 je slajd, i PDF za nastavnika (QUILL SHOW)|Slides from a document: View › Slides, every Heading 1 is a slide, and a PDF for the teacher (QUILL SHOW)
 Grafikon u Peru: stani u tabelu, Umetanje › Grafikon, i pita, trake, stubovi ili linija su u tekstu; dva klika ga menjaju (CHART)|A chart in Quill: stand in a table, Insert › Chart, and a pie, bars, columns or a line is in the text; two clicks change it (CHART)
 Fontovi u Peru po grupama i sa zvezdicom; piše čime je koji zamenjen i zašto; dupli klik na .ttf pa Instaliraj (QUILL FONTS)|Fonts in Quill in groups and with a star; it says what stands in for which and why; double click a .ttf, then Install (QUILL FONTS)
 Lepši slog: srpska kurzivna ćirilica, parovi slova, fi, i emotikoni umesto kvadratića, isto u PDF-u (FONTS SHAPE)|Finer typesetting: Serbian italic Cyrillic, letter pairs, fi, and emoji in place of boxes, the same in a PDF (FONTS SHAPE)

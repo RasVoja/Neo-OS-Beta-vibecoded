@@ -714,6 +714,13 @@ pub const EVENT_HELD: u64 = 25;
 /// window library opens the window anew, with the same picture.
 pub const EVENT_DESK: u64 = 26;
 pub const HOLD_ENDED: u64 = 1 << 32;
+/// The pointer moved with no button held, for a window that asked with
+/// `WINDOW_MOVES`: `a0` as in `EVENT_RELEASE`; outside the window once, as
+/// -1, -1 (step 1681).
+pub const EVENT_MOVE: u64 = 27;
+/// To the display: the sender's window wants `EVENT_MOVE` (`a0` 1) or not
+/// any more (0). One window at a time, the last that asked.
+pub const WINDOW_MOVES: u64 = 60;
 /// To the display: the sender's window, if it is in focus, holds the mouse
 /// and the keys (`a0` 1) or lets them go (0). The desk's own keys (Win and
 /// its shortcuts) and a new focus end it too.

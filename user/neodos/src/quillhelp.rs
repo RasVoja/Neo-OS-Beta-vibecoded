@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 28] = [
+const GUIDE: [Pair; 32] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -55,6 +55,22 @@ const GUIDE: [Pair; 28] = [
     (
         "Gore su kartice: Fajl, Početak, Umetanje, Strana, Pregled i Prikaz, a ispod dugmad za taj posao. Strelica desno, ili opet klik na otvorenu karticu, sklanja dugmad. Desni klik na dugme kaže šta je, a drugi ga stavlja i na karticu Moje (ili skida); QUILL BAR STRIP vraća staru traku.",
         "On top are the tabs: File, Home, Insert, Page, Review and View, and under them the buttons of that job. The arrow at the right, or the open tab again, folds the buttons away. A right click says what a button is, a second one puts it on the tab Mine too (or takes it off); QUILL BAR STRIP brings the old strip back.",
+    ),
+    (
+        "Ne znaš gde je nešto? Alt+Q, pa napiši šta hoćeš: margine, font 14, zum 150. Strelice i Enter biraju; ako to nije komanda, Pero ponudi da reči potraži u tekstu.",
+        "Not sure where a thing is? Alt+Q, then write what you want: margins, font 14, zoom 150. The arrows and Enter choose; what is not a command Quill offers to look for in the text.",
+    ),
+    (
+        "Navigacija: Prikaz › Navigacija ili Ctrl+O otvara levo naslove, male slike strana i mesta gde je reč nađena. Klik vodi tamo. Naslov prevučen preko drugog seli celo svoje poglavlje.",
+        "Navigation: View › Navigation or Ctrl+O opens the headings, small pages and the places a word was found, at the left. A click goes there. A heading pulled over another moves its whole chapter.",
+    ),
+    (
+        "Vidi pre nego što izabereš: dok je otvoren spisak fontova, veličina, boja ili stilova, obeležen tekst već izgleda tako; Esc ne menja ništa. Četkica na Početku uzima izgled, a sledeće što obeležiš ga dobija.",
+        "See before you choose: while the list of fonts, sizes, colours or styles is open the marked text already looks so; Esc changes nothing. The brush on Home takes a look, and what you mark next gets it.",
+    ),
+    (
+        "Slajdovi: Prikaz › Slajdovi. Svaki Naslov 1 je slajd, tekst ispod su tačke, slika stoji pored. Strelice ili klik idu dalje, N pokazuje beleške, desni klik zove Dijanu da pokaže, Esc završava.",
+        "Slides: View › Slides. Every Heading 1 is a slide, the text under it the points, a picture stands beside them. Arrows or a click go on, N shows the notes, a right click calls Dijana to point, Esc ends.",
     ),
     (
         "Panel: Prikaz › Panel (ili F9 pa 9) otvara pored strane Tekst, Pasus, Stranu i Stilove. Svaki klik se odmah vidi na strani. Bez miša: F6 dva puta, pa strelice, Enter i Tab.",
@@ -138,7 +154,7 @@ const GUIDE: [Pair; 28] = [
     ),
 ];
 
-const REFERENCE: [Pair; 59] = [
+const REFERENCE: [Pair; 65] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -168,6 +184,21 @@ const REFERENCE: [Pair; 59] = [
         "QUILL PAPER NIGHT DESK DARK   papir i sto na ekranu",
         "QUILL PAPER NIGHT DESK DARK   paper and desk on the screen",
     ),
+    (
+        "QUILL DO \"font 14\" [<fajl>]   reci Peru šta hoćeš (Alt+Q)",
+        "QUILL DO \"font 14\" [<file>]   tell Quill (Alt+Q)",
+    ),
+    (
+        "QUILL NAV HEADINGS|PAGES|FOUND|OFF, NAV <fajl> MOVE 3 BEFORE 1",
+        "QUILL NAV HEADINGS|PAGES|FOUND|OFF, NAV <file> MOVE 3 BEFORE 1",
+    ),
+    ("QUILL START ON|OFF   početni ekran sa šablonima", "QUILL START ON|OFF   the start screen with templates"),
+    ("QUILL PREVIEW ON|OFF   izgled pre izbora", "QUILL PREVIEW ON|OFF   a look before it is chosen"),
+    (
+        "QUILL BRUSH <fajl> 2 5-7   izgled pasusa 2 na 5 do 7",
+        "QUILL BRUSH <file> 2 5-7   paragraph 2's look onto 5 to 7",
+    ),
+    ("QUILL SHOW <fajl> [PLAIN] [4:3] [LIST|PDF]   slajdovi", "QUILL SHOW <file> [PLAIN] [4:3] [LIST|PDF]   slides"),
     ("CHART tabela.csv PIE TO slika.svg   grafikon; SR GRAFIKON", "CHART table.csv PIE TO picture.svg   a chart"),
     (
         "QUILL FONTS <fajl>   fontovi dokumenta i čime su zamenjeni",

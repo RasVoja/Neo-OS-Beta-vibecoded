@@ -1312,7 +1312,7 @@ expect "<svg xmlns=.*viewBox=.0 0 960 600."
 # closed from the command line (F9 and Q, step 1662).
 sock=$(mktemp -u)
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey down}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey f11}{sleep 0.8}{sendkey f11}{sleep 0.5}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rquill write mode goal 300\\rendcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey down}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey f11}{sleep 0.8}{sendkey f11}{sleep 0.5}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rquill write mode goal 300\\rendcli\\r" &
 boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "Quill's page: exit status $status, expected 33"
@@ -4009,9 +4009,68 @@ expect "^  Noto Sans          Bold italic"
 expect "^FONTS: 14 families lack a face"
 expect "^  Moj Font           Regular, Bold$"
 # Step 1683: the system's letters.
-expect "^The system writes in PT Sans 11[.]"
-expect "^FONTS SYSTEM .Noto Sans., .PT Sans., Inter or OFF, size 9 to 12[.]"
-expect "^The system writes in the pixel font Neo 8x16[.]"
+expect "^System: PT Sans 11 (your choice)"
+expect "^FONTS SET SYSTEM LOOK .9[.][.]12.$"
+expect "^System: Neo 8x16 (your choice)"
+rm -r "$old"
+
+# Steps 1684 and 1685 (round 124): the fonts of a look, of each place, the
+# names under the icons; a theme file with fonts.
+fresh_disk
+old=$(mktemp -d)
+printf '{ "name": "Proba", "font.system": "PT Sans 11", "font.dos": "Neo Bench" }' > "$old/f.json"
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" f.json
+truncate -s 32M "$rwdisk"
+input='setenv save look workbench\rlook fonts\rfonts set icons pt sans 9\rfonts set dos "Fira Code"\rfonts set documents "Noto Serif"\rfonts set dos comic\rlook fonts\rtheme load dh0:f.json\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "LOOK FONTS: exit status $status, expected 33"
+expect "^System: Neo Bench (as the look)"
+expect "^Documents: PT Serif (the same in every look)"
+expect "^Icons. names: PT Sans 9 (your choice)"
+expect "^Neo DOS: Fira Code (your choice)"
+expect "^Documents: Noto Serif (your choice)"
+expect "^FONTS SET DOS LOOK"
+expect "^Theme .Proba.: 3 "
+input='icons label\ricons label box lines 3\ricons label lines 7\rfonts text 4\rfonts text 9\rlearn slides\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "ICONS LABEL: exit status $status, expected 33"
+expect "^Icons. names: halo, strength 2, lines up to 2"
+expect "^Icons. names: box, strength 2, lines up to 3"
+expect "^ICONS LABEL HALO|BOX|PLAIN, STRENGTH"
+expect "^Saved sysfont=.look 12. to ENVARC:"
+expect "^Lesson: first slides"
+expect "^  3. Esc goes back"
+expect "^FONTS TEXT 1[.][.]8: 1 to 4"
+rm -r "$old"
+
+# Round 124 (steps 1679 to 1682, 1690): Quill's slides, navigation, brush
+# and "tell Quill" from Neo DOS.
+fresh_disk
+old=$(mktemp -d)
+printf '# Jedan\n\nprvi **red**\n\nNote: tiho\n\n# Dva\n\ndrugi red\n\n# Tri\n\ntreci red\n' > "$old/s.md"
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" s.md
+truncate -s 32M "$rwdisk"
+input='quill show dh0:s.md list\rquill show dh0:s.md pdf to dh0:s.pdf\rquill nav dh0:s.md\rquill nav dh0:s.md move 3 before 1\rquill nav dh0:s.md\rquill nav pages wide 220\rendcli\r'
+boot "neo.shell"
+[ "$status" -eq 33 ] || fail "QUILL SHOW: exit status $status, expected 33"
+expect "^  1  Jedan  (100 %, notes: 1)"
+expect "^PDF: dh0:s.pdf (pages 3, "
+expect "^dh0:s.md: the chapter is in its new place[.]"
+expect "^  1  Tri"
+expect "^Quill.s navigation: Pages, 220"
+input='quill start off\rquill preview off\rquill brush dh0:s.md 1 2\rquill brush dh0:s.md 99 1\rquill do "font 14"\rquill do "margins"\rquill do "two columns"\rquill do "qqqqqq"\rtype dh0:s.md\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "QUILL DO: exit status $status, expected 33"
+expect "^Quill.s start screen: off"
+expect "^dh0:s.md: paragraphs with the new look: 1"
+expect "^dh0:s.md: there is no paragraph 99"
+expect "^  size  *Size of the letters"
+expect "^  page  *Page: paper, margins"
+expect "^  -  *Two columns of text (comes in Neo 1.1)"
+expect "^qqqqqq: no command of Quill"
+expect "^# treci red"
 rm -r "$old"
 
 # Steps 1560 and 1563 (round 104): the suitcase. A stick with a small
@@ -5172,7 +5231,7 @@ PY
     mkfs.fat -F 32 -n FLES "$wd/s.img" >/dev/null
     mcopy -i "$wd/s.img" "$wd/Moj rad.docx" "$wd/Los rad.docx" ::/
     extra="-drive file=$wd/s.img,format=raw,if=none,id=st0 -device qemu-xhci -device usb-storage,drive=st0 -monitor unix:$sock,server,nowait"
-    python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\r{sleep 1}open usb0:Moj rad.docx\\r{sleep 3}{sendkey esc}{sleep 2}open usb0:Los rad.docx\\r{sleep 2}{sendkey esc}{sleep 1}quill open\\r{sleep 2}{sendkey tab}{sendkey tab}{sendkey tab}{sleep 1}{sendkey down}{sleep 1}{sendkey ret}{sleep 3}{sendkey esc}{sleep 2}endcli\\r" &
+    python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\rsetenv quillstart off\\r{sleep 1}open usb0:Moj rad.docx\\r{sleep 3}{sendkey esc}{sleep 2}open usb0:Los rad.docx\\r{sleep 2}{sendkey esc}{sleep 1}quill open\\r{sleep 2}{sendkey tab}{sendkey tab}{sendkey tab}{sleep 1}{sendkey down}{sleep 1}{sendkey ret}{sleep 3}{sendkey esc}{sleep 2}endcli\\r" &
     longest=70
     boot "neo.shell"
     extra=""

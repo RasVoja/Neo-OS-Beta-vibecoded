@@ -594,6 +594,25 @@ impl Page {
         r
     }
 
+    /// The letters of a place get just this look (the brush, step 1681).
+    pub fn repaint(
+        &mut self,
+        doc: &mut Doc,
+        d: &Dress,
+        marks: &[bool; 4],
+        part: (usize, usize),
+    ) -> Option<(usize, usize)> {
+        let (set, kind) = (d.attrs(), self.kind);
+        let mut r = pieces(doc, kind, part, &mut |t, s, e| t.restyle(s, e, &set, true))?;
+        for (m, on) in MARKS.iter().zip(marks) {
+            if *on && !all_have(doc, kind, *m, r.0, r.1) {
+                r = pieces(doc, kind, r, &mut |t, s, e| Some(t.toggle_to(*m, s, e, false))).unwrap_or(r);
+            }
+        }
+        self.moved();
+        Some(r)
+    }
+
     /// Changes the attributes of the paragraphs marked, or of this one.
     pub fn block_attrs(&mut self, doc: &mut Doc, sel: Option<(usize, usize)>, f: &dyn Fn(&mut Attrs)) -> bool {
         let (s, e) = sel.unwrap_or((doc.at, doc.at));
@@ -698,7 +717,7 @@ impl Page {
 
     /// Makes every marked block `what`; numbers go on, so from the first
     /// piece to the last.
-    fn blocks(&mut self, doc: &mut Doc, (s, e): (usize, usize), what: What) {
+    pub fn blocks(&mut self, doc: &mut Doc, (s, e): (usize, usize), what: What) {
         let (mut from, mut left) = (s, doc.n - e);
         loop {
             let e = doc.n - left;

@@ -21,6 +21,7 @@
 mod tests;
 
 pub mod draw;
+pub mod names;
 pub mod screen;
 pub mod shape;
 

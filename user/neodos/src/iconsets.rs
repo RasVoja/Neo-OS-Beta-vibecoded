@@ -277,6 +277,8 @@ pub fn command(arg: &str) -> bool {
         take_cmd(rest);
     } else if is("size") || is("velicina") || is("veličina") {
         size(rest);
+    } else if is("label") || is("natpis") {
+        label(rest);
     } else if is("edit") || is("uredi") {
         crate::iconedit::open(rest);
     } else if is("set") || is("postavi") {
@@ -581,6 +583,63 @@ fn size(rest: &str) {
     println!("{} {} px", tr("Ikone na stolu:", "Desk icons:"), n);
 }
 
+const LABELS: [[&str; 2]; 3] = [["halo", "oreol"], ["box", "kutija"], ["plain", "slova"]];
+/// The names under the icons (step 1685), ENVARC:iconlabel: how (halo,
+/// box, letters alone), the halo's strength and the lines, 1 to 3.
+pub fn labels() -> [u64; 3] {
+    let mut v = [0, 2, 2];
+    let text = crate::looks::now_text(b"iconlabel");
+    for (k, w) in text.split_whitespace().enumerate().take(3) {
+        v[k] = match k {
+            0 => LABELS.iter().position(|l| l[0].eq_ignore_ascii_case(w)).unwrap_or(0) as u64,
+            _ => w.parse::<u64>().unwrap_or(2).clamp(1, 3),
+        };
+    }
+    v
+}
+/// `ICONS LABEL [HALO|BOX|PLAIN] [STRENGTH 1..3] [LINES 1..3]` (SR `IKONE
+/// NATPIS OREOL|KUTIJA|SLOVA`, `JACINA`, `REDOVA`).
+fn label(rest: &str) {
+    let mut v = labels();
+    let mut w = rest.split_whitespace();
+    let mut good = true;
+    while let Some(a) = w.next() {
+        let is = |l: &[&str]| l.iter().any(|x| x.eq_ignore_ascii_case(a));
+        let at = match LABELS.iter().position(|l| is(l)) {
+            Some(k) => {
+                v[0] = k as u64;
+                continue;
+            }
+            _ if is(&["strength", "jacina", "jačina"]) => 1,
+            _ if is(&["lines", "redova"]) => 2,
+            _ => 0,
+        };
+        match w.next().and_then(|n| n.parse::<u64>().ok()).filter(|n| at > 0 && (1..=3).contains(n)) {
+            Some(n) => v[at] = n,
+            None => good = false,
+        }
+    }
+    if !good {
+        println!("ICONS LABEL HALO|BOX|PLAIN, STRENGTH 1..3, LINES 1..3");
+        return crate::scripts::set_rc(10);
+    }
+    if !rest.is_empty() {
+        let mut t = Txt::new();
+        let _ = core::fmt::Write::write_fmt(&mut t, format_args!("{} {} {}", LABELS[v[0] as usize][0], v[1], v[2]));
+        crate::looks::keep("iconlabel", t.as_str());
+    }
+    let how = [("oreol", "halo"), ("kutija", "box"), ("samo slova", "letters alone")][v[0] as usize];
+    println!(
+        "{} {}, {} {}, {} {}",
+        tr("Natpisi ikona:", "Icons' names:"),
+        tr(how.0, how.1),
+        tr("jačina", "strength"),
+        v[1],
+        tr("redova do", "lines up to"),
+        v[2]
+    );
+}
+
 /// `ICONS LIST` (SR `IKONE SPISAK`): the 60 icons by group, with their
 /// numbers, and the set each is drawn in now.
 fn icon_list() {
@@ -650,7 +709,9 @@ pub fn theme_reset(rest: &str) {
         return;
     }
     if icons_too {
-        for line in ["save iconset look", "save iconmix off", "save iconpick off", "save iconsize 48"] {
+        for line in
+            ["save iconset look", "save iconmix off", "save iconpick off", "save iconsize 48", "save iconlabel halo"]
+        {
             setenv(line);
         }
         println!(
@@ -663,6 +724,9 @@ pub fn theme_reset(rest: &str) {
     }
     if look_too {
         setenv("save look silver");
+        for line in ["save sysfont look", "save iconfont look", "save docfont look", "save dosfont look"] {
+            setenv(line);
+        }
         println!("{}", tr("Izgled fabrički: Neo Srebro.", "Look back to factory: Neo Silver."));
     }
 }
@@ -670,6 +734,11 @@ pub fn theme_reset(rest: &str) {
 /// ENVARC:iconmix, iconpick and iconsize to the desk (LOOK_FX 16, 18 and
 /// 17): first "forget all", then each pair, group or icon << 8 | code.
 pub fn apply_env_more(name: &str, text: &str) {
+    if name.eq_ignore_ascii_case("iconlabel") {
+        let v = labels();
+        neo_rt::tell_desk(neo_rt::LOOK_FX, 25, v[0] | v[1] << 4 | v[2] << 8);
+        return;
+    }
     if name.eq_ignore_ascii_case("iconsize") {
         let n = text.trim().parse::<u64>().unwrap_or(48).clamp(16, icons::MAX_SIZE as u64);
         neo_rt::tell_desk(neo_rt::LOOK_FX, 17, n);

@@ -356,7 +356,7 @@ pub fn panel(page: &mut Page, doc: &mut Doc, e: Env, p: &Panel, pick: Option<u32
 }
 
 /// The style's lengths alone: no text of the document is held.
-fn plain(a: &rich::Attrs) -> rich::Attrs<'static> {
+pub fn plain(a: &rich::Attrs) -> rich::Attrs<'static> {
     rich::Attrs {
         align: a.align,
         line: a.line,

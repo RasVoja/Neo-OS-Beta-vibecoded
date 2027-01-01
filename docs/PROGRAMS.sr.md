@@ -301,13 +301,13 @@ Prve tri stvari:
 Svi fontovi za Pero, svaki napisan sobom: obično, masno, koso i oboje.
 
 - **Zasnovano na:** Neo kod, neo-font.library; fontovi su slobodni: Noto, PT, Liberation, DejaVu i drugi (FONTS:LICENCES.txt).
-- **Tasteri:** Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM "PT Sans" 11, SYSTEM OFF, VIEW, INSTALL, STAR, SHAPE. Zvezdica (*): omiljeni.
+- **Tasteri:** Strelice, + i - veličina, S sistem, N ikone, D dokumenti, O Neo DOS, L sve kao izgled; FONTS SET ICONS "PT Sans" 9, TEXT 1..8, LIST, CHECK, VIEW, INSTALL, STAR, SHAPE. Zvezdica (*): omiljeni.
 - **Nalazi se sa:** F1, `HELP FONTS`
 
 Prve tri stvari:
 
 1. Strelice ili klik biraju font; desno je kako izgleda.
-2. Dole piše koji font zamenjuje, na primer Arial.
+2. Dole su Sistem, Natpisi ikona, Dokumenti i Neo DOS: dugme stavlja izabrani font.
 3. Dva klika na svoj .ttf u Fioci, pa Instaliraj.
 
 ## 20. Grafikon (CHART)

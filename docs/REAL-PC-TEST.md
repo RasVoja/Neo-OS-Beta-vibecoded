@@ -630,6 +630,25 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gx. Quill helps you find, try and show; fonts for each look (1 January 2027, round 124)
+
+About 10 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Neo menu › Quill | pictures of the templates and of your last documents; N gives a blank page |
+| 2 | In a document with headings: *View › Navigation* (Ctrl+O), pull one heading over another | the whole chapter moves; Ctrl+U brings it back |
+| 3 | Mark a few words, open the list of fonts, go down with the pointer | the words change at once; Esc leaves them as they were |
+| 4 | The brush on *Home*, then mark other words | they get the same look |
+| 5 | Alt+Q, *margins*, Enter; again Alt+Q, *font 14* | the margins open; the text is 14 |
+| 6 | *View › Slides*, arrows, N, a right click, Esc | each Heading 1 is a slide; notes; Dijana points |
+| 7 | Win+L through a few looks, then *Programs › Fonts* | letters change with the look, in Neo DOS too; the four places at the bottom say which font it is |
+| 8 | In *Fonts* choose PT Sans and press the button in *Icons' names* | only the names under the icons change |
+| 9 | Your own picture on the desk, a light and a dark one | the names under the icons can be read on both |
+| 10 | Settings › Look, second page: *Size of the text* to 4, then to 5 | the letters grow; at 5 the whole desk does |
+
+The same as a list: 1) start screen; 2) move a chapter; 3) see before choosing; 4) brush; 5) Alt+Q; 6) slides; 7) fonts of looks; 8) a font for icons; 9) names on a picture; 10) size of the text.
+
 ## 4gw. Quill: finer type, fonts, a chart (1 January 2027, round 123)
 
 About 7 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**

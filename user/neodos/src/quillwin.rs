@@ -24,20 +24,24 @@
 //! the Amiga's Ed and CygnusEd (1987), Mac Write (1984).
 
 use crate::quillbig::{Big, MAX};
+use crate::quillbrush::{self, Brush, Preview};
 use crate::quillcodes::Reveal;
 use crate::quilldress::{self, Answer, Panel};
 use crate::quillfix::Fixer;
 use crate::quillkeys::{Did, Keys};
 use crate::quillmacro::{self, Ear, Macros};
 use crate::quillmini::Mini;
+use crate::quillnav::{self, Nav};
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
 use crate::quillphrase::{self, Got, Picker};
 use crate::quillpics::Moment;
 use crate::quillsheet::Pull;
 use crate::quillside::{self, Out, Side};
+use crate::quillstart::{self, Chosen};
 use crate::quillstyle::{self, Hold};
 use crate::quilltabs;
+use crate::quilltell::{self, Said, Tell};
 use crate::quillwrite;
 use crate::{tr, Shell};
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
@@ -109,6 +113,16 @@ pub struct Doc<'a> {
     from: Option<usize>,
 }
 
+/// The document before a look was tried on it.
+pub struct Aside {
+    log: (usize, usize),
+    at: usize,
+    changed: bool,
+    from: Option<usize>,
+}
+/// Bytes of changes a tried look needs free.
+const ROOM: usize = 512 << 10;
+
 impl Doc<'_> {
     pub fn text(&self) -> &str {
         if !self.whole {
@@ -169,6 +183,18 @@ impl Doc<'_> {
         } else {
             log.back(&mut one)
         }
+    }
+
+    /// What comes next is only tried (step 1681); `put_back` ends it.
+    pub fn aside(&mut self) -> Option<Aside> {
+        let log = self.big.log.borrow_mut().aside(ROOM)?;
+        let from = self.from.take();
+        Some(Aside { log, at: self.at, changed: self.changed, from })
+    }
+    pub fn put_back(&mut self, a: Aside) {
+        let big = self.big;
+        big.log.borrow_mut().aside_back(a.log, &mut |s: &Swap| self.put(s.at, s.at + s.was, s.with));
+        (self.at, self.changed, self.from) = (a.at.min(self.n), a.changed, a.from);
     }
 
     /// Puts bytes in at the cursor.
@@ -1373,6 +1399,15 @@ fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
 
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
 pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
+    begin(shell, file, show, crate::quillstart::wanted());
+}
+
+/// `QUILL START`: the start screen, also when it is off.
+pub fn start(shell: &mut Shell) {
+    begin(shell, "", None, true);
+}
+
+fn begin(shell: &mut Shell, file: &str, show: Option<Show>, first: bool) {
     if quillmacro::runs() {
         println!("{}", tr("Makro već ima prozor Pera.", "The macro already has Quill's window."));
         return;
@@ -1390,9 +1425,20 @@ pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
     now.push(file);
     if file.is_empty() {
         // QUILL OPEN alone, the menu's Open: which one?
-        match ask_open(shell, &win, "DH0:Documents/") {
-            Some(t) => now = t,
-            None => {
+        let first = first && fonts;
+        loop {
+            let how = if first { quillstart::run(shell, &win, (w(), h()), "") } else { Chosen::Open };
+            let file = match how {
+                Chosen::File(t) => Some(t),
+                Chosen::Open => ask_open(shell, &win, "DH0:Documents/"),
+                Chosen::Close => None,
+            };
+            if let Some(t) = file {
+                now = t;
+                break;
+            }
+            // From the requester back to the pictures.
+            if !(first && matches!(how, Chosen::Open)) {
                 crate::quillfont::closed();
                 let _ = win.close();
                 return;
@@ -1447,6 +1493,7 @@ fn old_letters(buf: &mut [u8], n: usize, file: &str) -> usize {
 /// to another one (this one is saved first).
 fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, fonts: bool) -> Option<neo_rt::lang::Txt> {
     let began = crate::ticks();
+    crate::quillstart::opened(shell, file);
     let Some(mut mem) = Moment::new(MAX) else { return cannot(shell, win, file) };
     let buf: &mut [u8] = &mut mem[..MAX];
     // Step 766: a Word or LibreOffice document opens as Markdown.
@@ -1574,6 +1621,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut exporting = false;
     let mut outline: Option<usize> = None;
     let mut side = Side::NEW;
+    let mut nav = Nav::NEW;
     let mut mini = Mini::NEW;
     let mut sliding = false;
     crate::quillsheet::fresh();
@@ -1598,6 +1646,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     // mouse pulls, the click before (for a double one), what Counting says.
     let mut panel: Option<Panel> = None;
     let mut drag: Option<Drag> = None;
+    // Step 1681: a look being tried, and the brush.
+    let mut preview = Preview::new();
+    let mut brush = Brush::default();
+    let mut follows = false;
+    // Step 1682: the field where Quill is told what to do.
+    let mut told: Option<Tell> = None;
     let mut tapped = (0u64, 0i32, 0i32);
     // Step 1662: the command line and the key sets.
     let mut keys = Keys::new(shell);
@@ -1615,6 +1669,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut quiet = Writing { before: None, focus: false, today: 0, start: 0 };
     if quillwrite::begins() {
         ctx.feed(b"\x1bOZ");
+    }
+    let waits = quilltell::waits();
+    if !waits.is_empty() {
+        ctx.feed(waits);
     }
     // Step 1666: macros, recorded from the keys that reach the text and
     // played a step a turn.
@@ -1672,6 +1730,32 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             _ => {}
         }
         while let Some(e) = ctx.next(win) {
+            if let Some(t) = told.as_mut() {
+                redraw = true;
+                match t.event(&e) {
+                    _ if matches!(e, Event::Quit) => break 'run,
+                    Said::Stay => {}
+                    Said::Close => told = None,
+                    Said::Keys(b, n) => {
+                        ctx.feed(&b[..n]);
+                        told = None;
+                    }
+                    Said::Run(t) => {
+                        let (a, b) = t.as_str().split_once(' ').unwrap_or((t.as_str(), ""));
+                        crate::quillcmd::command(shell, a, b);
+                        keys = Keys::new(shell);
+                        page.moved();
+                        told = None;
+                    }
+                }
+                continue;
+            }
+            if let Event::Move { x, y } = e {
+                // Step 1681: the row under the pointer is tried on.
+                redraw |= panel.as_mut().is_some_and(|p| p.hover(x, y));
+                continue;
+            }
+            redraw |= preview.off(&mut page, &mut doc, &mut anchor);
             if matches!(e, Event::Look) {
                 redraw = true;
                 continue;
@@ -1798,6 +1882,38 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 _ => {}
             }
             let plain = panel.is_none() && ctx.at.is_none() && !keys.open() && !help && !exporting && !picking;
+            if plain && page.paged() && quillnav::on() && (!finding || !matches!(e, Event::Key(_))) && manual.is_none()
+            {
+                // Step 1679: the headings, pages and hits beside the page.
+                let env = Env { shell: &*shell, folder };
+                let set = |d: &Doc, f: &mut dyn FnMut(&Set)| f(&Set::of(d, kind, env.shell, env.folder));
+                match nav.event(&e, &mut doc, &page, &set, &find[..find_n]) {
+                    quillnav::Out::No => {}
+                    quillnav::Out::Stay => {
+                        redraw = true;
+                        continue;
+                    }
+                    quillnav::Out::Keys(k) => {
+                        ctx.feed(k);
+                        redraw = true;
+                        continue;
+                    }
+                    quillnav::Out::Go(at, from) => {
+                        doc.at = at.min(doc.n);
+                        anchor = from;
+                        page.moved();
+                        (last_kind, redraw) = (0, true);
+                        continue;
+                    }
+                    quillnav::Out::Moved(at) => {
+                        doc.at = at;
+                        anchor = None;
+                        page.moved();
+                        (last_kind, typed_since, redraw) = (0, true, true);
+                        continue;
+                    }
+                }
+            }
             if plain && page.paged() && quillside::on() && !finding && outline.is_none() && manual.is_none() {
                 // Step 1676: the panel beside the page.
                 let env = Env { shell: &*shell, folder };
@@ -1918,6 +2034,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     // Step 1662: a key of the chosen set, or the person's own.
                     let writing = !finding && !exporting && !picking && !help;
                     if writing && !ctx.fed && page.ask.is_none() && outline.is_none() && manual.is_none() {
+                        let alt = neo_gfx::modifiers() & (neo_keys::ALT | neo_keys::CTRL) == neo_keys::ALT;
+                        if esc == 0 && alt && b == 0x11 {
+                            told = Some(Tell::new());
+                            continue;
+                        }
                         if let Some(name) = macros.of(esc, b) {
                             esc = 0;
                             ear.forget();
@@ -2201,6 +2322,38 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             anchor = None;
                             last_kind = 0;
                             typed_since = true;
+                        }
+                        (7, b'Q') => told = Some(Tell::new()),
+                        (7, b'B') if styled && page.paged() => {
+                            // Step 1681: the brush.
+                            let (say, new) = brush.press(&mut page, &mut doc, &mut anchor);
+                            note = say;
+                            if new {
+                                (last_kind, typed_since) = (0, true);
+                            }
+                        }
+                        (7, b'B') => {
+                            note = tr_static("Četkica je u prikazu strane (F5).", "The brush is in the page view (F5).")
+                        }
+                        (7, b'G') if fonts => {
+                            // Step 1680: the templates and recent documents.
+                            match quillstart::run(shell, win, (w(), h()), folder) {
+                                Chosen::File(t) if t.as_str() != file => {
+                                    next = Some(t);
+                                    break 'run;
+                                }
+                                Chosen::Open => ctx.feed(b"\x1bOR"),
+                                _ => {}
+                            }
+                            page.moved();
+                        }
+                        (7, b'H') if styled && fonts => {
+                            // Step 1690: the document as slides.
+                            match crate::quillshow::in_quill(shell, win, doc.text(), file, doc.at) {
+                                Ok(at) => doc.at = at.min(doc.text().len()),
+                                Err(why) => note = why,
+                            }
+                            anchor = None;
                         }
                         (7, b'Y') => picker = Some(Picker::phrases(shell, range(anchor, doc.at).is_some())),
                         (7, b'S') => {
@@ -2544,6 +2697,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             note = "";
                         }
                         (_, 0x05) => exporting = true,
+                        (_, 0x0F) if page.paged() && kind == neo_page::Kind::Md => {
+                            let open = quillnav::toggle();
+                            nav.focus(open, &doc);
+                            page.moved();
+                        }
                         (_, 0x0F) => {
                             outline = Some(0);
                             if headings(&doc).is_empty() {
@@ -2809,7 +2967,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             if let Some(to) = d.done(&mut page, &mut doc, env, (x, y), sel) {
                                 anchor = to;
                             }
-                            if words {
+                            if words && brush.holds() && page.paged() {
+                                // Step 1681: what was marked is painted.
+                                brush.used(&mut page, &mut doc, &mut anchor);
+                                (last_kind, typed_since) = (0, true);
+                            } else if words {
                                 mini.show(&page, &doc, env, range(anchor, doc.at));
                             }
                             redraw = true;
@@ -2961,6 +3123,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             mini.show(&page, &doc, env, range(anchor, doc.at));
             redraw = true;
         }
+        if nav.escape() {
+            (redraw, esc) = (true, 0);
+        }
+        redraw |= nav.waits(&doc);
         if side.escape() || macros.escape() {
             redraw = true;
         }
@@ -2998,6 +3164,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             panel = None;
             esc = 0;
             redraw = true;
+        }
+        if esc == 1 && brush.down() {
+            note = tr_static("Četkica je spuštena.", "The brush is put down.");
+            (esc, redraw) = (0, true);
         }
         if esc == 1 && (exporting || picking || outline.is_some() || manual.is_some()) {
             exporting = false;
@@ -3037,6 +3207,21 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             } else {
                 break;
             }
+        }
+        if told.as_mut().is_some_and(Tell::escape) {
+            (told, redraw) = (None, true);
+        }
+        let moves = told.is_some() || panel.is_some() && quillbrush::wanted();
+        if moves != follows {
+            follows = moves;
+            let _ = win.want_moves(moves);
+        }
+        match &panel {
+            Some(p) => {
+                let env = Env { shell: &*shell, folder };
+                redraw |= preview.show(&mut page, &mut doc, env, p, &mut anchor);
+            }
+            None => redraw |= preview.off(&mut page, &mut doc, &mut anchor),
         }
         if redraw {
             if core::mem::take(&mut doc.full) {
@@ -3078,6 +3263,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 &view,
                 (big.tally(doc.text())[0] as usize, marked(&doc, view.sel)),
             );
+            if page.paged() && quillnav::on() {
+                let s = Set::of(&doc, kind, shell, folder);
+                nav.draw(&win.canvas, &doc, &s, page.place.pages, page.place.page, &find[..find_n]);
+            }
             if page.paged() && quillside::on() {
                 let env = Env { shell: &*shell, folder };
                 side.draw(&win.canvas, &page, &doc, &Set::of(&doc, kind, shell, folder), env);
@@ -3119,6 +3308,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             if let Some(p) = &picker {
                 p.draw(&win.canvas);
             }
+            if let Some(t) = &told {
+                t.draw(&win.canvas, &keys);
+            }
             if ctx.at.is_some() {
                 let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                 ctx.draw(win, &entries, &MENU_COLORS);
@@ -3135,13 +3327,17 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         // Every 5 seconds; a long book, which takes longer to write, less
         // often: 1 MB every 21.
-        if typed_since && doc.changed && neo_rt::clock() >= kept_at + 5 + (doc.n >> 16) as u64 {
+        if typed_since && !preview.is_on() && doc.changed && neo_rt::clock() >= kept_at + 5 + (doc.n >> 16) as u64 {
             crate::session::keep(shell, file, &doc.b[..doc.n]);
             crate::session::opened(shell, file, doc.at);
             kept_at = neo_rt::clock();
             typed_since = false;
         }
         neo_rt::sleep(1);
+    }
+    preview.off(&mut page, &mut doc, &mut anchor);
+    if follows {
+        let _ = win.want_moves(false);
     }
     quiet.end(win, &mut page, big.tally(doc.text())[0]);
     if doc.changed && !came && next.is_none() && crate::quillcmd::formatted(doc.text()) {

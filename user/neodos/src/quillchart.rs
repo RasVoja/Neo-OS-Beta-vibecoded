@@ -716,7 +716,7 @@ fn picture_name(f: &str) -> bool {
 }
 
 /// The next word, with the quotes taken off, and whether it had them.
-fn word<'a>(rest: &mut &'a str) -> Option<(&'a str, bool)> {
+pub fn word<'a>(rest: &mut &'a str) -> Option<(&'a str, bool)> {
     let t = rest.trim_start_matches([' ', ',']);
     if t.is_empty() {
         return None;

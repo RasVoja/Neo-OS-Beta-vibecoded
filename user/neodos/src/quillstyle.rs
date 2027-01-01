@@ -127,6 +127,10 @@ pub fn usual() -> usize {
 /// How the styles look in this document.
 pub fn sheet(t: &str) -> Sheet<'_> {
     let mut s = rich::sheet(&PLAIN);
+    // Step 1684: the font of documents from Prefs.
+    if let Some(f) = crate::fonts::document() {
+        s.s[0].font = Some(f);
+    }
     let k = usual();
     // A document with styles of its own is not dressed over.
     if k > 0 && !rich::front(t).0.contains("style.") {
@@ -411,6 +415,7 @@ pub fn apply_env(name: &str) {
     if [
         "quillview",
         "quillset",
+        "docfont",
         "quillunit",
         "quillcodes",
         "quillkeys",
@@ -425,6 +430,9 @@ pub fn apply_env(name: &str) {
         "quillmini",
         "quillpaper",
         "quillzoom",
+        "quillnav",
+        "quillstart",
+        "quillpreview",
     ]
     .iter()
     .any(|n| name.eq_ignore_ascii_case(n))
@@ -447,7 +455,10 @@ pub fn apply_env(name: &str) {
                 | crate::quilltabs::bits() << 40
                 | crate::quillside::bits() << 43
                 | (crate::quillmini::on() as u64) << 46
-                | crate::quillsheet::bits() << 47,
+                | crate::quillsheet::bits() << 47
+                | crate::quillnav::bits() << 52
+                | (crate::quillstart::wanted() as u64) << 54
+                | (crate::quillbrush::wanted() as u64) << 55,
         );
     }
 }

@@ -622,6 +622,7 @@ fn draw(shell: &Shell, arg: &str) {
     }
     let show_hidden = switch("drawerhidden", false);
     let show_notes = switch("drawernotes", true);
+    let lines = crate::iconsets::labels()[2].min(2) as usize;
     if show_notes {
         crate::notes::load();
     }
@@ -678,14 +679,18 @@ fn draw(shell: &Shell, arg: &str) {
         }
         let kind = icon(c, (cx + (CELL_W - 48) / 2, cy + 2), dir, file);
         counts[kind as usize] += 1;
-        // The name under it: the part after the last /, ten letters.
+        // The name under it: the part after the last /, in two lines, or
+        // one above a note, cut in the middle (step 1685).
         let short = file.rsplit('/').next().unwrap_or(file);
-        let cut = short.char_indices().nth(10).map_or(short.len(), |(k, _)| k);
-        let tw = short[..cut].chars().count() as i32 * 8;
-        c.text(cx + (CELL_W - tw) / 2, cy + 56, &short[..cut], 1, INK);
+        let noted = show_notes.then(|| crate::notes::note(v, file)).flatten();
+        let most = if noted.is_some() { 1 } else { lines };
+        let top = if most == 1 { 56 } else { 51 };
+        neo_gfx::names::lay(short, CELL_W - 4, most, &neo_gfx::label_width, &mut |k, t| {
+            c.label(cx + (CELL_W - neo_gfx::label_width(t)) / 2, cy + top + k as i32 * 13, t, INK);
+        });
         // The Note column (step 764): a yellow corner on the icon and the
         // note's first ten letters under the name.
-        if let Some(note) = show_notes.then(|| crate::notes::note(v, file)).flatten() {
+        if let Some(note) = noted {
             c.rect(cx + (CELL_W + 48) / 2 - 10, cy + 2, 10, 10, 0xF2D24A);
             c.frame(cx + (CELL_W + 48) / 2 - 10, cy + 2, 10, 10, 0x806A10);
             let cut = note.char_indices().nth(10).map_or(note.len(), |(k, _)| k);

@@ -15,7 +15,7 @@ pub struct Ctx {
     /// Where the open menu is; None when closed.
     pub at: Option<(i32, i32)>,
     hover: Option<usize>,
-    typed: [u8; 8],
+    typed: [u8; 40],
     /// The last key came from `feed`, not from the keyboard.
     pub fed: bool,
     typed_n: usize,
@@ -36,7 +36,7 @@ impl Ctx {
         Ctx {
             at: None,
             hover: None,
-            typed: [0; 8],
+            typed: [0; 40],
             fed: false,
             typed_n: 0,
             esc: 0,
@@ -178,7 +178,7 @@ impl Ctx {
                 self.at = None;
                 return false;
             }
-            Event::Release { .. } | Event::Colour(_) | Event::Look => {}
+            Event::Release { .. } | Event::Move { .. } | Event::Colour(_) | Event::Look => {}
             _ => {
                 // Any other key or a click outside closes it.
                 self.at = None;

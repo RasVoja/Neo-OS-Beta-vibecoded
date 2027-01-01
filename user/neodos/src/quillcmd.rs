@@ -26,7 +26,7 @@ use neo_page::Kind;
 use neo_rt::println;
 
 /// Room for a document and what is added to it.
-const ROOM: usize = crate::quillbig::WORK;
+pub const ROOM: usize = crate::quillbig::WORK;
 
 /// Words of a line; "..." is one word.
 pub struct Words<'a>(pub &'a str);
@@ -86,7 +86,7 @@ fn write_file(shell: &Shell, file: &str, text: &[u8], from: &str) -> bool {
 }
 
 /// Reads, changes and writes a document; says when it could not.
-fn change(shell: &Shell, file: &str, f: impl FnOnce(&mut Text) -> bool) -> bool {
+pub fn change(shell: &Shell, file: &str, f: impl FnOnce(&mut Text) -> bool) -> bool {
     if kind_of(file) == Kind::Html {
         println!(
             "{}",
@@ -109,7 +109,7 @@ fn change(shell: &Shell, file: &str, f: impl FnOnce(&mut Text) -> bool) -> bool 
 }
 
 /// The document laid out on paper, for `f`.
-fn laid<R>(shell: &Shell, file: &str, f: impl FnOnce(&Set) -> R) -> Option<R> {
+pub fn laid<R>(shell: &Shell, file: &str, f: impl FnOnce(&Set) -> R) -> Option<R> {
     let mut m = Moment::new(ROOM)?;
     let n = read(shell, file, &mut m)?;
     let t = core::str::from_utf8(&m[..n]).ok()?;
@@ -176,7 +176,24 @@ fn instead(shell: &Shell, name: Option<&str>, to: Option<&str>) -> bool {
 pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
     let mut w = Words(rest);
-    if is("fonts", "fontovi") {
+    if is("show", "slajdovi") || is("slides", "prezentacija") {
+        // Step 1690.
+        crate::quillshow::command(shell, rest);
+    } else if is("nav", "navigacija") {
+        // Step 1679.
+        crate::quillnav::dos(shell, rest);
+    } else if is("preview", "pregled") {
+        // Step 1681.
+        crate::quillbrush::preview_dos(rest);
+    } else if is("do", "uradi") {
+        // Step 1682.
+        crate::quilltell::dos(shell, rest);
+    } else if is("brush", "cetkica") {
+        crate::quillbrush::brush_dos(shell, rest);
+    } else if is("start", "pocetak") {
+        // Step 1680.
+        crate::quillstart::dos(shell, rest);
+    } else if is("fonts", "fontovi") {
         match w.next() {
             Some(x) if one_of(x, &["instead", "umesto"]) => return instead(shell, w.next(), w.next()),
             Some(file) => return fonts_of(shell, file),
@@ -377,7 +394,7 @@ fn stats(shell: &Shell, file: Option<&str>) {
 }
 
 /// The owner's own templates, and the most shown.
-const MINE: &str = "DH0:Templates/";
+pub const MINE: &str = "DH0:Templates/";
 pub const OWN: usize = 8;
 
 /// Their file names.

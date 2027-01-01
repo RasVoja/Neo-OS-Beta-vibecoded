@@ -190,6 +190,9 @@ pub struct Panel {
     /// The owner's own templates.
     pub mine: [Txt; crate::quillcmd::OWN],
     pub mine_n: usize,
+    /// The arrows or the pointer chose the row: it is tried on the text
+    /// (step 1681).
+    tried: bool,
 }
 
 const ROW: i32 = 22;
@@ -218,6 +221,7 @@ impl Panel {
             size: (0, 0),
             mine: [Txt::new(); crate::quillcmd::OWN],
             mine_n: 0,
+            tried: false,
         }
     }
 
@@ -358,9 +362,58 @@ impl Panel {
         }
     }
 
+    /// What to try on the text now, as `Answer::Pick` says it.
+    pub fn tries(&self) -> Option<u32> {
+        if !self.tried || !self.typed.as_str().is_empty() {
+            return None;
+        }
+        match self.what {
+            What::Colour | What::Marker => Some(colour(self.sel)),
+            What::Fonts if !quillfont::asked().as_str().is_empty() => None,
+            What::Fonts | What::Sizes | What::Styles => match self.pick(self.sel) {
+                Answer::Pick(k) => Some(k),
+                _ => None,
+            },
+            _ => None,
+        }
+    }
+
+    /// The pointer is at this place, no button held: its row is the one
+    /// the arrows are on. True when that changed something.
+    pub fn hover(&mut self, x: i32, y: i32) -> bool {
+        if !matches!(self.what, What::Colour | What::Marker | What::Fonts | What::Sizes | What::Styles) {
+            return false;
+        }
+        let (bx, by, bw, bh) = self.area();
+        let inside = (bx..bx + bw).contains(&x) && (by..by + bh).contains(&y);
+        let k = match self.what {
+            _ if !inside => None,
+            What::Colour | What::Marker => {
+                let (c, r) = ((x - bx - 8).div_euclid(24), (y - by - 8).div_euclid(24));
+                match r {
+                    0..=4 if (0..8).contains(&c) => Some((r * 8 + c) as usize),
+                    5.. if x < bx + bw / 2 => Some(PALETTE.len()),
+                    _ => None,
+                }
+            }
+            _ => {
+                let k = self.top + ((y - by - 4).max(0) / self.row_tall()) as usize;
+                Some(k).filter(|k| *k < self.rows() && matches!(self.pick(*k), Answer::Pick(_)))
+            }
+        };
+        let was = (self.tried, self.sel);
+        self.tried = k.is_some();
+        if let Some(k) = k {
+            self.sel = k;
+            self.typed = Txt::new();
+        }
+        was != (self.tried, self.sel)
+    }
+
     /// An arrow: `A` up, `B` down, `C` right, `D` left.
     pub fn arrow(&mut self, k: u8) {
         self.settle();
+        self.tried = true;
         let on = matches!(k, b'B' | b'C');
         let step = |v: usize, n: usize| if on { (v + 1) % n } else { (v + n - 1) % n };
         match self.what {

@@ -49,6 +49,8 @@ pub struct Big {
     pub draft_for: Cell<u64>,
     /// Pages and height the last time all of it was laid out.
     pub pages: Cell<i32>,
+    /// Counts the changes: what is drawn from the text knows its age.
+    pub rev: Cell<u32>,
     pub tall: Cell<i32>,
     pub kind: Kind,
     styled: bool,
@@ -105,6 +107,7 @@ impl Big {
             paged_for: Cell::new(0),
             draft_for: Cell::new(0),
             pages: Cell::new(1),
+            rev: Cell::new(1),
             tall: Cell::new(0),
             kind,
             styled,
@@ -115,6 +118,7 @@ impl Big {
 
     /// `t` had `old` bytes at `a`, now `new` stand there.
     pub fn changed(&self, t: &str, a: usize, old: usize, new: usize) {
+        self.rev.set(self.rev.get() + 1);
         let c = self.parts.borrow_mut().changed(t, a, old, new);
         self.paged.borrow_mut().changed(c);
         self.draft.borrow_mut().changed(c);

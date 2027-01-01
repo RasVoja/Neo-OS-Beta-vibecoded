@@ -543,7 +543,11 @@ impl Place {
                 let base = r.y + r.base;
                 let size = r.face.half as i32 * 10;
                 if tick > 0 {
-                    let (x, y, d) = (px(r.x - 320), py(base - size * 7 / 10), self.px(size * 7 / 10).max(7));
+                    let (x, y, d) = (
+                        px(r.x - 320),
+                        py(base - size * 7 / 10),
+                        self.px(size * 7 / 10).max(if self.ink { 2 } else { 7 }),
+                    );
                     c.frame(x, y, d, d, INK);
                     if tick == 2 {
                         c.line(x + 2, y + d / 2, x + d / 2 - 1, y + d - 3, 2, ACCENT);
@@ -586,7 +590,10 @@ impl Place {
             let y = base - self.px(sheet::lift(f));
             let x4 = x0 * 4 + (p.x as i64 * 4 * self.k / 150_000) as i32;
             let (a, b) = (px(p.x), px(p.x + p.w));
-            if matches!(p.l.ch, neo_page::OBJECT | '\n') {
+            if p.l.ch == '\n' {
+                continue;
+            }
+            if p.l.ch == neo_page::OBJECT {
                 // A picture inside a line of text.
                 c.rect(a + 1, y - 12, b - a - 2, 14, GREY);
                 c.frame(a + 1, y - 12, b - a - 2, 14, LINE);

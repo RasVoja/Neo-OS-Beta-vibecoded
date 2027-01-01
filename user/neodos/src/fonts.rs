@@ -2,7 +2,8 @@
 //! font is and whether it carries every Serbian letter, Latin and
 //! Cyrillic, read with neo-font.library (alias diskfont.library).
 //! `FONTS <file.ttf>`; `FONTS LIST` names the families and their faces,
-//! `FONTS CHECK` what is missing (step 1686).
+//! `FONTS CHECK` what is missing (step 1686). `FONTS SET` chooses the font
+//! of the system, the icons' names, documents and Neo DOS (step 1684).
 //!
 //! End user: Programs › *Fonts*, a window with every font written in
 //! itself, plain, bold, italic and both. Power user: the commands, and
@@ -30,8 +31,15 @@ pub fn command(shell: &Shell, arg: &str) {
     if is("list", "spisak") || is("list family", "list families") || is("check", "provera") {
         return list(shell, is("check", "provera"));
     }
-    if let Some(rest) = after_system(file) {
-        return system(rest);
+    let first = file.split(' ').next().unwrap_or("");
+    let rest = file[first.len()..].trim();
+    let word = |list: &[&str]| list.iter().any(|w| first.eq_ignore_ascii_case(w));
+    if word(&["system", "sistem"]) {
+        return set(file);
+    } else if word(&["set", "postavi"]) {
+        return set(rest);
+    } else if word(&["text", "tekst"]) {
+        return text_size(rest);
     }
     if file.split(' ').next().is_some_and(|w| ["shape", "slog"].iter().any(|s| w.eq_ignore_ascii_case(s))) {
         return shape(shell, file.split_once(' ').map_or("", |r| r.1));
@@ -169,61 +177,154 @@ fn star(shell: &Shell, name: &str) {
     }
 }
 
-/// What follows `SYSTEM` (`SISTEM`), or `None`.
-fn after_system(arg: &str) -> Option<&str> {
-    let word = arg.split(' ').next()?;
-    ["system", "sistem"].iter().any(|w| word.eq_ignore_ascii_case(w)).then(|| arg[word.len()..].trim())
+/// The four places with a font of their own (step 1684): the variable, the
+/// names, and the word of `FONTS SET`.
+const PLACES: [(&[u8], (&str, &str), [&str; 2]); 4] = [
+    (b"sysfont", ("Sistem", "System"), ["SISTEM", "SYSTEM"]),
+    (b"iconfont", ("Natpisi ikona", "Icons' names"), ["IKONE", "ICONS"]),
+    (b"docfont", ("Dokumenti", "Documents"), ["DOKUMENTI", "DOCUMENTS"]),
+    (b"dosfont", ("Neo DOS", "Neo DOS"), ["NEODOS", "DOS"]),
+];
+const DOCS: usize = 2;
+/// The fonts for documents in Prefs, the first is Quill's usual one.
+const PAPER_FONTS: [&str; 6] = ["PT Serif", "PT Sans", "Noto Serif", "Open Sans", "Caladea", "Carlito"];
+
+fn var(place: usize) -> &'static str {
+    crate::looks::now_text(PLACES[place].0).trim()
+}
+fn fonts_of(place: usize) -> &'static [(&'static str, &'static str)] {
+    if place == 3 {
+        &smooth::CELLS
+    } else {
+        &smooth::FONTS
+    }
+}
+/// What the person chose there: the font's number (`smooth::LOOK` is the
+/// look's own) and the size (0 the look's own).
+fn choice(place: usize) -> (u64, u32) {
+    smooth::parse_in(fonts_of(place), var(place)).unwrap_or((smooth::LOOK, 0))
+}
+/// The font a new document is written in, when the person chose one.
+pub fn document() -> Option<&'static str> {
+    Some(var(DOCS).trim_matches('"')).filter(|v| !v.is_empty() && !v.eq_ignore_ascii_case("look"))
+}
+/// The font and size of a place now, and whether the look chose it.
+fn now(place: usize) -> (&'static str, u32, bool) {
+    if place == DOCS {
+        return (document().unwrap_or(PAPER_FONTS[0]), 0, document().is_none());
+    }
+    let look = crate::look_number(crate::looks::now_text(b"look"));
+    if look == 7 {
+        return (smooth::FONTS[0].0, 0, true);
+    }
+    let of = neo_look::fonts::of(look);
+    let (mut k, mut size) = choice(place);
+    let by_look = k == smooth::LOOK && (place != 1 || choice(0).0 == smooth::LOOK);
+    // The names of icons go with the system unless chosen alone.
+    if place == 1 {
+        let all = choice(0);
+        k = if k == smooth::LOOK { all.0 } else { k };
+        size = if size == 0 { all.1 } else { size };
+    }
+    let (own, own_size) = [(of.system, of.size), (of.icons, of.icon_size), (0, 0), (of.columns, 0)][place];
+    let k = if k == smooth::LOOK { own as u64 } else { k };
+    (fonts_of(place)[k as usize].0, if size == 0 { own_size as u32 } else { size }, by_look)
 }
 
-/// The system's letters now: the font's number in `smooth::FONTS`, points.
-fn letters() -> (usize, u32) {
-    let t = crate::var_value(b"sysfont").and_then(|v| core::str::from_utf8(v).ok()).unwrap_or("");
-    smooth::parse(t).unwrap_or((1, 10))
-}
-
-/// Tells the desk which letters to write in (from SETENV, so at start too).
+/// Tells the desk which fonts to write in (from SETENV, so at start too).
 pub fn apply_env(name: &str, _text: &str) {
-    if name.eq_ignore_ascii_case("sysfont") {
-        let (k, size) = letters();
-        neo_rt::tell_desk(neo_rt::MENU_PREFS, 26, k as u64 | (size as u64) << 8);
+    if PLACES.iter().any(|p| name.as_bytes().eq_ignore_ascii_case(p.0)) {
+        let doc = document().map_or(Some(0), |d| PAPER_FONTS.iter().position(|f| f.eq_ignore_ascii_case(d)));
+        let (sys, icons, dos) = (choice(0), choice(1), choice(3));
+        let word = sys.0
+            | (sys.1 as u64) << 4
+            | icons.0 << 8
+            | (icons.1 as u64) << 12
+            | dos.0 << 16
+            | (doc.unwrap_or(15) as u64) << 20;
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 26, word);
     }
 }
 
-/// `FONTS SYSTEM ["Noto Sans"|"PT Sans"|Inter|OFF] [9..12]` (step 1683).
-fn system(arg: &str) {
-    let (now, size) = letters();
-    let mut t = Txt::new();
-    if let Ok(n) = arg.parse::<u32>() {
-        let _ = write!(t, "{} {}", smooth::FONTS[now.max(1)].0, n);
-    } else if !arg.is_empty() {
-        t.push(arg.get(..40).unwrap_or(arg));
-        // A font without a size keeps the size.
-        if !arg.rsplit(' ').next().is_some_and(|w| w.parse::<u32>().is_ok()) {
-            let _ = write!(t, " {}", size);
+/// `FONTS SET SYSTEM|ICONS|DOCUMENTS|DOS <font|LOOK> [9..12]` (step 1684);
+/// `FONTS SYSTEM` is the same for the first.
+fn set(arg: &str) {
+    let word = arg.split(' ').next().unwrap_or("");
+    let Some(place) = PLACES.iter().position(|p| p.2.iter().any(|w| w.eq_ignore_ascii_case(word))) else {
+        println!("FONTS SET SYSTEM|ICONS|DOCUMENTS|DOS <font|LOOK> [9..12]");
+        return crate::scripts::set_rc(10);
+    };
+    let arg = arg[word.len()..].trim();
+    if arg.is_empty() {
+        return told(place);
+    }
+    let mut line = Txt::new();
+    if place == DOCS {
+        let name = arg.trim_matches('"');
+        line.push(name.get(..44).unwrap_or(name));
+    } else {
+        let (old, size) = choice(place);
+        let asked = match arg.parse::<u32>() {
+            Ok(n) => (9..=12).contains(&n).then_some((old, n)),
+            // A font without a size keeps the size.
+            _ => smooth::parse_in(fonts_of(place), arg)
+                .map(|(k, n)| (k, if n == 0 && k != smooth::LOOK { size } else { n })),
+        };
+        let Some((k, size)) = asked else {
+            println!("FONTS SET {} LOOK [9..12]", PLACES[place].2[1]);
+            for f in fonts_of(place) {
+                println!("  \"{}\"", f.0);
+            }
+            return crate::scripts::set_rc(10);
+        };
+        line.push(fonts_of(place).get(k as usize).map_or("look", |f| f.0));
+        if size > 0 && place != 3 {
+            let _ = write!(line, " {}", size);
         }
     }
-    if !arg.is_empty() {
-        let Some((k, size)) = smooth::parse(t.as_str()) else {
-            println!(
-                "{}",
-                tr(
-                    "FONTS SYSTEM \"Noto Sans\", \"PT Sans\", Inter ili OFF, veličina 9 do 12.",
-                    "FONTS SYSTEM \"Noto Sans\", \"PT Sans\", Inter or OFF, size 9 to 12."
-                )
-            );
-            crate::scripts::set_rc(10);
-            return;
-        };
-        let mut line = Txt::new();
-        let _ = write!(line, "{} {}", if k == 0 { "off" } else { smooth::FONTS[k].0 }, size);
-        crate::looks::keep("sysfont", line.as_str());
+    crate::looks::keep(core::str::from_utf8(PLACES[place].0).unwrap_or(""), line.as_str());
+    told(place);
+}
+
+fn told(place: usize) {
+    let (font, size, by_look) = now(place);
+    // The pixel fonts have one size.
+    let size = if font.starts_with("Neo ") { 0 } else { size };
+    let mut t = tr(PLACES[place].1 .0, PLACES[place].1 .1);
+    let _ = write!(t, ": {}", font);
+    if size > 0 {
+        let _ = write!(t, " {}", size);
     }
-    let (k, size) = letters();
-    if k == 0 {
-        println!("{}", tr("Sistem piše pikselskim slovima Neo 8x16.", "The system writes in the pixel font Neo 8x16."));
-    } else {
-        println!("{} {} {}.", tr("Sistem piše fontom", "The system writes in"), smooth::FONTS[k].0, size);
+    let why = match (by_look, place) {
+        (false, _) => tr(" (tvoj izbor)", " (your choice)"),
+        (_, DOCS) => tr(" (isti u svakom izgledu)", " (the same in every look)"),
+        _ => tr(" (kao izgled)", " (as the look)"),
+    };
+    println!("{}{}", t.as_str(), why);
+}
+
+/// `LOOK FONTS` (step 1684): what is written in now and why.
+pub fn of_look() {
+    (0..PLACES.len()).for_each(told);
+}
+
+/// `FONTS TEXT 1..8`: one scale for the size of everything written; 1 to 4
+/// are 9 to 12 points, from 5 the whole desk grows (SCALE).
+fn text_size(arg: &str) {
+    let Some(n) = arg.trim().parse::<u32>().ok().filter(|n| (1..=8).contains(n)) else {
+        println!(
+            "FONTS TEXT 1..8: {}",
+            tr("1 do 4 slova, 5 do 8 ceo sto", "1 to 4 the letters, 5 to 8 the whole desk")
+        );
+        return crate::scripts::set_rc(10);
+    };
+    let scale = ["100", "125", "150", "175", "200"][n.saturating_sub(4) as usize];
+    if crate::access::scale_now() != scale.parse().unwrap_or(100) {
+        crate::access::scale(scale);
     }
+    let mut t = Txt::new();
+    let _ = write!(t, "system {}", 8 + n.min(4));
+    set(t.as_str());
 }
 
 const FACE: [(&str, &str); 4] =
@@ -320,28 +421,71 @@ const INK: u32 = 0x202020;
 const MUTED: u32 = 0x5C5C5C;
 const PICK: u32 = 0xC8DAEE;
 const LINE: u32 = 0xD4D8DC;
-const ROWS: usize = 15;
+const ROWS: usize = 11;
 const LY: i32 = 30;
 const RH: i32 = 22;
 /// The list's width, and where the sample begins.
 const LW: i32 = 196;
 const SX: i32 = 212;
 
-static MENU: [Row; 5] = [
+static MENU: [Row; 9] = [
     row("Veća slova", "Larger letters", ("+", "+"), b"+"),
     row("Manja slova", "Smaller letters", ("-", "-"), b"-").under(),
-    row("Ovim fontom piše sistem", "The system writes in this font", ("S", "S"), b"s").under(),
+    row("Ovim fontom piše sistem", "The system writes in this font", ("S", "S"), b"s"),
+    row("Natpisi ikona u ovom fontu", "Icons' names in this font", ("N", "N"), b"n"),
+    row("Novi dokumenti u ovom fontu", "New documents in this font", ("D", "D"), b"d"),
+    row("Neo DOS u ovom fontu", "Neo DOS in this font", ("O", "O"), b"o"),
+    row("Sve kao izgled", "Everything as the look", ("L", "L"), b"l").under(),
     row("Omiljeni (da/ne)", "Favourite (on/off)", ("*", "*"), b"*").under(),
     row("Zatvori", "Close", ("Esc", "Esc"), b"\x1b"),
 ];
 
 /// The button of a font looked at from a folder.
-const INSTALL: (i32, i32, i32, i32) = (W - 170, H - 29, 130, 24);
+const INSTALL: (i32, i32, i32, i32) = (W - 170, H - 24, 130, 22);
 
-/// The family's number among the fonts the system can write in.
-fn in_system(sel: usize) -> Option<usize> {
+/// Where the four places begin, and how high one is.
+const PY: i32 = 277;
+const PH: i32 = 24;
+
+/// Whether the family can be the font of that place.
+fn can(sel: usize, place: usize) -> bool {
     let name = quillfont::names()[sel].as_str();
-    smooth::FONTS.iter().position(|f| f.0 == name && !f.1.is_empty())
+    place == DOCS || fonts_of(place).iter().any(|f| f.0 == name && !f.1.is_empty())
+}
+/// The family into the place.
+fn put(sel: usize, place: usize) {
+    if can(sel, place) {
+        let mut t = Txt::new();
+        let _ = write!(t, "{} \"{}\"", PLACES[place].2[1], quillfont::names()[sel].as_str());
+        set(t.as_str());
+    }
+}
+/// The four places: whose font it is now, with a sample; those the chosen
+/// family can go into have a button (grey where it cannot).
+fn places(c: &Canvas, sel: usize) {
+    for (k, p) in PLACES.iter().enumerate() {
+        let y = PY + k as i32 * PH;
+        c.rect(8, y, W - 16, PH - 3, PANEL);
+        c.frame(8, y, W - 16, PH - 3, LINE);
+        c.label(14, y + 3, tr(p.1 .0, p.1 .1).as_str(), ACCENT);
+        let (font, size, _) = now(k);
+        let mut t = Txt::new();
+        t.push(font);
+        if size > 0 {
+            let _ = write!(t, " {}", size);
+        }
+        c.label(118, y + 3, t.as_str(), INK);
+        let sample = tr("Žuti đak, Њу Љиг 123", "Quick fox, Žuti Њу 123");
+        match quillfont::names().iter().position(|n| n.as_str() == font) {
+            Some(f) => quillfont::text(c, &face(f, 0), 280, y + 16, sample.as_str(), 16, INK),
+            _ => c.letters(None, 280, y + 3, sample.as_str(), 1, INK),
+        };
+        let on = can(sel, k);
+        c.rect(W - 142, y + 2, 130, PH - 7, if on { ACCENT } else { LINE });
+        let t = tr("Stavi izabrani", "Put the chosen");
+        let x = W - 142 + (130 - neo_gfx::label_width(t.as_str())) / 2;
+        c.label(x, y + 2, t.as_str(), if on { PAPER } else { MUTED });
+    }
 }
 
 fn draw(c: &Canvas, at: usize, px: i32, file: Option<(&str, &Txt)>) {
@@ -377,7 +521,7 @@ fn draw(c: &Canvas, at: usize, px: i32, file: Option<(&str, &Txt)>) {
     let has = quillfont::cuts(sel);
     let sample = tr("Šta će žaba, Đorđe? град потпис fi AV", "A quick fox, Šabac, град потпис fi AV");
     for style in 0..4 {
-        let y = LY + 8 + style as i32 * 76;
+        let y = LY + 4 + style as i32 * 60;
         let mut t = Txt::new();
         t.push(tr(FACE[style].0, FACE[style].1).as_str());
         if !has[style] {
@@ -394,12 +538,13 @@ fn draw(c: &Canvas, at: usize, px: i32, file: Option<(&str, &Txt)>) {
                 end -= 1;
             }
         }
-        quillfont::text(c, &f, SX + 10, y + 22 + px, &sample.as_str()[..end], px, INK);
+        quillfont::text(c, &f, SX + 10, y + 18 + px, &sample.as_str()[..end], px, INK);
     }
+    places(c, sel);
     if let Some((name, said)) = file {
         // A file looked at, not in Quill's list yet.
         let done = !said.as_str().is_empty();
-        c.label(8, H - 24, if done { said.as_str() } else { name }, if done { INK } else { MUTED });
+        c.label(8, H - 21, if done { said.as_str() } else { name }, if done { INK } else { MUTED });
         if !done {
             let (x, y, w, h) = INSTALL;
             c.rect(x, y, w, h, ACCENT);
@@ -426,7 +571,7 @@ fn draw(c: &Canvas, at: usize, px: i32, file: Option<(&str, &Txt)>) {
         );
     }
     let t = t.as_str();
-    c.label(8, H - 24, t.get(..77).unwrap_or(t), MUTED);
+    c.label(8, H - 21, t.get(..77).unwrap_or(t), MUTED);
 }
 
 /// The window; `file` is a font somewhere else, to look at and install.
@@ -455,7 +600,8 @@ fn window(shell: &Shell, file: Option<&str>) {
         while let Some(ev) = ctx.next_key(&win) {
             redraw = true;
             let sel = quillfont::rows()[at] as usize;
-            if ctx.table(&ev, (W, H), |_, _| (&MENU, if in_system(sel).is_some() { 0b11111 } else { 0b11011 })) {
+            let bits = (0..4).filter(|p| can(sel, *p)).fold(0b1_1100_0011, |b, p| b | 4 << p);
+            if ctx.table(&ev, (W, H), |_, _| (&MENU, bits)) {
                 continue;
             }
             match ev {
@@ -469,7 +615,7 @@ fn window(shell: &Shell, file: Option<&str>) {
                         _ => {}
                     }
                 }
-                Event::Key(b'+' | b'=') => (esc, px) = (0, (px + 2).min(36)),
+                Event::Key(b'+' | b'=') => (esc, px) = (0, (px + 2).min(28)),
                 Event::Key(b'-') => (esc, px) = (0, (px - 2).max(10)),
                 Event::Key(b'*') => {
                     quillfont::star(sel);
@@ -487,13 +633,20 @@ fn window(shell: &Shell, file: Option<&str>) {
                 {
                     said = copied(shell, file.unwrap_or(""), said);
                 }
-                Event::Key(b's' | b'S') => {
+                Event::Key(k) if b"sndo".contains(&k.to_ascii_lowercase()) => {
                     esc = 0;
-                    if let Some(k) = in_system(sel) {
-                        let mut t = Txt::new();
-                        let _ = write!(t, "\"{}\"", smooth::FONTS[k].0);
-                        system(t.as_str());
+                    put(sel, b"sndo".iter().position(|c| *c == k.to_ascii_lowercase()).unwrap_or(0));
+                }
+                Event::Key(b'l' | b'L') => {
+                    esc = 0;
+                    for p in PLACES {
+                        crate::looks::keep(core::str::from_utf8(p.0).unwrap_or(""), "look");
                     }
+                }
+                Event::Click { x, y, buttons }
+                    if buttons & 1 != 0 && x >= W - 142 && (PY..PY + 4 * PH).contains(&y) =>
+                {
+                    put(sel, ((y - PY) / PH) as usize);
                 }
                 Event::Key(_) => esc = 0,
                 Event::Click { x, y, buttons } if buttons & 1 != 0 && (8..8 + LW).contains(&x) => {

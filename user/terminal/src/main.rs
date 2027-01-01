@@ -30,6 +30,8 @@ use neo_rt::{Error, Handle};
 
 const TEXT_PORT: Handle = 0;
 const TYPING: Handle = 1;
+/// The boot volume, for the font of Neo DOS (step 1684).
+const BOOT: Handle = 2;
 /// The kernel's tag for console text: `TEXT + n` carries n bytes.
 const TEXT: u64 = 0x40;
 
@@ -358,6 +360,7 @@ const MENU: [Entry<'static>; 8] = [
 const MENU_COLORS: Colors = Colors { page: 0xF6F7F8, ink: INK, muted: 0x7A8086, accent: 0x2F7A86, line: 0xB8BEC4 };
 
 fn run() -> Result<i64, Error> {
+    neo_gfx::on_smooth(|word| neo_gfx::smooth::program(BOOT, word));
     let win =
         Window::open_sized("Neo DOS", COLS as i32 * CW, ROWS as i32 * CH, MAX_COLS as i32 * CW, MAX_ROWS as i32 * CH)?;
     // Memory of its own for the history and the screen: shared pages (no
@@ -481,6 +484,7 @@ fn run() -> Result<i64, Error> {
             }
             match event {
                 Event::Release { .. }
+                | Event::Move { .. }
                 | Event::Colour(_)
                 | Event::Mouse { .. }
                 | Event::Held { .. }

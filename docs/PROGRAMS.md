@@ -301,13 +301,13 @@ The first three things:
 Every font Quill has, each written in itself: plain, bold, italic and both.
 
 - **Based on:** Neo's own code, neo-font.library; the fonts are free ones: Noto, PT, Liberation, DejaVu and more (FONTS:LICENCES.txt).
-- **Keys:** Arrows, + and - the size, S: the system writes in it (Noto Sans, PT Sans, Inter), right click, Esc; FONTS LIST, CHECK, SYSTEM "PT Sans" 11, SYSTEM OFF, VIEW, INSTALL, STAR, SHAPE. A star (*): favourite.
+- **Keys:** Arrows, + and - the size, S system, N icons, D documents, O Neo DOS, L all as the look; FONTS SET ICONS "PT Sans" 9, TEXT 1..8, LIST, CHECK, VIEW, INSTALL, STAR, SHAPE. A star (*): favourite.
 - **Found by:** F1, `HELP FONTS`
 
 The first three things:
 
 1. Arrows or a click pick a font; its look is at the right.
-2. The last line says what it stands in for, such as Arial.
+2. Below are System, Icons' names, Documents and Neo DOS: the button puts the chosen font there.
 3. Two clicks on a .ttf of yours in the Drawer, then Install.
 
 ## 20. Chart (CHART)

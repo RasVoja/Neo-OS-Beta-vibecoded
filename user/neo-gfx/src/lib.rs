@@ -19,6 +19,7 @@ pub mod font_readable;
 pub mod font_system;
 pub mod gadgets;
 pub mod icons;
+pub use neo_font::names;
 pub mod kit;
 pub mod residents;
 pub mod smooth;
@@ -279,7 +280,8 @@ impl Canvas {
         self.letters(label_font(), x, y, s, 1, c)
     }
 
-    fn letters(&self, smooth: Option<&Smooth>, x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
+    /// Words in a font of the caller's, `None` the 8x16 one.
+    pub fn letters(&self, smooth: Option<&Smooth>, x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
         let c = contrast::ink(c);
         let mut x4 = x * 4;
         for ch in s.chars() {
@@ -369,10 +371,18 @@ pub fn set_label(font: Option<&'static Smooth>) {
     LABEL.store(p, core::sync::atomic::Ordering::Relaxed);
 }
 
+/// The font of `Canvas::label`; `smooth()` when it has none of its own.
 fn label_font() -> Option<&'static Smooth> {
-    let text = smooth()?;
+    label_only().or_else(smooth)
+}
+
+/// The labels' own font, when there is one.
+pub fn label_only() -> Option<&'static Smooth> {
+    if readable_font() || system_font() {
+        return None;
+    }
     // Safe: only `set_label` stores here, and it takes a `'static`.
-    Some(unsafe { LABEL.load(core::sync::atomic::Ordering::Relaxed).as_ref() }.unwrap_or(text))
+    unsafe { LABEL.load(core::sync::atomic::Ordering::Relaxed).as_ref() }
 }
 
 /// How wide `Canvas::label` draws words.
@@ -411,7 +421,7 @@ pub fn text_width(s: &str, scale: i32) -> i32 {
     width_in(smooth(), s, scale)
 }
 
-fn width_in(font: Option<&Smooth>, s: &str, scale: i32) -> i32 {
+pub fn width_in(font: Option<&Smooth>, s: &str, scale: i32) -> i32 {
     let Some(f) = font else { return s.chars().count() as i32 * 8 * scale };
     let wide = s.chars().fold(0, |x, ch| match (f.wide)(ch, scale) {
         Some(w) => x + w,
@@ -506,14 +516,24 @@ impl Canvas {
 
 /// The rows of letter `i` of `font::CHARS` in the font chosen now. The
 /// readable font (step 1507) has no Cyrillic; those stay as they are.
-fn letter(i: usize) -> &'static [u8; 16] {
+fn letter(i: usize) -> [u8; 16] {
     if readable_font() && i < font_readable::GLYPHS.len() {
-        &font_readable::GLYPHS[i]
+        font_readable::GLYPHS[i]
     } else if system_font() {
-        &font_system::GLYPHS[i]
+        font_system::GLYPHS[i]
+    } else if BENCH.load(core::sync::atomic::Ordering::Relaxed) {
+        // Every stroke two pixels wide, where that closes no gap.
+        font::GLYPHS[i].map(|g| g | g >> 1 & !(g << 1))
     } else {
-        &font::GLYPHS[i]
+        font::GLYPHS[i]
     }
+}
+
+/// "Neo Bench" (step 1684): the 8x16 font as the Amiga's screens wrote,
+/// with strokes two pixels wide.
+static BENCH: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+pub fn set_bench(on: bool) {
+    BENCH.store(on, core::sync::atomic::Ordering::Relaxed);
 }
 
 /// `ACCESS FONT READABLE` (step 1507): Atkinson Hyperlegible Mono.
@@ -530,7 +550,7 @@ pub fn readable_font() -> bool {
 /// for the readable font, and a bit for smooth letters (step 1683).
 /// Returns true when something changed.
 fn take_look(a0: u64, a1: u64) -> bool {
-    let smooth = a1 >> 9 & 0xFF;
+    let smooth = a1 >> 9 & 0xFFF;
     let turned = TOLD_SMOOTH.swap(smooth, core::sync::atomic::Ordering::Relaxed) != smooth;
     if turned {
         let f = ON_SMOOTH.load(core::sync::atomic::Ordering::Relaxed);
@@ -597,6 +617,12 @@ pub enum Event {
     /// The left button let go after a press in the window; only for a
     /// window that asked with `want_release` (617).
     Release {
+        x: i32,
+        y: i32,
+    },
+    /// The pointer moved over the window with no button held, or left it
+    /// (-1, -1); only for a window that asked with `want_moves` (1681).
+    Move {
         x: i32,
         y: i32,
     },
@@ -800,6 +826,9 @@ impl Window {
                 neo_rt::EVENT_RELEASE if self.releases.get() => {
                     Event::Release { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
                 }
+                neo_rt::EVENT_MOVE => {
+                    Event::Move { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
+                }
                 neo_rt::EVENT_COLOUR => Event::Colour(m.a0 as u32),
                 neo_rt::EVENT_MOUSE if m.a1 & neo_rt::HOLD_ENDED != 0 => Event::HoldEnded,
                 neo_rt::EVENT_MOUSE => {
@@ -835,6 +864,12 @@ impl Window {
     /// while it is in focus), or gives the pointer back (step 1632).
     pub fn hold(&self, on: bool) -> Result<(), Error> {
         neo_rt::send(self.display.get(), neo_rt::WINDOW_HOLD | self.second, on as u64, 0)
+    }
+
+    /// From now on (`true`) the window hears where the pointer goes over it
+    /// (`Event::Move`), or not any more (step 1681).
+    pub fn want_moves(&self, on: bool) -> Result<(), Error> {
+        neo_rt::send(self.display.get(), neo_rt::WINDOW_MOVES | self.second, on as u64, 0)
     }
 
     /// The window takes the whole screen, or is a window again (step 1665);

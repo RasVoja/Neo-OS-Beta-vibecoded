@@ -270,14 +270,17 @@ impl Bar<'_> {
 /// a dot, `o` a ring; `a` `i` `g` `w` change the colour to the accent, ink,
 /// grey and white. So they follow every look and need no files.
 #[rustfmt::skip]
-const PICTURES: [(&str, &str); 51] = [
+const PICTURES: [(&str, &str); 55] = [
     ("smaller", "i L 4 16 8 6 L 8 6 12 16 l 6 12 10 12 a r 13 5 6 2"),
     ("larger", "i L 3 17 8 4 L 8 4 13 17 l 5 12 11 12 a r 13 5 6 2 r 15 3 2 6"),
     ("marker", "a L 8 13 15 5 l 6 15 9 12"),
     ("panel", "i f 2 3 16 14 a r 12 3 6 14 w l 14 7 16 7 l 14 10 16 10 l 14 13 16 13"),
+    ("brush", "i r 3 3 12 5 l 15 5 18 5 l 18 5 18 10 l 18 10 9 10 r 8 10 3 3 a r 8 13 3 5"),
+    ("tell", "i f 2 3 16 10 L 6 13 6 17 l 6 17 10 13 a r 5 6 10 2 r 5 9 6 2"),
     ("save", "a f 3 3 14 14 r 6 3 8 5 i r 11 4 2 3 a f 6 11 8 6"),
     ("open", "a l 2 5 8 5 l 8 5 10 7 l 10 7 17 7 f 2 5 1 12 r 2 9 16 8 w r 4 11 12 1"),
     ("saveas", "a f 2 2 12 12 r 5 2 6 4 i L 10 17 17 10 l 9 18 11 17"),
+    ("start", "i f 4 2 12 16 a r 9 6 2 8 r 6 9 8 2"),
     ("new", "i f 4 2 12 16 a r 9 6 2 8 r 6 9 8 2"),
     ("print", "i f 5 2 10 6 r 2 8 16 6 w f 5 12 10 6 i f 5 12 10 6 a r 14 9 2 2"),
     ("help", "a o 10 10 8 i l 7 7 9 5 l 9 5 12 6 l 12 6 12 8 l 12 8 10 10 l 10 10 10 12 r 9 14 2 2"),
@@ -319,6 +322,7 @@ const PICTURES: [(&str, &str); 51] = [
     ("codes", "a l 7 5 2 10 l 2 10 7 15 l 13 5 18 10 l 18 10 13 15 i l 11 4 9 16"),
     ("view", "i l 1 10 6 5 l 6 5 13 5 l 13 5 18 10 l 18 10 13 15 l 13 15 6 15 l 6 15 1 10 a d 10 10 3"),
     ("writing", "a L 16 2 7 11 L 18 4 9 13 i L 7 11 5 15 l 2 18 17 18"),
+    ("slides", "i f 2 3 16 11 l 10 14 6 18 l 10 14 14 18 a r 5 6 7 2 r 5 10 10 1"),
     ("macro", "a f 2 2 16 16 r 7 5 2 10 r 9 6 2 8 r 11 8 2 4"),
     ("keys", "i f 1 5 18 11 r 4 8 2 2 r 8 8 2 2 r 12 8 2 2 a r 5 12 10 2"),
     ("commands", "i f 1 3 18 14 a L 4 7 7 10 L 7 10 4 13 i r 9 13 6 1"),

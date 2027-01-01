@@ -10,14 +10,25 @@ use neo_rt::Handle;
 
 /// What `ENVARC:sysfont` and the desk's message call them: the number, the
 /// name, the file. 0 is the 8x16 font.
-pub const FONTS: [(&str, &str); 4] = [
+pub const FONTS: [(&str, &str); 5] = [
     ("Neo 8x16", ""),
     ("Noto Sans", "fonts/NotoSans-Regular.ttf"),
     ("PT Sans", "fonts/PTS55F.ttf"),
     ("Inter", "fonts/Inter-Regular.ttf"),
+    // The 8x16 font with strokes two pixels wide (`set_bench`).
+    ("Neo Bench", ""),
 ];
-/// Text in columns: every letter in a cell of 8 pixels.
-pub const CELL: &str = "fonts/JetBrainsMono-Regular.ttf";
+/// Text in columns (Neo DOS, step 1684): every letter in a cell of 8
+/// pixels.
+pub const CELLS: [(&str, &str); 5] = [
+    ("Neo 8x16", ""),
+    ("JetBrains Mono", "fonts/JetBrainsMono-Regular.ttf"),
+    ("Fira Code", "fonts/FiraCode-Regular.ttf"),
+    ("DejaVu Sans Mono", "fonts/DejaVuSansMono-Regular.ttf"),
+    ("Neo Bench", ""),
+];
+/// "As the look says", in the place of a number.
+pub const LOOK: u64 = 15;
 
 /// The text's font, and the labels' where a program has both.
 static mut BOOKS: [Option<Book>; 2] = [None, None];
@@ -50,24 +61,24 @@ fn memory(bytes: usize) -> Option<&'static mut [u8]> {
     Some(unsafe { core::slice::from_raw_parts_mut(p, pages as usize * 4096) })
 }
 
-/// What `ENVARC:sysfont` says: the font's number in `FONTS` and its size in
-/// points, 9 to 12 (`Noto Sans 10` when it says nothing).
-pub fn parse(text: &str) -> Option<(usize, u32)> {
+/// What a font's variable says: its number in `list` and its size in
+/// points, 9 to 12 (0: the look's own). Empty or `look`: `LOOK`.
+pub fn parse_in(list: &[(&str, &str)], text: &str) -> Option<(u64, u32)> {
     let t = text.trim();
-    if t.is_empty() {
-        return Some((1, 10));
-    }
     let (name, size) = match t.rsplit_once(' ') {
-        Some((n, s)) if s.parse::<u32>().is_ok() => (n, s.parse().unwrap_or(10)),
-        _ => (t, 10),
+        Some((n, s)) if s.parse::<u32>().is_ok_and(|s| s < 16) => (n, s.parse().unwrap_or(0)),
+        _ => (t, 0),
     };
     let name = name.trim().trim_matches('"');
-    let k = if ["off", "isključeno", "iskljuceno"].iter().any(|w| name.eq_ignore_ascii_case(w)) {
+    let is = |l: &[&str]| l.iter().any(|w| name.eq_ignore_ascii_case(w));
+    let k = if name.is_empty() || is(&["look", "izgled"]) {
+        LOOK
+    } else if is(&["off", "isključeno", "iskljuceno"]) {
         0
     } else {
-        FONTS.iter().position(|f| f.0.eq_ignore_ascii_case(name))?
+        list.iter().position(|f| f.0.eq_ignore_ascii_case(name))? as u64
     };
-    (9..=12).contains(&size).then_some((k, size))
+    (size == 0 || (9..=12).contains(&size)).then_some((k, size))
 }
 
 /// Quarters of a pixel for a size in points, 96 dots an inch.
@@ -75,24 +86,36 @@ pub fn quarters(points: u32) -> u32 {
     (points * 16).div_ceil(3)
 }
 
+/// The font of the columns that is in the book now.
+static COLUMNS: core::sync::atomic::AtomicUsize = core::sync::atomic::AtomicUsize::new(0);
+
 /// The letters of a program whose windows are laid out in columns: text
 /// in cells of 8 pixels, labels in the system's font. `word` is the
-/// desk's (`smooth_word`). The text's font is read the first time only.
+/// desk's: `smooth_word`, and the columns' font from bit 8. A font is read
+/// the first time only.
 pub fn program(dir: Handle, word: u64) {
-    if word == 0 {
+    use core::sync::atomic::Ordering::Relaxed;
+    let (label, points, columns) = (word as usize & 15, (word >> 4) as u32 & 15, (word >> 8) as usize & 15);
+    crate::set_bench(FONTS.get(label).is_some_and(|f| f.0 == "Neo Bench") || columns == 4);
+    let cell = CELLS.get(columns).map_or("", |f| f.1);
+    if cell.is_empty() {
         crate::set_smooth(None);
-        return;
-    }
-    if book(0).is_some() {
+    } else if COLUMNS.load(Relaxed) == columns {
         crate::set_smooth(Some(&LETTERS[0]));
-    } else {
-        start(dir, CELL, 0, true);
+    } else if start(dir, cell, 0, true) {
+        COLUMNS.store(columns, Relaxed);
     }
+    second(dir, FONTS.get(label).map_or("", |f| f.1), points);
+}
+
+/// The font of `Canvas::label` (on the desk: of the icons' names), or none.
+pub fn second(dir: Handle, file: &str, points: u32) -> bool {
     crate::set_label(None);
-    let file = FONTS.get(word as usize & 15).map_or("", |f| f.1);
-    if !file.is_empty() && load(1, dir, file, quarters((word >> 4) as u32), false) {
+    let there = !file.is_empty() && load(1, dir, file, quarters(points), false);
+    if there {
         crate::set_label(Some(&LETTERS[1]));
     }
+    there
 }
 
 /// Letters come from `file` on BOOT: (through `dir`) from now on, `quarter`
@@ -106,10 +129,10 @@ pub fn start(dir: Handle, file: &str, quarter: u32, cell: bool) -> bool {
 }
 
 /// The files read so far: a program reads each of them once.
-static mut READ: [&[u8]; FONTS.len() + 1] = [&[]; FONTS.len() + 1];
+static mut READ: [&[u8]; FONTS.len() + CELLS.len()] = [&[]; FONTS.len() + CELLS.len()];
 
 fn data(dir: Handle, file: &str) -> Option<&'static [u8]> {
-    let at = FONTS.iter().position(|f| f.1 == file).unwrap_or(FONTS.len());
+    let at = FONTS.iter().chain(&CELLS).position(|f| f.1 == file)?;
     // Safe: as in `book`.
     let kept = unsafe { &mut (*core::ptr::addr_of_mut!(READ))[at] };
     if kept.is_empty() {

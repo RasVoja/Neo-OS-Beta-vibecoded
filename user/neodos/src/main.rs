@@ -169,6 +169,7 @@ mod progdocs;
 mod puma;
 mod quill;
 mod quillbig;
+mod quillbrush;
 mod quillchart;
 mod quillcmd;
 mod quillcodes;
@@ -180,6 +181,7 @@ mod quillhelp;
 mod quillkeys;
 mod quillmacro;
 mod quillmini;
+mod quillnav;
 mod quillnow;
 mod quillout;
 mod quillpage;
@@ -187,10 +189,13 @@ mod quillpaper;
 mod quillphrase;
 mod quillpics;
 mod quillsheet;
+mod quillshow;
 mod quillside;
+mod quillstart;
 mod quillstrip;
 mod quillstyle;
 mod quilltabs;
+mod quilltell;
 mod quilltemplates;
 mod quillwin;
 mod quillwrite;
@@ -6671,6 +6676,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         } else {
             println!("{}", tr("Sto je ravan (SOBA otvara sobu 2.5D).", "The desk is flat (ROOM opens the 2.5D room)."));
         }
+    } else if is("look") && first_word_is(arg, &["fonts", "fontovi"]) {
+        // LOOK FONTS (step 1684).
+        fonts::of_look();
     } else if is("look") && first_word_is(arg, &["inside", "unutra"]) {
         // LOOK INSIDE <file.neoapp> (step 976).
         steady::inside(shell, arg.split_once(' ').map_or("", |(_, r)| r));
@@ -9827,6 +9835,10 @@ fn manual_or_learn(shell: &mut Shell, arg: &str, learn: bool) {
                     "MANUAL <program>: the chapter. Have one: QUILL, ROOM, FILM, SOUNDBOX, PRODUCTION, CATCHER, SNAPS, SOUNDFONT.",
                 )
         );
+        return;
+    }
+    // Every lesson of the window can be read here too.
+    if learn && tutwin::say(prog) {
         return;
     }
     println!(

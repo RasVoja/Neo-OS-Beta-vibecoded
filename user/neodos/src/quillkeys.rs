@@ -38,10 +38,11 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 64] = [
+const ACTS: [Act; 68] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
+    Act("start", "Novo i skorašnje, u slikama", "New and recent, in pictures", b"\x1b{G"),
     Act("new", "Nov dokument iz šablona", "New from a template", b"\x1b{t"),
     Act("print", "Izvoz i štampa", "Export and print", b"\x05"),
     Act("quit", "Sačuvaj i zatvori", "Save and close", b"\x1b"),
@@ -62,6 +63,7 @@ const ACTS: [Act; 64] = [
     Act("super", "Izložilac", "Superscript", b"\x1b{w"),
     Act("sub", "Indeks", "Subscript", b"\x1b{x"),
     Act("plain", "Skini fontove i boje", "Take fonts and colours off", b"\x1b{v"),
+    Act("brush", "Četkica: prenesi izgled", "Brush: copy the look", b"\x1b{B"),
     Act("font", "Font", "Font", b"\x1b{b"),
     Act("fonts", "Fontovi ovog dokumenta", "Fonts of this document", b"\x1b{F"),
     Act("size", "Veličina slova", "Size of the letters", b"\x1b{c"),
@@ -99,7 +101,9 @@ const ACTS: [Act; 64] = [
     Act("phrase", "Fraze", "Phrases", b"\x1b{Y"),
     Act("synonyms", "Sinonimi reči", "Synonyms of the word", b"\x1b{S"),
     Act("writing", "Režim pisanja", "Writing mode", b"\x1bOZ"),
+    Act("slides", "Slajdovi", "Slides", b"\x1b{H"),
     Act("macro", "Makroi", "Macros", b"\x1b{M"),
+    Act("tell", "Reci Peru šta hoćeš", "Tell Quill what you want", b"\x1b{Q"),
     Act("commands", "Komandna linija", "The command line", b"\x1bOX"),
     Act("deleteleft", "Briši slovo levo", "Delete the letter before", b"\x08"),
     Act("deleteright", "Briši slovo desno", "Delete the letter after", b"\x1b[3~"),
@@ -133,6 +137,15 @@ pub fn known(name: &str) -> Option<(&'static str, &'static str, &'static str)> {
     ACTS.iter().find(|a| a.0.eq_ignore_ascii_case(name)).map(|a| (a.0, a.1, a.2))
 }
 
+/// All actions by number: the word, SR and EN.
+pub fn count() -> usize {
+    ACTS.len()
+}
+pub fn nth(k: usize) -> (&'static str, &'static str, &'static str) {
+    let a = &ACTS[k.min(ACTS.len() - 1)];
+    (a.0, a.1, a.2)
+}
+
 /// Its place in the list; the last number when there is none.
 pub fn place(name: &str) -> u8 {
     ACTS.iter().position(|a| a.0 == name).map_or(u8::MAX, |k| k as u8)
@@ -151,7 +164,8 @@ const SETS: [(&str, &str, Map); 4] =
     [("neo", "Neo", &NEO), ("word", "Word", &WORD), ("wp", "WordPerfect", &WP), ("ql", "QL Quill", &QL)];
 
 /// What Quill's window does by itself; here to be shown.
-const NEO: [(u8, u8, &str); 26] = [
+const NEO: [(u8, u8, &str); 27] = [
+    (ALT, b'q', "tell"),
     (CTRL, b's', "save"),
     (0, F + 3, "open"),
     (0, F + 4, "saveas"),
@@ -191,7 +205,7 @@ const WORD: [(u8, u8, &str); 23] = [
     (CTRL, b'd', "font"),
     (CTRL, b'm', "paragraph"),
     (CTRL, b'q', "plain"),
-    (CTRL, b'n', "new"),
+    (CTRL, b'n', "start"),
     (CTRL, b'o', "open"),
     (CTRL, b'p', "print"),
     (CTRL, b'h', "replace"),
@@ -245,11 +259,15 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 32] = [
+const COMMANDS: [Command; 34] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
-    (('n', "Nov", "bira šablon za nov dokument"), ('n', "New", "picks a template for a new document"), "new"),
+    (
+        ('n', "Nov", "bira šablon ili skorašnji dokument"),
+        ('n', "New", "picks a template or a recent document"),
+        "start",
+    ),
     (
         ('i', "Izvoz", "pa slovo: W Word, O ODT, P PDF, S štampa…"),
         ('p', "Print", "then a letter: S print, P PDF, W Word, O ODT…"),
@@ -281,8 +299,8 @@ const COMMANDS: [Command; 32] = [
         "font",
     ),
     (
-        ('0', "0 fontovi dokumenta", "koji su ovde, a koji je čime zamenjen"),
-        ('0', "0 fonts of the document", "which are here, and what stands in for the others"),
+        ('0', "0 fontovi ovde", "koji su ovde, a koji je čime zamenjen"),
+        ('0', "0 fonts used", "which are here, and what stands in for the others"),
         "fonts",
     ),
     (('p', "Pasus", "poravnanje, razmaci, uvlake"), ('g', "paraGraph", "alignment, spaces, indents"), "paragraph"),
@@ -304,6 +322,12 @@ const COMMANDS: [Command; 32] = [
         ('%', "% grafikon", "pita, trake, stubovi ili linija iz male tabele"),
         ('%', "% chart", "a pie, bars, columns or a line from a small table"),
         "chart",
+    ),
+    (('x', "x četkica", "prenosi izgled"), ('x', "x brush", "copies the look"), "brush"),
+    (
+        ('!', "! slajdovi", "svaki naslov je slajd, preko celog ekrana"),
+        ('!', "! slides", "every heading is a slide, over the whole screen"),
+        "slides",
     ),
     (
         ('2', "2 znak", "pa cifra: navodnici, crte, tri tačke"),
