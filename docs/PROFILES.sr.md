@@ -2,7 +2,7 @@
 
 [English](PROFILES.md) · **Srpski** · 1. januar 2027.
 
-**Stanje: predlog**, čeka odluku vlasnika. P1 do P15 su koraci **1802 do 1816** u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ništa nije kodirano. Svi brojevi čovek-meseci (č-m) su procena.
+**Stanje: usvojeno** (vlasnik, 1. januar 2027: *„Usvoji tj. mapiraj i zatvori“*, D1 do D4 po preporuci). P1 do P15 su koraci **1802 do 1816** u [ROADMAP-1.0.sr.md](ROADMAP-1.0.sr.md). Ništa nije kodirano. Svi brojevi čovek-meseci (č-m) su procena.
 
 Vlasnik je tražio (1. januar 2027): *„Dodaj u roadmap do 1.0: browser dopušta profile kao Firefox (recimo za dva Gmail i sl. naloga) ali i po opštem profilu korisnika. Moguća je saradnja profila tj. korisnika. Razviti u naprednu ličnu upotrebu i odvojenu za obrazovanje. Celi korisnički profili OS-a vuku bekap svojih dokumenata, podešavanja ali i profila browsera. Kod edukativne upotrebe mogu da se zaštite lozinkom ili da ih otključava ili zaključava nastavnik. Razradi i daj predlog.“*
 

@@ -2,7 +2,7 @@
 
 **English** · [Srpski](PROFILES.sr.md) · 1 January 2027
 
-**State: proposal**, waiting for the owner's decision. P1 to P15 are steps **1802 to 1816** in [ROADMAP-1.0.md](ROADMAP-1.0.md). Nothing is coded. Every person-month (pm) figure is an estimate.
+**State: adopted** (the owner, 1 January 2027: *"Adopt, map and close"*, D1 to D4 as recommended). P1 to P15 are steps **1802 to 1816** in [ROADMAP-1.0.md](ROADMAP-1.0.md). Nothing is coded. Every person-month (pm) figure is an estimate.
 
 The owner asked (1 January 2027): *"Add to the roadmap up to 1.0: the browser allows profiles like Firefox (say for two Gmail and similar accounts) but also per the user's general profile. Profiles, that is users, can work together. Develop it into advanced personal use and a separate one for education. Whole OS user profiles carry a backup of their documents, settings and also the browser profiles. In educational use they can be protected by a password, or the teacher unlocks or locks them. Work it out and make a proposal."*
 
