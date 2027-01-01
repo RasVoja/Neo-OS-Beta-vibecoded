@@ -343,6 +343,21 @@ pub fn zip_name<'a>(raw: &[u8], out: &'a mut [u8]) -> Option<&'a str> {
     core::str::from_utf8(&out[..d.written]).ok()
 }
 
+/// Markdown with links, boxes or attributes: there `[ ] { }` are marks and
+/// not Š, Ć, š, ć (found in step 1661).
+fn marked(text: &[u8]) -> bool {
+    text.split(|b| *b == b'\n').any(|l| {
+        let has = |w: &[u8]| l.windows(w.len()).any(|x| x == w);
+        let open = l.iter().position(|b| *b == b'{');
+        let close = l.iter().rposition(|b| *b == b'}');
+        has(b"](")
+            || has(b"]{")
+            || has(b"- [ ] ")
+            || has(b"- [x] ")
+            || matches!((open, close), (Some(a), Some(z)) if a < z && (l[a + 1] == b'.' || l[a..z].contains(&b'=')))
+    })
+}
+
 /// The sets a text may be in, the best first (step 1578). None for plain
 /// ASCII; UTF-8 only when it reads as UTF-8.
 pub fn rank(text: &[u8]) -> [Option<Guess>; 3] {
@@ -361,7 +376,7 @@ pub fn rank(text: &[u8]) -> [Option<Guess>; 3] {
                 foreign += 1;
             }
         }
-        if yu == 0 {
+        if yu == 0 || marked(text) {
             return [None; 3];
         }
         let (a, b) = (Charset::Yuscii, Charset::YusciiCyr);
@@ -648,6 +663,12 @@ mod tests {
         assert_eq!(guess("čaša".as_bytes()), Some(Charset::Utf8));
         assert_eq!(guess(b"^a{a"), Some(Charset::Yuscii));
         assert_eq!(guess(b"plain"), None);
+        // Markdown's own marks are no letters.
+        for t in ["a [new **word** x]{color=#c00000} y", "a [link](x.md)", "{.center}\nq", "- [x] w[i]", "{after=6pt}"]
+        {
+            assert_eq!(guess(t.as_bytes()), None, "{t}");
+        }
+        assert_eq!(guess(b"{e}er"), Some(Charset::Yuscii));
         // CP1250 and ISO-8859-2 read it the same.
         assert!(rank(b"Gde je moja ku\xE6a?")[0].is_some_and(|g| g.sure >= 60));
         assert_eq!(guess(b"qubav i wegova ku}a"), Some(Charset::YusciiCyr));

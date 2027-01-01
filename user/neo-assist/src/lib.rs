@@ -512,9 +512,13 @@ fn day_ok(y: i64, m: i64, d: i64) -> Option<i64> {
 }
 
 /// A day and month without a year: this year's, or the next one's when it
-/// passed more than two months ago (in December, *5. januar* is ahead).
+/// passed more than two months ago (in December, *5. januar* is ahead); in
+/// January and February, *20.12.* is still last December.
 fn this_or_next(m: i64, d: i64, today: i64) -> Option<i64> {
     let y = civil(today).0;
+    if let Some(z) = day_ok(y - 1, m, d).filter(|&z| z >= today - 60) {
+        return Some(z);
+    }
     let z = day_ok(y, m, d);
     match z {
         Some(z) if z >= today - 60 => Some(z),

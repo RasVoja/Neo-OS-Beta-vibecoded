@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 15] = [
+const GUIDE: [Pair; 17] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -35,6 +35,14 @@ const GUIDE: [Pair; 15] = [
     (
         "Tri prikaza, F5 ih menja: Stranica (papir, pravi fontovi, zaglavlje), Nacrt (brzo pisanje, sve isti font) i Oznake (šta je u fajlu). Enter je nov pasus.",
         "Three views, F5 goes through them: Page (paper, real fonts, header), Draft (quick writing, one font) and Marks (what is in the file). Enter is a new paragraph.",
+    ),
+    (
+        "Sve komande po slovu: F9, pa slovo ili strelice i Enter; red ispod kaže šta svaka radi. Prečice (C) biraju tastere koje već znaš: Neo, Word, WordPerfect ili QL Quill. U istom prozoru svakoj radnji daješ i svoj taster.",
+        "Every command by a letter: F9, then a letter or the arrows and Enter; the row below says what each does. Keys (K) picks the keys you already know: Neo, Word, WordPerfect or QL Quill. In the same window you give any action a key of your own.",
+    ),
+    (
+        "Zašto tekst izgleda baš tako: Alt+F3 (ili desni klik) otvara traku ispod strane, sa obojenom oznakom za svaki format. Klikni oznaku: Del briše format a reči ostaju, Enter ili drugi klik ga menja.",
+        "Why the text looks as it does: Alt+F3 (or a right click) opens a strip under the page with a coloured tag for every format. Click a tag: Del removes the format and the words stay, Enter or a second click changes it.",
     ),
     (
         "Slova: obeleži reči pa izaberi font, veličinu, B, I, U, boju ili marker na traci. Bez obeleženog važi za ono što sledeće kucaš. Svoje .ttf fontove stavi u DH0:Fonts/. Jako i kurziv Pero pravi od običnih slova fonta.",
@@ -86,7 +94,7 @@ const GUIDE: [Pair; 15] = [
     ),
 ];
 
-const REFERENCE: [Pair; 41] = [
+const REFERENCE: [Pair; 45] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -126,6 +134,14 @@ const REFERENCE: [Pair; 41] = [
         "QUILL PRINTED <fajl>    šta je na strani, i sivi okviri",
         "QUILL PRINTED <file>    what is on the page, and grey boxes",
     ),
+    (
+        "QUILL KEYS NEO|WORD|WP|QL|LIST, QUILL KEYS SET ctrl+d=footnote",
+        "QUILL KEYS NEO|WORD|WP|QL|LIST, QUILL KEYS SET ctrl+d=footnote",
+    ),
+    (
+        "QUILL CODES ON|OFF, QUILL CODES <fajl>   oznake ispod strane; ispis",
+        "QUILL CODES ON|OFF, QUILL CODES <file>   codes under the page; a list",
+    ),
     ("MENU SET QUILLVIEW PAGE|DRAFT|OFF  kako se otvara", "MENU SET QUILLVIEW PAGE|DRAFT|OFF  how it opens"),
     ("QUILL NEW <fajl>        nov prazan dokument", "QUILL NEW <file>        a new empty document"),
     ("QUILL VIEW <fajl>       Markdown prikazan u Neo DOS-u", "QUILL VIEW <file>       Markdown shown in Neo DOS"),
@@ -149,6 +165,11 @@ const REFERENCE: [Pair; 41] = [
     (
         "Tab                     sledeće polje, dublja stavka, 4 razmaka",
         "Tab                     next cell, deeper item, 4 spaces",
+    ),
+    ("F9                      komandna linija; C su prečice", "F9                      the command line; K is Keys"),
+    (
+        "Alt+F3                  oznake; strelice, Del briše, Enter menja",
+        "Alt+F3                  codes; arrows, Del removes, Enter changes",
     ),
     ("F5, F6                  stranica, nacrt, oznake; traka", "F5, F6                  page, draft, marks; the strip"),
     (

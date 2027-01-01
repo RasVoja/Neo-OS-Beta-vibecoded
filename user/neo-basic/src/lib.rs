@@ -867,6 +867,8 @@ impl<'p> Basic<'p> {
             "MOUSE",
             "OSK",
             "QUILLSTATS",
+            "QUILLCODES",
+            "QUILLKEYS",
         ] {
             if let Some(q) = self.kw(p, end, word) {
                 let q = self.ws(q, end);
@@ -3657,7 +3659,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 82] = [
+const WORDS: [&str; 84] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3735,6 +3737,8 @@ const WORDS: [&str; 82] = [
     "MOUSE",
     "OSK",
     "QUILLSTATS",
+    "QUILLCODES",
+    "QUILLKEYS",
     "ZVUKIGRE",
     "CHANNELS",
     "BGET",
@@ -4817,9 +4821,9 @@ mod tests {
     fn trophy_and_arena22_go_to_neo_dos() {
         // Steps 1378 and 1379: the words as typed, the quotes left out.
         let mut d = Disk(Default::default(), String::new());
-        let p = "TROPHY UNLOCK \"moja.prva\": arena22 bench\nODLICJA LIST\nGAMESOUND HEADPHONES: ZVUKIGRE GLASNOCA 50\nQUILLSTATS \"a b.md\"";
+        let p = "TROPHY UNLOCK \"moja.prva\": arena22 bench\nODLICJA LIST\nGAMESOUND HEADPHONES: ZVUKIGRE GLASNOCA 50\nQUILLSTATS \"a b.md\"\nQUILLCODES 1";
         Basic::new(p).unwrap().run(&mut Asked(&mut d, std::vec::Vec::new())).unwrap();
-        assert_eq!(d.1, "[dos TROPHY UNLOCK moja.prva][dos ARENA22 bench][dos ODLICJA LIST][dos GAMESOUND HEADPHONES][dos ZVUKIGRE GLASNOCA 50][dos QUILL STATS \"a b.md\"]");
+        assert_eq!(d.1, "[dos TROPHY UNLOCK moja.prva][dos ARENA22 bench][dos ODLICJA LIST][dos GAMESOUND HEADPHONES][dos ZVUKIGRE GLASNOCA 50][dos QUILL STATS \"a b.md\"][dos QUILL CODES 1]");
     }
 
     #[test]

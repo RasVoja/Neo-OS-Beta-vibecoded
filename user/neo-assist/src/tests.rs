@@ -29,6 +29,15 @@ fn numbers_as_dates() {
 }
 
 #[test]
+fn a_day_around_the_new_year() {
+    let first = days(2027, 1, 1);
+    for (m, d, y) in [(12, 20, 2026), (11, 2, 2026), (11, 1, 2027), (1, 1, 2027), (3, 5, 2027)] {
+        assert_eq!(this_or_next(m, d, first), Some(days(y, m, d)), "{d}.{m}.");
+    }
+    assert_eq!(this_or_next(1, 5, days(2026, 12, 31)), Some(days(2027, 1, 5)));
+}
+
+#[test]
 fn not_dates() {
     for t in [
         "Verzija 1.2.3 je izašla.",

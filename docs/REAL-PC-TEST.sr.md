@@ -630,6 +630,42 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gn. Pero: komandna linija i tvoji tasteri (1. januar 2027, runda 114)
+
+Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori dokument prvi put | red na dnu: *Koje tastere znaš?*; pisati možeš i pored njega |
+| 2 | F9, pa strelice | 24 komande, red ispod kaže šta svaka radi |
+| 3 | F9, T; ukucaj reč, Enter | nalazi reč |
+| 4 | F9, C, pa 2 | Word svetli, lista pokazuje tastere iz Worda |
+| 5 | Esc; obeleži reč, Ctrl+U, Ctrl+E, Alt+Backspace | podvučeno, na sredini, pa poslednje poništeno |
+| 6 | F9, C, 3; Esc; F6, Shift+F7, Alt+F3 | WordPerfect: podebljano, štampa, oznake |
+| 7 | F9, C, 4; Esc; F3, F2 | QL Quill: komande, pa bez reda sa objašnjenjem |
+| 8 | F9, C; red *Fusnota*, Enter, Ctrl+D; Esc; Ctrl+D | fusnota; u redu piše *(tvoj)* |
+| 9 | Desni klik u najmanjem prozoru | vidi se ceo meni, poslednje je *Podešavanja ovog programa* |
+
+Isto kao lista: 1) pitanje; 2) F9; 3) traži; 4) izaberi Word; 5) probaj njegove tastere; 6) WordPerfect; 7) QL; 8) svoj taster; 9) meni na desni klik.
+
+## 4gm. Pero: oznake ispod strane (1. januar 2027, runda 113)
+
+Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori Word fajl sa naslovom, podebljanim i bojama; Alt+F3 | traka ispod strane, obojena oznaka za svaki format |
+| 2 | Klikni oznaku *Podebljano*, pritisni Delete | reči ostaju i nisu više podebljane; nema nijedne od dve oznake |
+| 3 | Ctrl+U | opet podebljano |
+| 4 | Klikni *Veličina …* ili *Boja*, pa još jednom | otvara se lista; izbor menja samo te reči |
+| 5 | Strelice levo, desno, gore, dole; Enter na *Sredina* | tamna oznaka se pomera i strana je prati; otvara se obrazac za pasus |
+| 6 | Esc, pa piši | opet pišeš u tekstu, traka prati kursor |
+| 7 | Zatvori sa × ili Alt+F3, otvori fajl ponovo | traka ostaje zatvorena |
+| 8 | Prefs › Jezik i tastatura › *Pero: oznake ispod* › Uključeno, otvori Pero | traka je odmah tu |
+| 9 | Markdown fajl sa linkom, bez naših slova | slova ostaju latinična |
+
+Isto kao lista: 1) Alt+F3 na Word fajlu; 2) skini podebljano; 3) poništi; 4) promeni veličinu ili boju; 5) strelice i Enter; 6) nazad na pisanje; 7) zatvori; 8) Prefs; 9) Markdown sa linkom.
+
 ## 4gl. Pero: veliki dokumenti (31. decembar 2026, runda 112)
 
 Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
