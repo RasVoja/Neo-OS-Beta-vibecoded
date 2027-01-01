@@ -877,6 +877,18 @@ fn hub_view(i: usize, word: Option<&str>, more: bool) {
     }
 }
 
+/// The rows by number, for other searches (step 1682): SR, EN and more
+/// words; and the hub a row is in.
+pub fn count() -> usize {
+    PREFS.len()
+}
+pub fn nth(k: usize) -> (&'static str, &'static str, &'static str) {
+    (PREFS[k].name.0, PREFS[k].name.1, PREFS[k].words)
+}
+pub fn hub_of(k: usize) -> usize {
+    HUBS.iter().position(|h| h.3.contains(&PREFS[k].cat)).unwrap_or(0)
+}
+
 /// FIND ALL (step 921): the Settings whose names or words hold `needle`
 /// (already folded); returns how many were shown.
 pub fn find_into(needle: &[u8]) -> usize {

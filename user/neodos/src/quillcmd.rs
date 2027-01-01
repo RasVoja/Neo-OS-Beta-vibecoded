@@ -185,6 +185,9 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     } else if is("preview", "pregled") {
         // Step 1681.
         crate::quillbrush::preview_dos(rest);
+    } else if is("do", "uradi") {
+        // Step 1682.
+        crate::quilltell::dos(shell, rest);
     } else if is("brush", "cetkica") {
         crate::quillbrush::brush_dos(shell, rest);
     } else if is("start", "pocetak") {

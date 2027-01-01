@@ -41,6 +41,7 @@ use crate::quillside::{self, Out, Side};
 use crate::quillstart::{self, Chosen};
 use crate::quillstyle::{self, Hold};
 use crate::quilltabs;
+use crate::quilltell::{self, Said, Tell};
 use crate::quillwrite;
 use crate::{tr, Shell};
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
@@ -1649,6 +1650,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut preview = Preview::new();
     let mut brush = Brush::default();
     let mut follows = false;
+    // Step 1682: the field where Quill is told what to do.
+    let mut told: Option<Tell> = None;
     let mut tapped = (0u64, 0i32, 0i32);
     // Step 1662: the command line and the key sets.
     let mut keys = Keys::new(shell);
@@ -1666,6 +1669,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut quiet = Writing { before: None, focus: false, today: 0, start: 0 };
     if quillwrite::begins() {
         ctx.feed(b"\x1bOZ");
+    }
+    let waits = quilltell::waits();
+    if !waits.is_empty() {
+        ctx.feed(waits);
     }
     // Step 1666: macros, recorded from the keys that reach the text and
     // played a step a turn.
@@ -1723,6 +1730,26 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             _ => {}
         }
         while let Some(e) = ctx.next(win) {
+            if let Some(t) = told.as_mut() {
+                redraw = true;
+                match t.event(&e) {
+                    _ if matches!(e, Event::Quit) => break 'run,
+                    Said::Stay => {}
+                    Said::Close => told = None,
+                    Said::Keys(b, n) => {
+                        ctx.feed(&b[..n]);
+                        told = None;
+                    }
+                    Said::Run(t) => {
+                        let (a, b) = t.as_str().split_once(' ').unwrap_or((t.as_str(), ""));
+                        crate::quillcmd::command(shell, a, b);
+                        keys = Keys::new(shell);
+                        page.moved();
+                        told = None;
+                    }
+                }
+                continue;
+            }
             if let Event::Move { x, y } = e {
                 // Step 1681: the row under the pointer is tried on.
                 redraw |= panel.as_mut().is_some_and(|p| p.hover(x, y));
@@ -2007,6 +2034,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     // Step 1662: a key of the chosen set, or the person's own.
                     let writing = !finding && !exporting && !picking && !help;
                     if writing && !ctx.fed && page.ask.is_none() && outline.is_none() && manual.is_none() {
+                        let alt = neo_gfx::modifiers() & (neo_keys::ALT | neo_keys::CTRL) == neo_keys::ALT;
+                        if esc == 0 && alt && b == 0x11 {
+                            told = Some(Tell::new());
+                            continue;
+                        }
                         if let Some(name) = macros.of(esc, b) {
                             esc = 0;
                             ear.forget();
@@ -2291,6 +2323,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             last_kind = 0;
                             typed_since = true;
                         }
+                        (7, b'Q') => told = Some(Tell::new()),
                         (7, b'B') if styled && page.paged() => {
                             // Step 1681: the brush.
                             let (say, new) = brush.press(&mut page, &mut doc, &mut anchor);
@@ -3175,9 +3208,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 break;
             }
         }
-        if panel.is_some() != follows {
-            follows = panel.is_some();
-            let _ = win.want_moves(follows && quillbrush::wanted());
+        if told.as_mut().is_some_and(Tell::escape) {
+            (told, redraw) = (None, true);
+        }
+        let moves = told.is_some() || panel.is_some() && quillbrush::wanted();
+        if moves != follows {
+            follows = moves;
+            let _ = win.want_moves(moves);
         }
         match &panel {
             Some(p) => {
@@ -3270,6 +3307,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             fixer.draw(&win.canvas);
             if let Some(p) = &picker {
                 p.draw(&win.canvas);
+            }
+            if let Some(t) = &told {
+                t.draw(&win.canvas, &keys);
             }
             if ctx.at.is_some() {
                 let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);

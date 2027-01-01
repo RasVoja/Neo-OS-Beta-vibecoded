@@ -24,7 +24,7 @@ use neo_page::{What, COLOR};
 use neo_rt::println;
 use Row::{Low, Top};
 
-const FILE: [Item; 9] = [
+const FILE: [Item; 10] = [
     tall("open", "Otvori", "Open"),
     tall("save", "Sačuvaj", "Save"),
     tall("saveas", "Kao…", "Save as…"),
@@ -32,7 +32,8 @@ const FILE: [Item; 9] = [
     tall("print", "Izvoz i štampa", "Export, print").group(),
     tall("words", "Brojanje", "Counting"),
     tall("fonts", "Fontovi", "Fonts"),
-    tall("commands", "Sve komande", "All commands").group(),
+    tall("tell", "Reci Peru", "Tell Quill").group(),
+    tall("commands", "Sve komande", "All commands"),
     tall("help", "Pomoć", "Help"),
 ];
 const HOME: [Item; 25] = [

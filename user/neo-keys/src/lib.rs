@@ -408,6 +408,9 @@ impl Keys {
             }
             // Alt+Backspace: undo, as in Windows (Quill's Word keys).
             BACKSPACE if down && self.alt => return Some('\x08'),
+            // Alt+Q: tell the program in front what you want (step 1682);
+            // the same byte as Ctrl+Q, told apart by the keys held.
+            16 if down && self.alt && self.ctrls == 0 => return Some('\x11'),
             _ if !down || self.alt => {}
             k if self.ctrls != 0 => {
                 // Ctrl + a letter, [, backslash, ] or space: control characters.
@@ -582,6 +585,10 @@ mod tests {
         press(&mut k, &[(LALT, true)]);
         assert_eq!(k.key_bytes(BACKSPACE, true, &mut out), 1);
         assert_eq!((out[0], k.modifiers()), (8, ALT));
+        // Alt+Q (step 1682); other letters with Alt type nothing.
+        assert_eq!(k.key_bytes(16, true, &mut out), 1);
+        assert_eq!((out[0], k.modifiers()), (0x11, ALT));
+        assert_eq!(k.key_bytes(17, true, &mut out), 0);
         press(&mut k, &[(LALT, false), (LSHIFT, true)]);
         assert_eq!(k.key_bytes(F10, true, &mut out), 1);
         assert_eq!(out[0], MENU_TAP);

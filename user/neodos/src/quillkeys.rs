@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 67] = [
+const ACTS: [Act; 68] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -103,6 +103,7 @@ const ACTS: [Act; 67] = [
     Act("writing", "Režim pisanja", "Writing mode", b"\x1bOZ"),
     Act("slides", "Slajdovi", "Slides", b"\x1b{H"),
     Act("macro", "Makroi", "Macros", b"\x1b{M"),
+    Act("tell", "Reci Peru šta hoćeš", "Tell Quill what you want", b"\x1b{Q"),
     Act("commands", "Komandna linija", "The command line", b"\x1bOX"),
     Act("deleteleft", "Briši slovo levo", "Delete the letter before", b"\x08"),
     Act("deleteright", "Briši slovo desno", "Delete the letter after", b"\x1b[3~"),
@@ -136,6 +137,15 @@ pub fn known(name: &str) -> Option<(&'static str, &'static str, &'static str)> {
     ACTS.iter().find(|a| a.0.eq_ignore_ascii_case(name)).map(|a| (a.0, a.1, a.2))
 }
 
+/// All actions by number: the word, SR and EN.
+pub fn count() -> usize {
+    ACTS.len()
+}
+pub fn nth(k: usize) -> (&'static str, &'static str, &'static str) {
+    let a = &ACTS[k.min(ACTS.len() - 1)];
+    (a.0, a.1, a.2)
+}
+
 /// Its place in the list; the last number when there is none.
 pub fn place(name: &str) -> u8 {
     ACTS.iter().position(|a| a.0 == name).map_or(u8::MAX, |k| k as u8)
@@ -154,7 +164,8 @@ const SETS: [(&str, &str, Map); 4] =
     [("neo", "Neo", &NEO), ("word", "Word", &WORD), ("wp", "WordPerfect", &WP), ("ql", "QL Quill", &QL)];
 
 /// What Quill's window does by itself; here to be shown.
-const NEO: [(u8, u8, &str); 26] = [
+const NEO: [(u8, u8, &str); 27] = [
+    (ALT, b'q', "tell"),
     (CTRL, b's', "save"),
     (0, F + 3, "open"),
     (0, F + 4, "saveas"),

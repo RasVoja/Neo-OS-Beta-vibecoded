@@ -195,6 +195,7 @@ mod quillstart;
 mod quillstrip;
 mod quillstyle;
 mod quilltabs;
+mod quilltell;
 mod quilltemplates;
 mod quillwin;
 mod quillwrite;
