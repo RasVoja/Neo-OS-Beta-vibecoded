@@ -1,0 +1,22 @@
+[package]
+name = "filters"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "The document filters of LIBS:filters/ (steps 1667 and 1668): each a small program that sees one document and nothing else, on neo-office.library"
+
+[dependencies]
+neo-rt = { path = "../neo-rt" }
+neo-office = { path = "../neo-office" }
+
+[[bin]]
+name = "rtf"
+path = "src/rtf.rs"
+test = false
+bench = false
+
+[[bin]]
+name = "olddocs"
+path = "src/olddocs.rs"
+test = false
+bench = false

@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 54] = [
+const ACTS: [Act; 62] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -64,6 +64,8 @@ const ACTS: [Act; 54] = [
     Act("plain", "Skini fontove i boje", "Take fonts and colours off", b"\x1b{v"),
     Act("font", "Font", "Font", b"\x1b{b"),
     Act("size", "Veličina slova", "Size of the letters", b"\x1b{c"),
+    Act("smaller", "Manja slova", "Smaller letters", b"\x1b{-"),
+    Act("larger", "Veća slova", "Larger letters", b"\x1b{+"),
     Act("colour", "Boja slova", "Colour of the letters", b"\x1b{d"),
     Act("marker", "Marker", "Marker", b"\x1b{e"),
     Act("style", "Stil pasusa", "Style of the paragraph", b"\x1b{a"),
@@ -88,8 +90,14 @@ const ACTS: [Act; 54] = [
     Act("contents", "Sadržaj", "Contents", b"\x14"),
     Act("view", "Sledeći prikaz", "The next view", b"\x1bOT"),
     Act("codes", "Oznake ispod strane", "Codes under the page", b"\x1b{K"),
+    Act("panel", "Panel pored strane", "Panel beside the page", b"\x1b{I"),
     Act("words", "Brojanje i svojstva", "Counting and properties", b"\x1b{o"),
     Act("fix", "Ispravi reč", "Fix the word", b"\x1bOV"),
+    Act("quickfix", "Brzi ispravljač", "Quick correct", b"\x1b{X"),
+    Act("phrase", "Fraze", "Phrases", b"\x1b{Y"),
+    Act("synonyms", "Sinonimi reči", "Synonyms of the word", b"\x1b{S"),
+    Act("writing", "Režim pisanja", "Writing mode", b"\x1bOZ"),
+    Act("macro", "Makroi", "Macros", b"\x1b{M"),
     Act("commands", "Komandna linija", "The command line", b"\x1bOX"),
     Act("deleteleft", "Briši slovo levo", "Delete the letter before", b"\x08"),
     Act("deleteright", "Briši slovo desno", "Delete the letter after", b"\x1b[3~"),
@@ -109,6 +117,30 @@ fn bytes(name: &str) -> &'static [u8] {
     }
 }
 
+impl Stroke {
+    pub const NONE: Stroke = Stroke(0, 0);
+}
+
+/// The bytes of an action, for macros (step 1666); empty when unknown.
+pub fn action(name: &str) -> &'static [u8] {
+    ACTS.iter().find(|a| a.0.eq_ignore_ascii_case(name)).map_or(b"", |a| a.3)
+}
+
+/// The words of an action, SR and EN, and its own name kept for good.
+pub fn known(name: &str) -> Option<(&'static str, &'static str, &'static str)> {
+    ACTS.iter().find(|a| a.0.eq_ignore_ascii_case(name)).map(|a| (a.0, a.1, a.2))
+}
+
+/// Its place in the list; the last number when there is none.
+pub fn place(name: &str) -> u8 {
+    ACTS.iter().position(|a| a.0 == name).map_or(u8::MAX, |k| k as u8)
+}
+
+/// The action of these bytes, or nothing.
+pub fn action_of(keys: &[u8]) -> &'static str {
+    ACTS.iter().find(|a| a.3 == keys).map_or("", |a| a.0)
+}
+
 type Map = &'static [(u8, u8, &'static str)];
 
 /// The four sets: the word, how it is shown, its keys. What a set does not
@@ -117,7 +149,7 @@ const SETS: [(&str, &str, Map); 4] =
     [("neo", "Neo", &NEO), ("word", "Word", &WORD), ("wp", "WordPerfect", &WP), ("ql", "QL Quill", &QL)];
 
 /// What Quill's window does by itself; here to be shown.
-const NEO: [(u8, u8, &str); 25] = [
+const NEO: [(u8, u8, &str); 26] = [
     (CTRL, b's', "save"),
     (0, F + 3, "open"),
     (0, F + 4, "saveas"),
@@ -141,11 +173,12 @@ const NEO: [(u8, u8, &str); 25] = [
     (ALT, F + 3, "codes"),
     (0, F + 7, "fix"),
     (0, F + 9, "commands"),
+    (0, F + 11, "writing"),
     (0, BACK, "deleteleft"),
     (0, F + 2, "manual"),
 ];
 
-const WORD: [(u8, u8, &str); 22] = [
+const WORD: [(u8, u8, &str); 23] = [
     (CTRL, b'b', "bold"),
     (CTRL, b'i', "italics"),
     (CTRL, b'u', "underline"),
@@ -165,6 +198,7 @@ const WORD: [(u8, u8, &str); 22] = [
     (ALT, BACK, "undo"),
     (ALT | SHIFT, BACK, "redo"),
     (SHIFT, F + 4, "next"),
+    (SHIFT, F + 7, "synonyms"),
     (CTRL | SHIFT, F + 8, "words"),
     (0, F + 12, "saveas"),
     (0, F + 10, "commands"),
@@ -209,7 +243,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 24] = [
+const COMMANDS: [Command; 30] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -252,6 +286,11 @@ const COMMANDS: [Command; 24] = [
         ('k', "Keys", "Neo, Word, WordPerfect or QL Quill"),
         "keys",
     ),
+    (
+        ('u', "aUtoispravka", "navodnici, crte, česte greške i tvoji parovi"),
+        ('i', "quIck fix", "quotes, dashes, common slips and your pairs"),
+        "quickfix",
+    ),
     (('b', "taBela", "klikni koliko polja"), ('b', "taBle", "click how many cells"), "table"),
     (('1', "1 slika", "ukucaj ime fajla"), ('1', "1 picture", "type the name of the file"), "picture"),
     (
@@ -265,6 +304,31 @@ const COMMANDS: [Command; 24] = [
         "footnote",
     ),
     (('4', "4 sadržaj", "pravi se od naslova"), ('4', "4 contents", "made from the headings"), "contents"),
+    (
+        ('5', "5 fraza", "gotov tekst pod imenom; obeleženo čuva kao novu"),
+        ('5', "5 phrase", "text kept under a name; what is marked becomes one"),
+        "phrase",
+    ),
+    (
+        ('6', "6 sinonimi", "druge engleske reči za reč kod kursora"),
+        ('6', "6 synonyms", "other words for the one at the cursor"),
+        "synonyms",
+    ),
+    (
+        ('7', "7 pisanje", "strana preko celog ekrana, red u sredini (F11)"),
+        ('7', "7 writing", "the page on the whole screen, the line in the middle (F11)"),
+        "writing",
+    ),
+    (
+        ('8', "8 makro", "snimi šta radiš, pa pusti opet jednim tasterom"),
+        ('8', "8 macro", "record what you do, play it again with one key"),
+        "macro",
+    ),
+    (
+        ('9', "9 panel", "font, pasus, strana i stilovi pored strane"),
+        ('9', "9 panel", "font, paragraph, page and styles beside the page"),
+        "panel",
+    ),
     (('?', "? pomoć", "tasteri u prozoru"), ('?', "? help", "the keys, in the window"), "help"),
 ];
 
@@ -317,7 +381,7 @@ fn set_named(word: &str) -> Option<usize> {
     (0..4).find(|&k| word.eq_ignore_ascii_case(SETS[k].0) || also(k))
 }
 
-fn name(s: Stroke) -> Txt {
+pub fn name(s: Stroke) -> Txt {
     let mut t = Txt::new();
     for (bit, word) in [(CTRL, "Ctrl+"), (ALT, "Alt+"), (SHIFT, "Shift+")] {
         if s.0 & bit != 0 {
@@ -336,7 +400,7 @@ fn name(s: Stroke) -> Txt {
     t
 }
 
-fn parse(s: &str) -> Option<Stroke> {
+pub fn parse(s: &str) -> Option<Stroke> {
     let mut held = 0;
     let mut key = None;
     for w in s.split('+').map(str::trim) {
@@ -443,6 +507,11 @@ impl Keys {
         let set = SETS[self.set].2;
         own.or_else(|| from(set, &|s| !taken(s, true)))
             .or_else(|| from(&NEO, &|s| !taken(s, true) && !set.iter().any(|k| (k.0, k.1) == (s.0, s.1))))
+    }
+
+    /// The key of an action now, by its word, as it is shown.
+    pub fn shown(&self, act: &str) -> Txt {
+        ACTS.iter().position(|a| a.0 == act).and_then(|a| self.key_for(a)).map_or(Txt::new(), name)
     }
 
     /// Whether the menu or the window is open and takes keys and clicks.
@@ -701,12 +770,13 @@ impl Keys {
         let y = h() - LH - 6 - ASK;
         c.rect(0, y, w(), ASK, 0xFFF4C8);
         c.rect(0, y, w(), 1, 0xB8B4AA);
-        c.text(8, y + 4, say("Koje tastere znaš?", "Which keys do you know?"), 1, INK);
+        c.label(8, y + 4, say("Koje tastere znaš?", "Which keys do you know?"), INK);
         for (k, s) in SETS.iter().enumerate() {
             let x = ask_x(k);
             c.rect(x, y + 3, ask_x(k + 1) - x - 6, ASK - 6, 0xF4F2EC);
             c.frame(x, y + 3, ask_x(k + 1) - x - 6, ASK - 6, 0xB8B4AA);
-            c.text(x + 8, y + 4, s.1, 1, INK);
+            let wide = ask_x(k + 1) - x - 6;
+            c.label(x + (wide - neo_gfx::label_width(s.1)) / 2, y + 4, s.1, INK);
         }
         c.text(w() - 18, y + 4, "×", 1, INK);
     }
@@ -727,7 +797,7 @@ impl Keys {
 }
 
 const ACROSS: usize = 6;
-const DOWN: i32 = 4;
+const DOWN: i32 = 5;
 const ROW: i32 = 18;
 const ASK: i32 = 24;
 const WIDE: i32 = 580;
@@ -755,7 +825,7 @@ fn first(at: usize) -> usize {
 
 /// The key `b` ends, after `esc` of the window's own counting: 0 alone, 2
 /// after ESC [, 3 after ESC O.
-fn stroke(esc: u8, b: u8) -> Option<Stroke> {
+pub fn stroke(esc: u8, b: u8) -> Option<Stroke> {
     let m = neo_gfx::modifiers() as u8 & 7;
     match (esc, b) {
         (0, 0x08 | 0x7F) if m & CTRL == 0 && m & ALT != 0 => Some(Stroke(m, BACK)),
@@ -768,7 +838,7 @@ fn stroke(esc: u8, b: u8) -> Option<Stroke> {
 }
 
 /// As `name`, but the same in both languages: for the file.
-fn file_name(s: Stroke) -> Txt {
+pub fn file_name(s: Stroke) -> Txt {
     match s.1 {
         LEFT | RIGHT => {
             let mut t = name(Stroke(s.0, b'q'));

@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 34] = [
+pub const PAGES: [Page; 36] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -372,6 +372,48 @@ pub const PAGES: [Page; 34] = [
         keys_help: (
             "Strelice, Enter, S, D, F, O, T, R, U, W, Y, N, desni klik; BLUETOOTH LIST, SCAN, PAIR 1, SEND <fajl>; SOUND OUT BLUETOOTH; UCI TELEFON.",
             "Arrows, Enter, S, D, F, O, T, R, U, W, Y, N, right click; BLUETOOTH LIST, SCAN, PAIR 1, SEND <file>; SOUND OUT BLUETOOTH; LEARN PHONE.",
+        ),
+    },
+    Page {
+        keys: &["filters", "formati"],
+        name: ("Formati dokumenata (FILTERS)", "Document formats (FILTERS)"),
+        what: (
+            "Šta Pero čita i piše: Word, ODT, RTF i stari dokumenti (QL Quill, WordStar, Amiga); svaki se može isključiti.",
+            "What Quill reads and writes: Word, ODT, RTF and old documents (QL Quill, WordStar, Amiga); each can be off.",
+        ),
+        based: (
+            "Neo kod, neo-office.library; ugledano na Amiga datatypes (1992) i dodatke AbiWord-a (1998).",
+            "Neo's own code, neo-office.library; modelled on Amiga datatypes (1992) and AbiWord's plugins (1998).",
+        ),
+        first: [
+            ("Dupli klik na .rtf ili stari dokument otvara ga u Peru.", "A double click on an .rtf or an old document opens it in Quill."),
+            ("Stari dokument nastavlja kao .odt; original se ne menja.", "An old document goes on as .odt; the original is not changed."),
+            ("FILTERS pokazuje spisak; Enter uključuje i isključuje.", "FILTERS shows the list; Enter turns one on and off."),
+        ],
+        keys_help: (
+            "Strelice, Enter, A dodaj, Del ukloni svoj, miš, desni klik; FILTERS LIST, ON, OFF, ADD, REMOVE, TEST <fajl>.",
+            "Arrows, Enter, A add, Del remove yours, the mouse, right click; FILTERS LIST, ON, OFF, ADD, REMOVE, TEST <file>.",
+        ),
+    },
+    Page {
+        keys: &["fonts", "fontovi"],
+        name: ("Fontovi (FONTS)", "Fonts (FONTS)"),
+        what: (
+            "Svi fontovi za Pero, svaki napisan sobom: obično, masno, koso i oboje.",
+            "Every font Quill has, each written in itself: plain, bold, italic and both.",
+        ),
+        based: (
+            "Neo kod, neo-font.library; fontovi su slobodni: Noto, PT, Liberation, DejaVu i drugi (FONTS:LICENCES.txt).",
+            "Neo's own code, neo-font.library; the fonts are free ones: Noto, PT, Liberation, DejaVu and more (FONTS:LICENCES.txt).",
+        ),
+        first: [
+            ("Strelice ili klik biraju font; desno je kako izgleda.", "Arrows or a click pick a font; its look is at the right."),
+            ("Dole piše koji font zamenjuje, na primer Arial.", "The last line says what it stands in for, such as Arial."),
+            ("Svoj .ttf kopiraj u DH0:Fonts/ i biće na spisku.", "Copy a .ttf of yours to DH0:Fonts/ and it is in the list."),
+        ],
+        keys_help: (
+            "Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF.",
+            "Arrows, + and - the size, S: the system writes in it (Noto Sans, PT Sans, Inter), right click, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF.",
         ),
     },
     Page {

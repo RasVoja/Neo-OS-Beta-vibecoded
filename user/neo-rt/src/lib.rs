@@ -321,6 +321,19 @@ pub fn spawn(file: Handle, pass: Handle) -> Result<u64, Error> {
     check(unsafe { syscall(13, file, pass, 0, 0) })
 }
 
+/// The same for a program that gets `pass` and nothing else, ever: it may
+/// not look up ports either (step 1667, the document filters).
+pub fn spawn_alone(file: Handle, pass: Handle) -> Result<u64, Error> {
+    check(unsafe { syscall(13, file, pass, 1, 0) })
+}
+
+/// Waits at most `ticks` for a program this one started; None when it
+/// still runs (or is not ours).
+pub fn wait_for(id: u64, ticks: u64) -> Option<i64> {
+    let r = unsafe { syscall(14, id, ticks.max(1), 0, 0) };
+    (r != ERR_NOT_FOUND && r != ERR_DENIED).then_some(r as i64)
+}
+
 /// Exit code the kernel reports for a program it had to stop.
 pub const STOPPED_CODE: i64 = -255;
 
@@ -705,6 +718,10 @@ pub const HOLD_ENDED: u64 = 1 << 32;
 /// and the keys (`a0` 1) or lets them go (0). The desk's own keys (Win and
 /// its shortcuts) and a new focus end it too.
 pub const WINDOW_HOLD: u64 = 57;
+/// To the display: the sender's window takes the whole screen (`a0` 1), at
+/// its real size and with the title's row only, or is as it was (0). It
+/// hears the new size as `EVENT_RESIZE` (step 1665).
+pub const WINDOW_FULL: u64 = 59;
 /// To the display: the next click anywhere gives its colour to the
 /// window of the sender instead of clicking.
 pub const WINDOW_PICK: u64 = 56;

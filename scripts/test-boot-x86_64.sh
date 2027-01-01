@@ -118,11 +118,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 45 files"
+expect "Boot image at 0x[0-9a-f]*: 75 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (45 files"
+expect "Self-test: boot image ok (75 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 44 files whole (SHA-256), read only."
+expect "^System volume: 74 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -201,10 +201,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *45 files"
+expect "  BOOT:  *75 files"
 expect "  DH0:  *13 files"
 expect "  bin/neodos "
-expect "45 files on BOOT:"
+expect "75 files on BOOT:"
 expect "Neo Boing Platinum OS boot image"
 expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
@@ -1219,6 +1219,11 @@ quill save s.odt as docx
 quill save s.docx as md t.md
 type t.md
 quill export s.docx pdf
+quill fix add omw on my way
+quill fix try "omw -- ok"
+quill phrase add tel 011 123
+quill phrase
+synonym quick
 endcli
 '
 boot "neo.shell"
@@ -1229,6 +1234,11 @@ expect "^header: Neo |  | {page}"
 expect "^style.normal: .*font=\"Open Sans\" size=13"
 expect "^style.h1: .*size=22 color=#2040a0"
 expect "^Quill, export: s.docx → s.pdf (PDF, 3 pages"
+# Quick correct (step 1663).
+expect "^on my way – ok"
+# Phrases and synonyms (step 1664).
+expect "^  tel .* yours .* 011 123"
+expect "^  adjective: agile, nimble"
 input='cd dh0:
 quill print s.docx pages 1 to s.pcl
 quill save s.odt as template skola
@@ -1251,20 +1261,53 @@ expect "^New document: u.odt"
 expect "^  \[Cell 1, 1\]"
 expect "^Keys in Quill: WordPerfect"
 expect "^  footnote .*Ctrl+D  (Footnote)  yours"
-# The window on the page: words marked, a size picked from the strip, a
+# Step 1675: Quill's tabs, the strip, a button on Mine.
+input='quill bar add link\rquill bar add nothing\rquill bar strip\rquill bar tabs\rquill bar remove link\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "QUILL BAR: exit status $status, expected 33"
+expect "^Saved quillmine=link to ENVARC:"
+expect "^QUILL BAR ADD .*QUILL KEYS LIST"
+expect "^Quill.s bar: the strip"
+expect "^Quill.s bar: tabs with buttons"
+expect "^  Mine: link"
+# Steps 1676 to 1678: the panel, the small bar, the zoom and the paper.
+input='quill panel left slide\rquill panel off\rquill minibar bold,link\rquill minibar nothing\rquill zoom 120\rquill zoom 9\rquill paper night desk dark side off\rquill paper white\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "QUILL PANEL: exit status $status, expected 33"
+expect "^Quill.s panel: at the left, over the page"
+expect "^Quill.s panel: closed"
+expect "^The small bar over marked words: bold, link"
+expect "^QUILL MINIBAR ON|OFF|<action,action>"
+expect "^Saved quillzoom=120 to ENVARC:"
+expect "^QUILL ZOOM 20[.][.]400|WIDTH|WHOLE|PAIR"
+expect "^Paper: night, dark desk: yes, shadow: yes, pages side by side: no"
+expect "^Paper: white, dark desk: yes"
+# The window on the page: words marked, a size picked on the tab Home, a
 # note with fonts is kept as an ODT beside it; Ctrl and the wheel, undo.
 # Italics on, and off again by deleting their code (Alt+F3, step 1661);
 # closed from the command line (F9 and Q, step 1662).
 sock=$(mktemp -u)
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rendcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey down}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey f11}{sleep 0.8}{sendkey f11}{sleep 0.5}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rquill write mode goal 300\\rendcli\\r" &
 boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "Quill's page: exit status $status, expected 33"
 expect "^Saved quillcodes=on to ENVARC:"
+# The writing mode there and back (F11, step 1665); the goal of the day.
+expect "^  words today: 0 of 300"
 expect "^Saved as ram:w.odt (fonts and colours do not fit in .md"
 expect "^\[\*\*Prvi red\*\*\]{size=13}"
 expect "^Prvi red"
+# A macro's commands (step 1666): typed, and a style from the list.
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "basic address quill \"type ab\": address quill \"style quote\"\\rquill open ram:m.md page\\r{sleep 2}{sendkey esc}{sleep 1}type ram:m.md\\rendcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "Quill's macro: exit status $status, expected 33"
+expect "^> ab"
 # The Neo menu open and a click above it and below it (round 100): the desk
 # used to end there ("index out of bounds"), which looked like a freeze.
 sock=$(mktemp -u)
@@ -2014,7 +2057,7 @@ input=""
 expect "^Изглед: Ja volim Srbiju (I love Serbia) (Win+L"
 expect "^BOOT: Бре> recnik komsibut"
 expect "^комшибут: Покретање толико гласно да комшија зна да си будан."
-expect "^Фајлова на BOOT: 45"
+expect "^Фајлова на BOOT: 75"
 expect "^Look: Neo Silver"
 expect "^Bye."
 # Steps 592 and 593: the feast, the backdrop and Čika Bre, set from Neo DOS
@@ -3169,7 +3212,7 @@ scan job to ram:j.xml color
 scan caps ram:j.xml
 fonts boot:README
 fonts boot:fonts/Sysfont.otf
-fonts boot:fonts/NotoSans-Regular.ttf.z
+fonts boot:fonts/NotoSans-Regular.ttf
 sound map ritam 1
 wifi
 jpeg test
@@ -3185,7 +3228,7 @@ expect "^SCAN: an eSCL scan job (300 dpi, colour, JPEG) written to ram:j.xml."
 expect "^Scanner: glass, 300-300 dpi, colour, JPEG"
 expect "^FONTS: boot:README: not a TrueType or OpenType font"
 expect "^boot:fonts/Sysfont.otf: Sysfont"
-expect "^boot:fonts/NotoSans-Regular.ttf.z: Noto Sans Regular"
+expect "^boot:fonts/NotoSans-Regular.ttf: Noto Sans Regular"
 expect "^  Has every Serbian letter, Latin and Cyrillic."
 expect "^  Ritam 8 *───> 1"
 expect "^Wi-Fi adapters:"
@@ -3581,7 +3624,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 44 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 74 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"
@@ -3892,6 +3935,61 @@ expect "^Dragi Đorđe, šta će žaba u čaši? Živela kuća, Šabac i šećer
 expect "^Љубав и његова кућа; Ђорђе и жаба."
 expect "^šta će žaba"
 expect "^CHARSET: dh0:old/dobar.txt: it is right already"
+rm -r "$old"
+
+# Steps 1667 and 1668 (round 119): documents in other formats, each read by
+# a program that sees only the document. The samples are made here.
+fresh_disk
+old=$(mktemp -d)
+mkdir -p "$old/old"
+python3 - "$old/old" <<'PY'
+import struct, sys
+def put(name, data): open(sys.argv[1] + "/" + name, "wb").write(data)
+put("a.md", "# Užice\n\nOvo je **jako** pismo.\n".encode())
+body = b"none\0page nnn\0\x0fNASLOV\x0f\0\0Ima \x0fjako\x0f.\0\x0e"
+put("ql_doc", b"\0\x14vrm1qdf0" + struct.pack(">I", len(body) + 20) + bytes([0, 4, 0, 2, 0, 2]) + body + bytes(8))
+put("star.ws", b"Ovo je \x02jako\x02 pis\x1f\x8d\nmo.\r\n.pa\r\nKra\xea \r\n\x1a")
+text = b"Ima \x9b1mjako\x9b0m.\n"
+put("amiga", b"FORM" + struct.pack(">I", 12 + len(text)) + b"FTXTCHRS" + struct.pack(">I", len(text)) + text)
+PY
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" old
+truncate -s 32M "$rwdisk"
+input='convert dh0:old/a.md to rtf\rfilters test dh0:old/a.rtf\rfilters test dh0:old/ql_doc\rfilters test dh0:old/star.ws\rfilters test dh0:old/amiga\rfilters off rtf\rfilters test dh0:old/a.rtf\rfilters on rtf\rbasic print filters$()\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "FILTERS: exit status $status, expected 33"
+expect "^dh0:old/a.rtf: RTF, "
+expect "^  # Užice"
+expect "^  Ovo je \*\*jako\*\* pismo."
+expect "^dh0:old/ql_doc: QL Quill, "
+expect "^  # NASLOV"
+expect "^dh0:old/star.ws: WordStar, "
+expect "^dh0:old/amiga: "
+expect "^  Ima \*\*jako\*\*."
+expect "^FILTERS: RTF off"
+expect "^docx+ odt+ .*rtf+"
+rm -r "$old"
+
+# Step 1686 (round 120): the fonts' real faces; one of the user's own.
+fresh_disk
+old=$(mktemp -d)
+mkdir -p "$old/Fonts"
+cp system/fonts/NeoPressMono-Regular.ttf "$old/Fonts/Moj Font.ttf"
+cp system/fonts/NeoPressMono-Bold.ttf "$old/Fonts/MojFont-Bold.ttf"
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" Fonts
+truncate -s 32M "$rwdisk"
+input='fonts list\rfonts check\rfonts system pt sans 11\rfonts system 20\rfonts system off\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "FONTS LIST: exit status $status, expected 33"
+expect "^  Neo Press Serif    Regular, Bold, Italic, Bold italic"
+expect "^  Noto Sans          Bold italic"
+expect "^FONTS: 14 families lack a face"
+expect "^  Moj Font           Regular, Bold$"
+# Step 1683: the system's letters.
+expect "^The system writes in PT Sans 11[.]"
+expect "^FONTS SYSTEM .Noto Sans., .PT Sans., Inter or OFF, size 9 to 12[.]"
+expect "^The system writes in the pixel font Neo 8x16[.]"
 rm -r "$old"
 
 # Steps 1560 and 1563 (round 104): the suitcase. A stick with a small
@@ -5021,7 +5119,7 @@ if qemu-system-x86_64 -device help 2>/dev/null | grep -q '"usb-redir"' && ${BUMB
     for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15; do [ -S "$blue" ] && break; sleep 0.3; done
     extra="-device qemu-xhci,id=xhci -chardev socket,id=bt,path=$blue -device usb-redir,chardev=bt,bus=xhci.0"
     extra="$extra -monitor unix:$sock,server,nowait"
-    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 12}bluetooth pair 00:11:22:33:44:77\\r{sleep 5}bluetooth yes\\r{sleep 10}bluetooth yes\\r{sleep 10}bluetooth send BOOT:README\\r{sleep 8}bluetooth pair 00:11:22:33:44:66\\r{sleep 8}sound out bluetooth\\rsound test\\r{sleep 4}endcli\\r" &
+    python3 scripts/sendkeys.py "$sock" 4 "bluetooth scan\\r{sleep 12}bluetooth pair 00:11:22:33:44:77\\r{sleep 5}bluetooth yes\\r{sleep 10}bluetooth yes\\r{sleep 10}bluetooth send BOOT:README\\r{sleep 8}bluetooth pair 00:11:22:33:44:66\\r{sleep 8}sound out bluetooth\\r{sleep 4}sound test\\r{sleep 5}\\rendcli\\r" &
     longest=110
     boot "neo.shell"
     extra=""

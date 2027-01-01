@@ -119,6 +119,7 @@ mod everyday;
 mod eyefx;
 mod fluid;
 mod fonts;
+mod formats;
 mod gamesound;
 mod geos;
 mod gestures;
@@ -172,18 +173,26 @@ mod quillcmd;
 mod quillcodes;
 mod quilldo;
 mod quilldress;
+mod quillfix;
 mod quillfont;
 mod quillhelp;
 mod quillkeys;
+mod quillmacro;
+mod quillmini;
 mod quillnow;
 mod quillout;
 mod quillpage;
 mod quillpaper;
+mod quillphrase;
 mod quillpics;
+mod quillsheet;
+mod quillside;
 mod quillstrip;
 mod quillstyle;
+mod quilltabs;
 mod quilltemplates;
 mod quillwin;
+mod quillwrite;
 mod radio;
 mod redirect;
 mod rescue;
@@ -191,6 +200,7 @@ mod room;
 mod scripts;
 mod session;
 mod sheet;
+mod shellbar;
 mod side;
 mod simpler;
 mod snaps;
@@ -2368,6 +2378,8 @@ const COMMANDS: &[&str] = &[
     "meter",
     "spell",
     "pravopis",
+    "synonym",
+    "sinonim",
     "sheet",
     "tablica",
     "libstat",
@@ -2534,6 +2546,8 @@ const COMMANDS: &[&str] = &[
     "radio",
     "production",
     "charset",
+    "filters",
+    "formati",
     "deskpic",
     "suitcase",
     "starapisma",
@@ -5089,6 +5103,7 @@ fn set_var(arg: &str) {
     ambient::apply_env(name, text);
     gramwin::apply_env(name, text);
     hifi::apply_env(name, text);
+    fonts::apply_env(name, text);
     // Steps 1468 and 1473: the desk's moments and clicks.
     soundfont::apply_env(name, text);
     // Round 44: the night light, the zoom lens and the CRT come back.
@@ -6316,6 +6331,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("deskpic") || is("slikastola") {
         // DESKPIC <file>|FILL|WHOLE|OFF (step 1563).
         deskpic::command(shell, arg);
+    } else if is("filters") || is("formati") {
+        formats::command(shell, arg);
     } else if is("charset") || is("starapisma") {
         // CHARSET [GUESS|FIX|LIST] (step 1578).
         oldtext::command(shell, arg);
@@ -7343,6 +7360,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
         puma::meter(arg);
     } else if is("spell") || is("pravopis") {
         spell::command(shell, arg);
+    } else if is("synonym") || is("sinonim") {
+        // Step 1664.
+        quillphrase::command(shell, arg);
     } else if is("sheet") || is("tablica") {
         sheet::command(shell, arg);
     } else if is("energy") || is("energija") {
@@ -8228,6 +8248,8 @@ fn startup(arg: &str) {
 
 #[no_mangle]
 fn neo_main() -> i64 {
+    // Step 1683: the letters in this program's windows.
+    neo_gfx::on_smooth(|word| neo_gfx::smooth::program(0, word));
     neo_rt::keep_version!();
     println!("Neo DOS 0.7. Type HELP for the commands.");
     let mut shell = Shell { current: 0, stopped: [0; 32], stopped_len: 0, reaper_quiet: false };

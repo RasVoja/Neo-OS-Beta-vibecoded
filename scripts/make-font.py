@@ -11,7 +11,7 @@ from PIL import Image, ImageDraw, ImageFont
 # ASCII, Serbian Latin and Serbian Cyrillic (both scripts alike).
 CYRILLIC = "АБВГДЂЕЖЗИЈКЛЉМНЊОПРСТЋУФХЦЧЏШЅабвгдђежзијклљмнњопрстћуфхцчџшѕ"
 # › … – (menu paths, cut text, ranges): drawn as gaps before 24.12.2026.
-CHARS = "".join(chr(c) for c in range(32, 127)) + "čćžšđČĆŽŠĐ·" + CYRILLIC + "›…–"
+CHARS = "".join(chr(c) for c in range(32, 127)) + "čćžšđČĆŽŠĐ·" + CYRILLIC + "›…–„”—€№°×©“‘’®™→"
 font = ImageFont.truetype(sys.argv[1], 13)
 rows = []
 for ch in CHARS:

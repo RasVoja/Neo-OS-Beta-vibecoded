@@ -809,6 +809,11 @@ impl Page {
     /// The strip under the buttons; what is on at the cursor is lit.
     pub fn draw_strip(&self, c: &Canvas, doc: &Doc, e: Env) {
         if self.paged() {
+            match crate::quilltabs::mode() {
+                0 => return crate::quilltabs::draw(self, c, doc, &Set::of(doc, self.kind, e.shell, e.folder)),
+                1 => {}
+                _ => return,
+            }
             return crate::quillstrip::draw(self, c, doc, &Set::of(doc, self.kind, e.shell, e.folder));
         }
         c.rect(0, TB, w(), SB, BAR);
@@ -856,7 +861,11 @@ impl Page {
     /// F6 and the arrows on the strip; the keys to type when one is
     /// pressed.
     pub fn strip_key(&mut self, on: bool) {
-        let n = if self.paged() { crate::quillstrip::ALL.len() } else { STYLES.len() };
+        let n = match (self.paged(), crate::quilltabs::on()) {
+            (true, true) => crate::quilltabs::count(),
+            (true, false) => crate::quillstrip::ALL.len(),
+            _ => STYLES.len(),
+        };
         if let Some(k) = self.strip {
             self.strip = Some(if on { (k + 1) % n } else { (k + n - 1) % n });
         }
@@ -1056,15 +1065,15 @@ impl Page {
             Ask::Picture => tr("Fajl slike: ", "Picture file: "),
             Ask::Words => tr("Potpis slike: ", "Words under it: "),
         };
-        let x = c.text(8, y + 3, head.as_str(), 1, INK);
+        let x = c.label(8, y + 3, head.as_str(), INK);
         // The end of a long address is what is being typed.
         let t = self.asked();
         let skip = t.chars().count().saturating_sub(28);
         let from = t.char_indices().nth(skip).map_or(t.len(), |k| k.0);
-        let x = c.text(x, y + 3, &t[from..], 1, INK);
+        let x = c.label(x, y + 3, &t[from..], INK);
         c.rect(x, y + 3, 2, LH, ACCENT);
         let hint = tr("Enter stavlja · Esc odustaje", "Enter puts in · Esc cancels");
-        c.text(w() - 40 - hint.as_str().chars().count() as i32 * 8, y + 3, hint.as_str(), 1, MUTED);
+        c.label(w() - 40 - neo_gfx::label_width(hint.as_str()), y + 3, hint.as_str(), MUTED);
     }
 }
 

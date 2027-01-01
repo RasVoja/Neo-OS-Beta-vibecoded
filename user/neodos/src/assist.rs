@@ -81,7 +81,7 @@ fn tables() -> &'static mut Tables {
 /// Reads a text file as plain text with Markdown marks; the length.
 fn load(shell: &Shell, file: &str) -> Option<usize> {
     let t = tables();
-    let n = if crate::office::kind(file).is_some() {
+    let n = if crate::office::known(shell, file).is_some() {
         crate::office::read_md(shell, file, &mut t.text)?
     } else {
         shell.read_all(file, &mut t.text)?

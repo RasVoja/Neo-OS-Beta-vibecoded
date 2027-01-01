@@ -190,14 +190,15 @@ pub extern "C" fn syscall_dispatch(num: u64, a0: u64, a1: u64, a2: u64, a3: u64)
         10 => open(a0, a1, a2),
         11 => read(a0, a1, a2, a3),
         12 => list(a0, a1, a2, a3),
-        13 => spawn(a0, a1),
+        13 => spawn(a0, a1, a2),
         14 => match sched::with_current_process(|p| p.is_child(a0)) {
+            Some(true) if a1 > 0 => process::wait_for(a0, a1).map(|c| c as u64).ok_or(ERR_DENIED),
             Some(true) => Ok(process::wait(a0) as u64),
             _ => Err(ERR_NOT_FOUND),
         },
         15 => match sched::with_current_process(|p| p.shared_bytes(a0)).flatten() {
             Some(bytes) => Ok(bytes),
-            None => file(a0).map(|(_, data)| data.bytes().len() as u64),
+            None => file(a0).map(|(_, data)| data.long() as u64),
         },
         16 => read_input(a0, a1, a2, a3 == 1),
         17 => irq_wait(a0, a1),
@@ -357,7 +358,13 @@ fn open(handle: u64, ptr: u64, len: u64) -> Result<u64, u64> {
         Volume::Boot => {
             let fs = bootfs::image().ok_or(ERR_NOT_FOUND)?;
             let f = fs.files().find(|f| f.name() == name).ok_or(ERR_NOT_FOUND)?;
-            Cap::File { name: f.base_name(), data: FileData::Static(f.bytes()) }
+            Cap::File {
+                name: f.base_name(),
+                data: match f.packed() {
+                    Some(b) => FileData::Packed(intern(f.name()), b),
+                    None => FileData::Static(f.bytes()),
+                },
+            }
         }
         Volume::Disk => {
             let data = diskfs::read_file(name).map_err(|_| ERR_NOT_FOUND)?;
@@ -1199,7 +1206,9 @@ fn send_handle(handle: u64, tag: u64, a0: u64, pass: u64) -> Result<u64, u64> {
     Ok(0)
 }
 
-fn spawn(file_handle: u64, pass: u64) -> Result<u64, u64> {
+/// `alone` 1: the new program may not look ports up either, so what it is
+/// passed is all it ever has (the document filters, step 1667).
+fn spawn(file_handle: u64, pass: u64, alone: u64) -> Result<u64, u64> {
     let (name, data) = file(file_handle)?;
     let data = data.bytes();
     let caps = if pass == NO_HANDLE {
@@ -1208,7 +1217,7 @@ fn spawn(file_handle: u64, pass: u64) -> Result<u64, u64> {
         alloc::vec![sched::with_current_process(|p| p.cap(pass)).flatten().ok_or(ERR_BAD_HANDLE)?]
     };
     // A program started by another may look ports up if its parent may.
-    let lookup = sched::with_current_process(|p| p.may_lookup).unwrap_or(false);
+    let lookup = alone != 1 && sched::with_current_process(|p| p.may_lookup).unwrap_or(false);
     let id = process::spawn_elf(name, data, caps, lookup).map_err(|_| ERR_DENIED)?;
     sched::with_current_process(|p| p.add_child(id));
     Ok(id)

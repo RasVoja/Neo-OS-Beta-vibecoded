@@ -279,3 +279,21 @@ fn table_line_from_the_middle() {
     assert_eq!(x.text(), "a\n\n{.light}\n| a | b |\n|---|---|\n| c | d |\n\nz");
     assert_eq!(&x.text()[x.at..x.at + 1], "d");
 }
+
+/// A style picked on an empty line is the style of what is typed there.
+#[test]
+fn a_style_on_an_empty_line() {
+    for (st, want) in
+        [(Style::Head1, "one\n\n# New\n"), (Style::Title, "one\n\n{.title}\nNew\n"), (Style::Quote, "one\n\n> New\n")]
+    {
+        let (o, _) = with("one", 3, |x| {
+            x.enter();
+            let at = x.at;
+            x.set_style(at, at, st);
+            "New".chars().for_each(|c| {
+                x.letter(c.encode_utf8(&mut [0; 4]).as_bytes(), &[]);
+            });
+        });
+        assert_eq!(o.trim_end(), want.trim_end(), "{:?}", st);
+    }
+}

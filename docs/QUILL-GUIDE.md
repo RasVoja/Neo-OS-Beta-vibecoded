@@ -14,7 +14,7 @@ Quill (SR *Pero*) is Neo's own writing program: a small word processor that open
 | --- | --- |
 | Start writing | Neo menu › Programs › *Quill*, or the **+** button for a template: letter, official letter (*dopis*), CV, school paper (*seminarski*), invoice, invitation, recipe |
 | Open a Word or LibreOffice file | double-click it (also on a USB stick), or F3: a window with all disks on the left |
-| Make it look good | mark words, pick a font, size, **B**, *I*, colour on the strip; the first list on the strip is the style (*Title, Heading 1*); a style set (*Classic, Book, Modern, Typewriter, Serbia*) changes the whole document |
+| Make it look good | mark words, pick a font, size, **B**, *I*, colour on the *Home* tab; the first list there is the style (*Title, Heading 1*); a style set (*Classic, Book, Modern, Typewriter, Serbia*) changes the whole document |
 | See the page as it will print | F5: *Page* (paper), *Draft* (quick writing), *Marks* (what is in the file) |
 | Send it to someone | Ctrl+E: PDF, Word, LibreOffice, EPUB, HTML, Print |
 | Save | Ctrl+S, or Esc (saves and closes) |
@@ -33,7 +33,7 @@ Quill (SR *Pero*) is Neo's own writing program: a small word processor that open
 | 5 | **Serbian on the page** | justified text is hyphenated by Serbian rules; fonts with Latin and Cyrillic; „Serbian quotes” in the symbol picker (Ctrl+P); `CONVERT <file> TO CYR` or `TO LAT` switches the script | templates for *dopis* and *seminarski rad*, the *Serbia* style set, the date as *31. decembar 2026.* | Use justified text with no fear of ugly gaps; for official mail start from the *Official letter* template |
 | 6 | **Help without a model (F8)** | a card beside the text with its key sentences, the dates in it (a click puts one into *Today*), related files and the next step; no cloud, no AI, nothing leaves the PC | finds Serbian dates such as *5. januara* | Press F8 on a long letter or contract to see the deadlines it names, and put them into *Today* with one click |
 | 7 | **Undo on Ctrl+U, redo on Ctrl+R** | not Z and Y, because those two swap places between the Serbian and the English keyboard | made for people who switch layouts every day | Learn Ctrl+U once; it is in the same place on every layout |
-| 8 | **Mouse alone or keyboard alone** | every button has a key; F6 walks the style strip without a mouse; right click shows the menu for the place you clicked | — | Use the buttons at first, read the key in the menu, and the keys come by themselves |
+| 8 | **Mouse alone or keyboard alone** | every button has a key; F6 and the arrows walk the tabs and their buttons; right click shows the menu for the place you clicked | — | Use the buttons at first, read the key in the menu, and the keys come by themselves |
 | 9 | **The same Quill in Neo DOS** | every function is also a command: `QUILL EXPORT letter.odt PDF`, `QUILL COUNT`, `QUILL STYLE`, `QUILL PAGE A4 MARGINS 2.5`, `QUILL TABLE 3x4`; scripts can make a hundred letters | Serbian command names too (`PERO OTVORI`) | Leave this for later; when you do the same thing for the tenth time, ask for it as a script |
 | 10 | **PDF that looks like the page** | the PDF carries its own fonts and its words can be searched; also EPUB, HTML and a print job for a LaserJet (`.pcl`) | — | Send PDFs to offices that want "a file that cannot change"; send `.docx` to people who will edit it |
 | 11 | **Quick writing without a name** | `QUILL WRITE <text>` keeps a note in `DH0:Documents/`, named from its first line; `QUILL LETTER`, `QUILL MAIL`, `QUILL MAP` | — | Use `QUILL WRITE` for a thought you want to keep in two seconds |
@@ -62,8 +62,9 @@ Quill is **not** built on LibreOffice and does not need it. LibreOffice comes la
 | What | Status | Step | Recommendation for the end user |
 | --- | --- | --- | --- |
 | DOCX and ODT in Quill itself | **Today** | Quill's half of 766 | everyday letters, school papers, CVs: Quill is enough |
-| RTF | **Plan, 1.0** | rest of 766 (about 0.5 pm) | until then, save RTF as DOCX in the other program |
-| Old `.doc` | **Plan** (own old-doc readers, 1668, adopted) | Quill says today that it cannot read it yet and what to do | ask the sender for `.docx` or PDF |
+| RTF | **Yes** (round 119) | step 1667, an add-on in `LIBS:filters/` | opens and saves like a `.docx` |
+| QL Quill, WordStar, ProWrite, Amiga text, YUSCII | **Yes, reading** (round 119) | step 1668; from Wordworth and Final Writer the words only | goes on as `.odt`, the original stays |
+| Old binary Word `.doc` | **Not yet** (not in 1668, which covers the older programs) | Quill says today that it cannot read it yet and what to do | ask the sender for `.docx` or PDF |
 | *Convert to…* through headless LibreOffice and Pandoc | **Plan** (1338: `CONVERT <file>` and `CONVERT TO HTML` are coded, the LibreOffice part is not) | 1338 | — |
 | *Open in LibreOffice* for what Quill cannot keep | **Plan** | 766, with the Linux box | — |
 | LibreOffice with the Neo face (Neo style, menus, file window, Serbian templates in both scripts) | **Plan, 1.1** | 1090 | for spreadsheets and presentations, when it comes |
@@ -76,7 +77,7 @@ Quill is **not** built on LibreOffice and does not need it. LibreOffice comes la
 | Limit | When it goes | Recommendation for the end user |
 | --- | --- | --- |
 | one document up to 46 KiB of text in the window (about 20 pages) | **Plan**, 1660 big documents (adopted, first in Quill's next block) | split a long book into chapters, one file each |
-| bold and italics made from the regular letters | **Plan**, 1686 real faces (adopted) | it prints well; for a book cover export to PDF and check |
+| bold and italics | **Today** (round 120), 1686 the font's real faces | Programs › *Fonts* shows which font has which face; where one is missing, Quill thickens or leans the plain one |
 | Neo does not send a job to the printer by itself | **Plan**, 708 to 711 (HP LaserJet) | export to PDF and print from a phone or another PC, or copy the `.pcl` |
 | comments, columns, track changes | **Plan, 1.1**, 1612 and 1613 | keep the `.orig.docx` Quill saved and send it back |
 | real footnotes in DOCX/ODT (today: text at the end with a raised number) | **Plan** | fine for school papers; for a thesis check with your professor |

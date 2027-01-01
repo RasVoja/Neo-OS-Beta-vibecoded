@@ -86,6 +86,16 @@ pub const PALETTE: [u32; 40] = [
     0xfde0e4, 0xfdebd0, 0xfff59a, 0xdcf2dc, 0xd4f0f0, 0xdde9fc, 0xe9e0fa, 0xfae0f0,
 ];
 
+impl Field {
+    /// The word of a choice.
+    pub fn word(&self) -> Txt {
+        match self.kind {
+            Kind::Pick(l) => l.get(self.v as usize).map_or(Txt::new(), |p| tr(p.0, p.1)),
+            _ => Txt::new(),
+        }
+    }
+}
+
 /// How a number is written and counted.
 #[derive(Clone, Copy, PartialEq)]
 pub enum Unit {
@@ -168,6 +178,8 @@ pub struct Panel {
     typed: Txt,
     /// Under this place of the strip.
     x: i32,
+    /// Lower, when the small bar opened it (step 1677).
+    y: i32,
     /// The counting window's numbers: pages, words, letters, without
     /// spaces, paragraphs, minutes; twice, all and marked.
     pub counted: [[u32; 5]; 2],
@@ -199,11 +211,20 @@ impl Panel {
             words: [Txt::new(); 2],
             typed: Txt::new(),
             x,
+            y: 0,
             counted: [[0; 5]; 2],
             size: (0, 0),
             mine: [Txt::new(); crate::quillcmd::OWN],
             mine_n: 0,
         }
+    }
+
+    /// At the small bar, when that opened it.
+    pub fn near(mut self, at: Option<(i32, i32)>) -> Panel {
+        if let Some((x, y)) = at {
+            (self.x, self.y) = (x, y);
+        }
+        self
     }
 
     fn rows(&self) -> usize {
@@ -233,7 +254,7 @@ impl Panel {
     }
 
     fn frame_at(&self) -> (i32, i32, i32, i32) {
-        let y = crate::quillpaper::top(false) + 2;
+        let y = (crate::quillpaper::top(false) + 2).max(self.y.min(h() - LH - 230));
         let wide = match self.what {
             What::Styles => 250,
             What::Fonts => 260,
@@ -308,7 +329,7 @@ impl Panel {
         }
     }
 
-    fn change(&mut self, more: bool) {
+    pub fn change(&mut self, more: bool) {
         self.settle();
         let f = &mut self.field[self.sel];
         match f.kind {
@@ -366,6 +387,12 @@ impl Panel {
         }
     }
 
+    /// As if typed into the list: a size, or a colour as #c00020.
+    pub fn write(&mut self, t: &str) {
+        self.typed = Txt::new();
+        self.typed.push(t);
+    }
+
     /// A letter, Enter, Tab or Backspace; Esc is the window's.
     pub fn key(&mut self, b: u8) -> Answer {
         let enter = matches!(b, b'\r' | b'\n');
@@ -382,7 +409,7 @@ impl Panel {
                 return Answer::Stay;
             }
             if let Kind::Words(k) = self.field[self.sel].kind {
-                return self.write(k, b);
+                return self.write_words(k, b);
             }
         }
         match b {
@@ -432,7 +459,7 @@ impl Panel {
         }
     }
 
-    fn write(&mut self, k: usize, b: u8) -> Answer {
+    fn write_words(&mut self, k: usize, b: u8) -> Answer {
         match b {
             0x08 | 0x7F => cut(&mut self.words[k]),
             0x15 => self.words[k] = Txt::new(),
@@ -552,6 +579,7 @@ impl Panel {
             What::Zoom => match ZOOMS.get(k) {
                 Some(Zoom::Width) => ("Širina strane", "Page width"),
                 Some(Zoom::Whole) => ("Cela strana", "Whole page"),
+                Some(Zoom::Pair) => ("Dve strane", "Two pages"),
                 Some(Zoom::Percent(z)) => {
                     let _ = write!(t, "{} %", z);
                     return t;
@@ -587,36 +615,8 @@ impl Panel {
             if k == self.sel {
                 c.rect(x + 2, yy, bw - 4, tall, SELECT);
             }
-            let t = self.label(k);
             c.set_clip((x + 2, yy, bw - 12, tall));
-            match self.what {
-                What::Fonts => {
-                    // Its own letters; a font of signs says its name plainly.
-                    let f = Face { font: k as u8, half: 26, ..Face::default() };
-                    quillfont::text(c, &f, x + 10, yy + 17, t.as_str(), 17, INK);
-                }
-                What::Styles if k < NAMES.len() => {
-                    let a = s.sheet.s[k];
-                    let px = (a.size.unwrap_or(24) as i32 * 2 / 3).clamp(12, 19);
-                    let f = Face {
-                        font: s.ty.font(a.font.or(s.sheet.s[0].font).unwrap_or("")),
-                        half: 24,
-                        bold: a.bold == Some(true),
-                        italic: a.italic == Some(true),
-                        ..Face::default()
-                    };
-                    if let Some(m) = a.mark {
-                        c.rect(x + 4, yy + 2, bw - 14, tall - 4, m);
-                    }
-                    quillfont::text(c, &f, x + 10, yy + 17, t.as_str(), px, a.color.unwrap_or(INK));
-                }
-                _ => {
-                    if self.what == What::Styles && k == NAMES.len() {
-                        c.rect(x + 4, yy, bw - 14, 1, 0xC8C4BA);
-                    }
-                    c.text(x + 10, yy + (tall - 16) / 2, t.as_str(), 1, INK);
-                }
-            }
+            self.row(c, s, k, (x, yy, bw, tall));
             c.clear_clip();
         }
         if self.rows() > fit {
@@ -625,6 +625,39 @@ impl Panel {
             let (n, f, top) = (self.rows() as i32, fit as i32, self.top as i32);
             c.rect(x + bw - 8, y + 4, 5, all, 0xEDEBE5);
             c.rect(x + bw - 8, y + 4 + all * top / n, 5, (all * f / n).max(8), 0x9A968C);
+        }
+    }
+
+    /// One row of a list, in its own letters where it has some.
+    pub fn row(&self, c: &Canvas, s: &crate::quillpaper::Set, k: usize, (x, yy, bw, tall): (i32, i32, i32, i32)) {
+        let t = self.label(k);
+        match self.what {
+            What::Fonts => {
+                // Its own letters; a font of signs says its name plainly.
+                let f = Face { font: k as u8, half: 26, ..Face::default() };
+                quillfont::text(c, &f, x + 10, yy + 17, t.as_str(), 17, INK);
+            }
+            What::Styles if k < NAMES.len() => {
+                let a = s.sheet.s[k];
+                let px = (a.size.unwrap_or(24) as i32 * 2 / 3).clamp(12, 19);
+                let f = Face {
+                    font: s.ty.font(a.font.or(s.sheet.s[0].font).unwrap_or("")),
+                    half: 24,
+                    bold: a.bold == Some(true),
+                    italic: a.italic == Some(true),
+                    ..Face::default()
+                };
+                if let Some(m) = a.mark {
+                    c.rect(x + 4, yy + 2, bw - 14, tall - 4, m);
+                }
+                quillfont::text(c, &f, x + 10, yy + 17, t.as_str(), px, a.color.unwrap_or(INK));
+            }
+            _ => {
+                if self.what == What::Styles && k == NAMES.len() {
+                    c.rect(x + 4, yy, bw - 14, 1, 0xC8C4BA);
+                }
+                c.text(x + 10, yy + (tall - 16) / 2, t.as_str(), 1, INK);
+            }
         }
     }
 

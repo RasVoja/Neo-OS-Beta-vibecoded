@@ -157,6 +157,9 @@ pub enum Volume {
 pub enum FileData {
     Static(&'static [u8]),
     Owned(Arc<[u8]>),
+    /// Packed in BOOT: its whole name and the bytes; unpacked when it is
+    /// first read, so a list of files with their sizes unpacks nothing.
+    Packed(&'static str, &'static [u8]),
 }
 
 impl FileData {
@@ -164,6 +167,14 @@ impl FileData {
         match self {
             FileData::Static(b) => b,
             FileData::Owned(b) => b,
+            FileData::Packed(name, b) => crate::bootfs::later(name, b),
+        }
+    }
+
+    pub fn long(&self) -> usize {
+        match self {
+            FileData::Packed(_, b) => crate::bootfs::long(b),
+            _ => self.bytes().len(),
         }
     }
 }
@@ -590,6 +601,17 @@ pub fn wait(id: u64) -> i64 {
         }
         sched::sleep(1);
     }
+}
+
+/// The same for `ticks` at most; None when it still runs then.
+pub fn wait_for(id: u64, ticks: u64) -> Option<i64> {
+    for _ in 0..ticks.max(1) {
+        if let Some(&(_, code)) = EXITS.lock().iter().find(|e| e.0 == id) {
+            return Some(code);
+        }
+        sched::sleep(1);
+    }
+    None
 }
 
 /// A program asked to end.

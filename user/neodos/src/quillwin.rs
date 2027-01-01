@@ -26,11 +26,19 @@
 use crate::quillbig::{Big, MAX};
 use crate::quillcodes::Reveal;
 use crate::quilldress::{self, Answer, Panel};
+use crate::quillfix::Fixer;
 use crate::quillkeys::{Did, Keys};
+use crate::quillmacro::{self, Ear, Macros};
+use crate::quillmini::Mini;
 use crate::quillpage::{Ask, Env, Page};
 use crate::quillpaper::Set;
+use crate::quillphrase::{self, Got, Picker};
 use crate::quillpics::Moment;
+use crate::quillsheet::Pull;
+use crate::quillside::{self, Out, Side};
 use crate::quillstyle::{self, Hold};
+use crate::quilltabs;
+use crate::quillwrite;
 use crate::{tr, Shell};
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
 use neo_gfx::ctxmenu::{Colors, Entry};
@@ -44,7 +52,7 @@ pub const LH: i32 = 16;
 /// after that (step 1601).
 static SIZE: AtomicU32 = AtomicU32::new(LEAST);
 const LEAST: u32 = 640 << 16 | 400;
-const LARGEST: (i32, i32) = (1920, 1040);
+const LARGEST: (i32, i32) = (1920, 1056);
 pub fn w() -> i32 {
     (SIZE.load(Relaxed) >> 16) as i32
 }
@@ -457,6 +465,88 @@ fn word_at_cursor(doc: &Doc) -> (usize, usize) {
     (s, e.max(s))
 }
 
+/// Step 1664: whether there is a word the English thesaurus may know.
+fn english_at_cursor(doc: &Doc) -> bool {
+    let (s, e) = word_at_cursor(doc);
+    e > s + 1 && doc.text()[s..e].is_ascii()
+}
+
+/// Step 1664: `;;name`, ended by `c` (not in the text yet when it is
+/// Enter): the phrase goes in its place, as a step of its own.
+fn phrase_typed(doc: &mut Doc, page: &mut Page, shell: &Shell, c: char) -> bool {
+    let (from, long) = (page.block(doc).inner.0.min(doc.at), if c == '\n' { 0 } else { c.len_utf8() });
+    let end = doc.at.saturating_sub(long).max(from);
+    let Some((a, name)) = quillphrase::called(&doc.text()[from..end]) else { return false };
+    let mut b = [0u8; quillphrase::MAX + 64];
+    let Some(t) = quillphrase::text(shell, name, &mut b) else { return false };
+    doc.step();
+    doc.delete(from + a, end);
+    page.paste(doc, t);
+    doc.at = (doc.at + long).min(doc.n);
+    doc.step();
+    true
+}
+
+/// Runs a macro's program; what it asked for is done next.
+fn play(shell: &mut Shell, name: &str) -> &'static str {
+    if quillmacro::records() {
+        return tr_static("Prvo završi snimanje (F9 pa 8).", "End the recording first (F9 then 8).");
+    }
+    if quillmacro::run(shell, name) {
+        ""
+    } else {
+        tr_static("Tog makroa nema.", "There is no such macro.")
+    }
+}
+
+/// Step 1665: the writing mode, and how the window was before it.
+struct Writing {
+    before: Option<(bool, bool, crate::quillpaper::Zoom)>,
+    /// Focus was off, so it goes off again.
+    focus: bool,
+    /// Words of today before this document, and its words then.
+    today: u32,
+    start: u32,
+}
+
+impl Writing {
+    fn words(&self, now: u32) -> u32 {
+        self.today + now.saturating_sub(self.start)
+    }
+
+    fn begin(&mut self, win: &Window, page: &mut Page, now: u32) {
+        self.before = Some((page.on, page.sheets, page.place.zoom));
+        (page.on, page.sheets) = (true, true);
+        page.place.zoom = match w().max(1000) {
+            1700.. => crate::quillpaper::Zoom::Percent(150),
+            1300.. => crate::quillpaper::Zoom::Percent(125),
+            _ => crate::quillpaper::Zoom::Percent(100),
+        };
+        page.codes.focus = false;
+        page.moved();
+        (self.today, self.start) = (quillwrite::before(), now);
+        quillwrite::set(true);
+        self.focus = !crate::modes::focus_on();
+        if self.focus {
+            crate::setenv("focus work");
+        }
+        let _ = win.full(true);
+    }
+
+    /// The window is as it was; what Focus held back is shown.
+    fn end(&mut self, win: &Window, page: &mut Page, now: u32) {
+        let Some((on, sheets, zoom)) = self.before.take() else { return };
+        (page.on, page.sheets, page.place.zoom) = (on, sheets, zoom);
+        page.moved();
+        quillwrite::keep_today(self.words(now));
+        quillwrite::set(false);
+        if core::mem::take(&mut self.focus) {
+            crate::modes::focus("off");
+        }
+        let _ = win.full(false);
+    }
+}
+
 /// Step 1412: whether the word at the cursor has the red dots (F7 can fix it).
 fn mistake_at_cursor(doc: &Doc) -> bool {
     let (s, e) = word_at_cursor(doc);
@@ -473,7 +563,12 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 1
     let on_picture = page.on && page.block(doc).what == neo_page::What::Picture;
     (
         [
-            Entry::new(t("Ispravi ovu reč", "Fix this word"), "F7").when(mistake).then_line(),
+            // Step 1664: on a word without a mistake, its synonyms.
+            if mistake {
+                Entry::new(t("Ispravi ovu reč", "Fix this word"), "F7").then_line()
+            } else {
+                Entry::new(t("Sinonimi (engleski)…", "Synonyms…"), "").when(english_at_cursor(doc)).then_line()
+            },
             Entry::new(t("Iseci", "Cut"), "Ctrl+X").when(sel),
             Entry::new(t("Kopiraj", "Copy"), "Ctrl+C").when(sel),
             Entry::new(t("Nalepi", "Paste"), "Ctrl+V"),
@@ -517,7 +612,7 @@ fn menu(sel: bool, mistake: bool, page: &Page, doc: &Doc) -> ([Entry<'static>; 1
             Entry::new(t("Podešavanja ovog programa", "Settings of this program"), "Win+,"),
         ],
         [
-            b"\x1bOV",
+            if mistake { b"\x1bOV" } else { b"\x1b{S" },
             b"\x18",
             b"\x03",
             b"\x16",
@@ -760,7 +855,9 @@ fn draw_frame(
     page: &Page,
     (words, marked): (usize, usize),
 ) {
-    draw_buttons(c, doc.changed);
+    if !page.paged() || crate::quilltabs::mode() == 1 {
+        draw_buttons(c, doc.changed);
+    }
     // The status line; in the printed view the link's address in it.
     let y = h() - LH - 6;
     c.rect(0, y, w(), LH + 6, BAR);
@@ -778,9 +875,10 @@ fn draw_frame(
         // The page view (steps 1601 and 1610): the page, words and zoom.
         let mut z = neo_rt::lang::Txt::new();
         let _ = core::fmt::Write::write_fmt(&mut z, format_args!("{} %", page.place.z));
-        let x = c.text(w() - 104, y + 3, z.as_str(), 1, INK);
+        let x = c.label(w() - 104, y + 3, z.as_str(), INK);
         (0..4).for_each(|r| c.rect(x + 6 + r, y + 9 + r, 7 - 2 * r, 1, INK));
-        c.rect(w() - 114, y + 4, 1, LH - 2, 0xB8B4AA);
+        crate::quillsheet::draw_slider(c, page.place.z);
+        c.set_clip((0, y, crate::quillsheet::words_end(), LH + 6));
         core::fmt::Write::write_fmt(
             &mut s,
             format_args!(
@@ -824,16 +922,16 @@ fn draw_frame(
         )
     };
     let line = s.as_str();
-    let room = if page.paged() { cols() - 14 } else { cols() };
-    let cut = line.char_indices().nth(room).map_or(line.len(), |x| x.0);
-    c.text(8, y + 3, &line[..cut], 1, MUTED);
+    let cut = line.char_indices().nth(cols()).map_or(line.len(), |x| x.0);
+    c.label(8, y + 3, &line[..cut], MUTED);
+    c.clear_clip();
     if let Some(f) = view.find {
         // The find line over the status line.
         c.rect(0, y, w(), LH + 6, 0xFFF4C8);
         let mut t = neo_rt::lang::Txt::new();
         t.push(tr("Traži: ", "Find: ").as_str());
         t.push(f);
-        let mut x = c.text(8, y + 3, t.as_str(), 1, INK);
+        let mut x = c.label(8, y + 3, t.as_str(), INK);
         let in_repl = view.repl.is_some_and(|r| r.1);
         if !in_repl {
             c.rect(x, y + 3, 2, LH, ACCENT);
@@ -842,7 +940,7 @@ fn draw_frame(
             let mut t = neo_rt::lang::Txt::new();
             t.push(tr("  Zameni sa: ", "  Replace with: ").as_str());
             t.push(r);
-            x = c.text(x, y + 3, t.as_str(), 1, INK);
+            x = c.label(x, y + 3, t.as_str(), INK);
             if in_repl {
                 c.rect(x, y + 3, 2, LH, ACCENT);
             }
@@ -852,12 +950,12 @@ fn draw_frame(
         } else {
             tr("Enter sledeće · Tab zameni", "Enter next · Tab replace")
         };
-        c.text(w() - 40 - hint.as_str().chars().count() as i32 * CW, y + 3, hint.as_str(), 1, MUTED);
+        c.label(w() - 40 - neo_gfx::label_width(hint.as_str()), y + 3, hint.as_str(), MUTED);
     }
     if !view.note.is_empty() {
-        let long = view.note.chars().count() as i32 * CW + 12;
+        let long = neo_gfx::label_width(view.note) + 12;
         c.rect(w() - long - 8, y - LH - 6, long, LH + 4, 0xFFF4C8);
-        c.text(w() - long - 2, y - LH - 4, view.note, 1, INK);
+        c.label(w() - long - 2, y - LH - 4, view.note, INK);
     }
 }
 
@@ -871,12 +969,12 @@ fn draw_help(c: &Canvas) {
             "Write as on paper; Enter is a new paragraph. F5: page, draft, marks.",
         ),
         (
-            "Traka: stil, font, veličina, B I U, boja, marker, poravnanje, liste,",
-            "The strip: style, font, size, B I U, colour, marker, alignment, lists,",
+            "Početak: stil, font, veličina, B I U, boja, marker, poravnanje, liste,",
+            "Home: style, font, size, B I U, colour, marker, alignment, lists,",
         ),
         (
-            "tabela, slika, pasus, strana, + šabloni; F6 i strelice bez miša.",
-            "table, picture, paragraph, page, + templates; F6 and arrows: no mouse.",
+            "kartice Umetanje, Strana, Pregled, Prikaz; F6 i strelice bez miša.",
+            "the tabs Insert, Page, Review, View; F6 and arrows: no mouse.",
         ),
         (
             "Lenjir: vuci uvlake i margine, klik stavlja tabulator.",
@@ -1055,7 +1153,8 @@ fn draw_buttons(c: &Canvas, changed: bool) {
         c.rect(x, 3, w, TB - 7, if lit { ACCENT } else { 0xF4F2EC });
         c.frame(x, 3, w, TB - 7, 0xB8B4AA);
         let word = tr(b.0, b.1);
-        c.text(x + 6, 4, word.as_str(), 1, if lit { 0xFFFFFF } else { INK });
+        let wide = neo_gfx::label_width(word.as_str());
+        c.label(x + (w - wide) / 2, 4, word.as_str(), if lit { 0xFFFFFF } else { INK });
     }
 }
 
@@ -1067,11 +1166,12 @@ fn folder_of(file: &str) -> &str {
     }
 }
 
-/// The kinds Quill opens; an old .doc or an .rtf is shown too, so Quill
-/// can say what to do with it.
+/// The kinds Quill opens, with those its add-ons read; a .doc of Word 97
+/// is shown too, so Quill can say what to do with it.
 pub fn opens(name: &str) -> bool {
     let end = name.rsplit_once('.').map_or("", |x| x.1);
-    ["md", "txt", "html", "htm", "docx", "odt", "doc", "rtf"].iter().any(|e| end.eq_ignore_ascii_case(e))
+    ["md", "txt", "html", "htm", "doc"].iter().any(|e| end.eq_ignore_ascii_case(e))
+        || crate::office::kind(name).is_some()
 }
 
 /// Open (F3): the file requester, on any disk; it starts in the
@@ -1106,12 +1206,12 @@ fn ask_save(shell: &Shell, win: &Window, folder: &str, name: &str, rich: bool) -
 fn cannot(shell: &Shell, win: &Window, file: &str) -> Option<neo_rt::lang::Txt> {
     let why = crate::office::why_not();
     let end = file.rsplit_once('.').map_or("", |x| x.1);
-    let old = end.eq_ignore_ascii_case("doc") || end.eq_ignore_ascii_case("rtf");
+    let old = end.eq_ignore_ascii_case("doc");
     let (first, second) = if old {
         (
             tr(
-                "Ovo je stari oblik (.doc ili .rtf), Pero ga još ne čita.",
-                "This is an old format (.doc or .rtf); Quill cannot read it yet.",
+                "Ovo je .doc iz Word-a 97 do 2003, Pero ga još ne čita.",
+                "This is a .doc of Word 97 to 2003; Quill cannot read it yet.",
             ),
             tr(
                 "U Word-u ili LibreOffice-u: Sačuvaj kao .docx, pa ga otvori ovde.",
@@ -1273,6 +1373,10 @@ fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
 
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
 pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
+    if quillmacro::runs() {
+        println!("{}", tr("Makro već ima prozor Pera.", "The macro already has Quill's window."));
+        return;
+    }
     crate::drawer::close_window();
     let Ok(win) = Window::open_sized("Quill", 640, 400, LARGEST.0, LARGEST.1) else {
         println!("{}", tr("PERO OTVORI treba radni sto.", "QUILL OPEN needs the desk."));
@@ -1346,9 +1450,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let Some(mut mem) = Moment::new(MAX) else { return cannot(shell, win, file) };
     let buf: &mut [u8] = &mut mem[..MAX];
     // Step 766: a Word or LibreOffice document opens as Markdown.
+    // Step 1668: an old document is read here and goes on as an ODT.
+    let old = file;
+    let on = crate::office::goes_on(shell, old);
+    let file = on.as_ref().map_or(old, |t| t.as_str());
     let office = crate::office::kind(file);
     let end = file.rsplit_once('.').map_or("", |x| x.1);
-    if ["doc", "rtf"].iter().any(|e| end.eq_ignore_ascii_case(e)) && shell.open(file).map(neo_rt::close).is_some() {
+    if end.eq_ignore_ascii_case("doc") && shell.open(file).map(neo_rt::close).is_some() {
         return cannot(shell, win, file);
     }
     // More than fits is not opened at all: saving would lose the rest.
@@ -1358,8 +1466,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         return cannot(shell, win, file);
     }
     let n = if office.is_some() {
-        match crate::office::read_md(shell, file, &mut buf[..]) {
+        match crate::office::read_md(shell, old, &mut buf[..]) {
             Some(n) => n,
+            None if on.is_some() => return cannot(shell, win, old),
             // A new name, or a file Quill cannot read: start empty, but never
             // write over a file that is there and could not be read.
             None if shell.open(file).map(neo_rt::close).is_some() => return cannot(shell, win, file),
@@ -1383,10 +1492,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     crate::session::opened(shell, file, at);
     let lower_md = office.is_some() || (file.len() > 3 && file[file.len() - 3..].eq_ignore_ascii_case(".md"));
     let is_html = file.len() >= 5 && file[file.len() - 5..].eq_ignore_ascii_case(".html");
-    let mode = if office == Some(neo_office::Kind::Docx) {
+    let mode = if office == Some(crate::office::Kind::Docx) {
         "Markdown · DOCX"
-    } else if office == Some(neo_office::Kind::Odt) {
+    } else if office == Some(crate::office::Kind::Odt) {
         "Markdown · ODT"
+    } else if let Some(crate::office::Kind::Add(k)) = office {
+        crate::formats::title(k)
     } else if lower_md {
         "Markdown"
     } else if is_html {
@@ -1462,11 +1573,26 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     // (Ctrl+O), bold and link marks (Ctrl+B, Ctrl+K).
     let mut exporting = false;
     let mut outline: Option<usize> = None;
+    let mut side = Side::NEW;
+    let mut mini = Mini::NEW;
+    let mut sliding = false;
+    crate::quillsheet::fresh();
     // Round 46 (step 760): the symbol picker (Ctrl+P).
     let mut picking = false;
     // Step 1412: the right-click menu, shared with the other windows.
     let mut ctx = crate::ctxrun::Ctx::new();
-    let mut note: &str = "";
+    // What the old document was and what was left out of it.
+    let was = match &on {
+        Some(_) => {
+            let mut t = crate::formats::said();
+            t.push(
+                tr("; original ostaje kakav je, ovo je novi ODT", "; the original stays, this is a new ODT").as_str(),
+            );
+            t
+        }
+        None => crate::Txt::new(),
+    };
+    let mut note: &str = was.as_str();
     let mut next: Option<neo_rt::lang::Txt> = None;
     // Steps 1602 to 1611: the lists and forms of the page view, what the
     // mouse pulls, the click before (for a double one), what Counting says.
@@ -1475,12 +1601,27 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut tapped = (0u64, 0i32, 0i32);
     // Step 1662: the command line and the key sets.
     let mut keys = Keys::new(shell);
+    // Step 1663: quick correct.
+    let mut fixer = Fixer::new(shell);
+    // Step 1664: the phrases, or the synonyms beside what was clicked.
+    let mut picker: Option<Picker> = None;
+    let mut near: Option<(i32, i32)> = None;
     // Step 1661: Enter on a code; it is done when the events are read.
     let mut change_code = false;
     // Whether the document came with fonts and colours (step 1600): a note
     // that gets them here is saved as ODT, and that is said once.
     let came = !lower_md || office.is_some() || crate::quillcmd::formatted(doc.text());
-    let mut again = keys.asks;
+    // Step 1665: the writing mode, now or when F11 asks for it.
+    let mut quiet = Writing { before: None, focus: false, today: 0, start: 0 };
+    if quillwrite::begins() {
+        ctx.feed(b"\x1bOZ");
+    }
+    // Step 1666: macros, recorded from the keys that reach the text and
+    // played a step a turn.
+    let mut macros = Macros::new(shell);
+    let mut ear = Ear::new();
+    // The first picture comes before the loop and without the note.
+    let mut again = keys.asks || !note.is_empty();
     'run: loop {
         let mut redraw = core::mem::take(&mut again);
         // Step 1428: a click in the card beside the text.
@@ -1496,6 +1637,37 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             }
             Some(crate::assist::Want::Again) => {
                 crate::assist::beside(shell, file, &doc.b[..doc.n]);
+            }
+            _ => {}
+        }
+        let mut lent = 0u64;
+        match quillmacro::next() {
+            Some(quillmacro::Step::Keys(b, n, held)) => {
+                lent = held as u64;
+                ctx.feed(&b[..n]);
+            }
+            Some(quillmacro::Step::List(c, word, say)) => {
+                let sel = range(anchor, doc.at);
+                let p = crate::quilldo::open(&page, &doc, Env { shell: &*shell, folder }, c, sel);
+                panel = p.and_then(|mut p| quillmacro::set(&mut p, &word, &say).then_some(p));
+                if panel.is_some() {
+                    ctx.feed(b"\r");
+                } else {
+                    quillmacro::stop();
+                    count_note = neo_rt::lang::Txt::new();
+                    note = tr_static("Makro je stao: toga ovde nema.", "The macro stopped: that is not here.");
+                    redraw = true;
+                }
+            }
+            Some(quillmacro::Step::Phrase(name)) => {
+                picker = Picker::on(shell, name.as_str());
+                if picker.is_some() {
+                    ctx.feed(b"\r");
+                }
+            }
+            Some(quillmacro::Step::Open(t)) if t.as_str() != file => {
+                next = Some(t);
+                break 'run;
             }
             _ => {}
         }
@@ -1529,11 +1701,135 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 redraw = true;
                 continue;
             }
+            if macros.window.is_some() {
+                // Step 1666: the list of macros.
+                let did = match e {
+                    Event::Quit => break 'run,
+                    Event::Key(b) => macros.key(shell, b),
+                    Event::Click { x, y, .. } => macros.click(shell, x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => {
+                        macros.wheel(s as i32);
+                        quillmacro::Did::Stay
+                    }
+                    _ => quillmacro::Did::Stay,
+                };
+                if let quillmacro::Did::Play(name) = did {
+                    macros.window = None;
+                    note = play(shell, name.as_str());
+                } else if quillmacro::records() && macros.window.is_none() {
+                    note = tr_static("Snimam; F9 pa 8 završava.", "Recording; F9 then 8 ends it.");
+                }
+                ear.forget();
+                redraw = true;
+                continue;
+            }
+            if let Some(p) = picker.as_mut() {
+                // Step 1664: a list of phrases or of synonyms.
+                redraw = true;
+                let marked = range(anchor, doc.at).map_or("", |(s, e)| &doc.text()[s..e]);
+                let got = match e {
+                    Event::Quit => break 'run,
+                    Event::Key(b) => p.key(shell, b, marked),
+                    Event::Click { x, y, .. } => p.click(shell, x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => {
+                        p.wheel(shell, s as i32);
+                        Got::Stay
+                    }
+                    _ => Got::Stay,
+                };
+                match got {
+                    Got::Stay => continue,
+                    Got::Close => {}
+                    Got::Word((s, e), word) => {
+                        let t = quillphrase::dressed(&doc.text()[s..e], word.as_str());
+                        doc.step();
+                        if doc.splice(s, e, t.as_str().as_bytes()) {
+                            doc.at = s + t.as_str().len();
+                        }
+                        (anchor, last_kind, typed_since) = (None, 0, true);
+                    }
+                    Got::Phrase(name) => {
+                        quillmacro::phrase(name.as_str());
+                        let mut b = [0u8; quillphrase::MAX + 64];
+                        if let Some(t) = quillphrase::text(shell, name.as_str(), &mut b) {
+                            doc.step();
+                            match range(anchor.take(), doc.at) {
+                                Some((s, e)) if page.on => page.delete_range(&mut doc, s, e),
+                                Some((s, e)) => doc.delete(s, e),
+                                None => {}
+                            }
+                            if page.on {
+                                page.paste(&mut doc, t);
+                            } else {
+                                doc.insert(t.as_bytes());
+                            }
+                            (last_kind, typed_since) = (0, true);
+                        }
+                    }
+                }
+                picker = None;
+                continue;
+            }
+            if fixer.window.is_some() {
+                // Step 1663: the window of quick correct.
+                match e {
+                    Event::Quit => break 'run,
+                    Event::Key(b) => fixer.key(shell, b),
+                    Event::Click { x, y, .. } => fixer.click(shell, x, y),
+                    Event::Wheel(s) | Event::WheelLines(s) => fixer.wheel(s as i32),
+                    _ => {}
+                }
+                redraw = true;
+                continue;
+            }
+            let mut ready = None;
+            // Step 1677: the small bar over what is marked.
+            match e {
+                Event::Click { x, y, buttons } if panel.is_none() => {
+                    let keys = if buttons & 2 == 0 { mini.click(x, y) } else { None };
+                    redraw |= mini.hide();
+                    if let Some(k) = keys {
+                        ctx.feed(k);
+                        redraw = true;
+                        continue;
+                    }
+                }
+                Event::Key(_) | Event::Wheel(_) | Event::WheelLines(_) | Event::Resize(..) => redraw |= mini.hide(),
+                _ => {}
+            }
+            let plain = panel.is_none() && ctx.at.is_none() && !keys.open() && !help && !exporting && !picking;
+            if plain && page.paged() && quillside::on() && !finding && outline.is_none() && manual.is_none() {
+                // Step 1676: the panel beside the page.
+                let env = Env { shell: &*shell, folder };
+                match side.event(&e, &page, &doc, env, range(anchor, doc.at)) {
+                    Out::No => {}
+                    _ if kind != neo_page::Kind::Md => {
+                        note = tr_static("U HTML-u toga nema: sačuvaj kao .odt.", "Not in HTML: save as .odt.");
+                        redraw = true;
+                        continue;
+                    }
+                    Out::Stay => {
+                        redraw = true;
+                        continue;
+                    }
+                    Out::Keys(k) => {
+                        ctx.feed(k);
+                        redraw = true;
+                        continue;
+                    }
+                    Out::Do(p, pick) => {
+                        panel = Some(p);
+                        ready = Some(pick.map_or(Answer::Form, Answer::Pick));
+                    }
+                }
+            }
             if let Some(p) = panel.as_mut() {
                 // A list or a form takes the keys and the clicks.
                 redraw = true;
-                let mut ans = Answer::Stay;
+                let chosen = ready.is_some();
+                let mut ans = ready.unwrap_or(Answer::Stay);
                 match e {
+                    _ if chosen => {}
                     Event::Quit => break 'run,
                     Event::Key(0x1B) if esc == 0 => esc = 1,
                     Event::Key(b'[') if esc == 1 => esc = 2,
@@ -1562,6 +1858,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         typed_since = true;
                     }
                     last_kind = 0;
+                    quillmacro::picked(&p, k);
                     let sel = range(anchor, doc.at);
                     let env = Env { shell: &*shell, folder };
                     match crate::quilldo::panel(&mut page, &mut doc, env, &p, k, sel) {
@@ -1608,19 +1905,28 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     // Step 1662: a key of the chosen set, or the person's own.
                     let writing = !finding && !exporting && !picking && !help;
                     if writing && !ctx.fed && page.ask.is_none() && outline.is_none() && manual.is_none() {
+                        if let Some(name) = macros.of(esc, b) {
+                            esc = 0;
+                            ear.forget();
+                            note = play(shell, name.as_str());
+                            continue;
+                        }
                         if let Some(k) = keys.take(esc, b) {
                             esc = 0;
+                            ear.forget();
                             ctx.feed(k);
                             continue;
                         }
                     }
+                    let held = if ctx.fed { lent } else { neo_gfx::modifiers() };
+                    ear.hear(b, held);
                     typed_since = true;
                     page.follow = true;
                     if esc == 0 {
                         note = "";
                         count_note = neo_rt::lang::Txt::new();
                     }
-                    let shift = neo_gfx::modifiers() & neo_keys::SHIFT != 0;
+                    let shift = held & neo_keys::SHIFT != 0;
                     if exporting && esc == 0 {
                         // Esc is waited for below: arrows begin with it too.
                         exporting = b == 0x1B;
@@ -1796,7 +2102,14 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     }
                     if page.strip.is_some() && esc == 0 && b != 0x1B {
                         // F6: Enter or Space presses the strip's button.
-                        if matches!(b, b'\r' | b'\n' | b' ') {
+                        let press = matches!(b, b'\r' | b'\n' | b' ');
+                        if press && page.paged() && quilltabs::on() {
+                            // A tab opens and the keys stay on the bar.
+                            match quilltabs::enter(page.strip.unwrap_or(0)) {
+                                quilltabs::Done::Type(keys) => ctx.feed(keys),
+                                _ => continue,
+                            }
+                        } else if press {
                             ctx.feed(page.strip_press());
                         }
                         page.strip = None;
@@ -1853,10 +2166,50 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             continue;
                         }
                         (3, b'X') => keys.menu = Some(0),
+                        (3, b'Z') => {
+                            let now = big.tally(doc.text())[0];
+                            if quiet.before.is_some() {
+                                quiet.end(win, &mut page, now);
+                            } else if styled && fonts {
+                                quiet.begin(win, &mut page, now);
+                            } else {
+                                note = tr_static(
+                                    "Režim pisanja je za dokumente sa stranom (.md, .odt, .docx).",
+                                    "The writing mode is for documents with a page (.md, .odt, .docx).",
+                                );
+                            }
+                        }
+                        (7, b'X') => fixer.window = Some(0),
+                        (7, b'Y') => picker = Some(Picker::phrases(shell, range(anchor, doc.at).is_some())),
+                        (7, b'S') => {
+                            let part = word_at_cursor(&doc);
+                            let at = near.take().unwrap_or((w() / 2 - 130, 90));
+                            picker = Picker::words(shell, &doc.text()[part.0..part.1], part, at);
+                            if picker.is_none() {
+                                note = tr_static(
+                                    "Nema sinonima za ovu reč (rečnik je engleski).",
+                                    "No synonyms for this word.",
+                                );
+                            }
+                        }
+                        (7, b'M') => {
+                            let said = macros.open(shell);
+                            note = if said.is_empty() { note } else { said };
+                        }
                         (7, b'L') => keys.window = Some((0, false)),
                         (7, b'P') => {
                             keys.switch_prompts();
                             keys.menu = Some(0);
+                        }
+                        (7, b'I') if styled => {
+                            // Step 1676: the panel, open or closed.
+                            if !page.paged() {
+                                note =
+                                    tr_static("Panel je u prikazu strane (F5).", "The panel is in the page view (F5).");
+                            } else {
+                                quillside::toggle();
+                                side.focus(false);
+                            }
                         }
                         (7, b'K') if styled => {
                             // The menu's entry: open, or closed.
@@ -1881,13 +2234,16 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             } else if crate::quilldo::silent(c) {
                                 doc.step();
                                 last_kind = 0;
-                                if let Some((s, e)) = crate::quilldo::key(&mut page, &mut doc, c, sel) {
+                                if let Some((s, e)) = crate::quilldo::key(&mut page, &mut doc, env, c, sel) {
                                     (anchor, doc.at) = (Some(s), e);
                                 }
                             } else if matches!(c, b'r' | b's') {
                                 page.place.step(c == b'r');
                             } else {
                                 panel = crate::quilldo::open(&page, &doc, env, c, sel);
+                                if panel.is_some() {
+                                    quillmacro::opened(c);
+                                }
                             }
                         }
                         (7, _) => {}
@@ -1956,7 +2312,16 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 note = tr_static("Kartica nije otvorena.", "The card did not open.");
                             }
                         }
-                        (3, b'U') if styled => page.strip = if page.strip.is_some() { None } else { Some(0) },
+                        (3, b'U') if styled && (!page.paged() || quilltabs::mode() < 2) => {
+                            let first = if page.paged() && quilltabs::on() { quilltabs::first() } else { 0 };
+                            let was = page.strip.take();
+                            if was.is_none() {
+                                page.strip = Some(first);
+                            } else if page.paged() && quillside::on() {
+                                // F6 again: on to the panel.
+                                side.focus(true);
+                            }
+                        }
                         (3, b'n') if styled => page.ask(&doc, Ask::Picture),
                         (3, k @ b'a'..=b'o') if styled => {
                             // The style strip (step 1433), in both views.
@@ -2027,13 +2392,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                         }
                         _ if help => help = false,
                         (2, k @ (b'C' | b'D')) if page.strip.is_some() => page.strip_key(k == b'C'),
+                        (2, k @ (b'A' | b'B')) if page.strip.is_some() => {
+                            if page.paged() && quilltabs::on() {
+                                page.strip = page.strip.map(|s| quilltabs::row(s, k == b'B'));
+                            }
+                        }
                         (2, k @ (b'A' | b'B' | b'C' | b'D' | b'H' | b'F')) => {
                             if shift {
                                 anchor.get_or_insert(doc.at);
                             } else {
                                 anchor = None;
                             }
-                            let ctrl = neo_gfx::modifiers() & neo_keys::CTRL != 0;
+                            let ctrl = held & neo_keys::CTRL != 0;
                             match k {
                                 // Ctrl+Home and Ctrl+End: the whole text.
                                 b'H' | b'F' if ctrl => {
@@ -2171,7 +2541,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             anchor = still(&mut doc, sel, was);
                             last_kind = 0;
                         }
-                        (_, b'\t') if styled && neo_gfx::modifiers() & neo_keys::CTRL != 0 => {
+                        (_, b'\t') if styled && held & neo_keys::CTRL != 0 => {
                             // Ctrl+I comes as Tab with Ctrl held.
                             doc.step();
                             let sel = range(anchor, doc.at);
@@ -2258,6 +2628,15 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 false
                             };
                             anchor = None;
+                            quillwrite::key(matches!(c, b'\r' | b'\n'));
+                            // The letter that is whole now (step 1663).
+                            let mut whole = (c.is_ascii_graphic() || c == b' ').then_some(c as char);
+                            if page.on && matches!(c, b'\r' | b'\n') && !phrase_typed(&mut doc, &mut page, shell, '\n')
+                            {
+                                if let Some(t) = fixer.typed(&mut doc, &page, '\n', keys.shown("undo")) {
+                                    count_note = t;
+                                }
+                            }
                             match c {
                                 0x08 | 0x7F if !had_sel && page.on => page.backspace(&mut doc),
                                 0x08 | 0x7F if !had_sel => doc.backspace(),
@@ -2282,6 +2661,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                         _ => 1,
                                     };
                                     if have == need {
+                                        whole = core::str::from_utf8(&utf[..have]).ok().and_then(|t| t.chars().next());
                                         if page.on {
                                             page.letter(&mut doc, &utf[..have]);
                                         } else {
@@ -2293,13 +2673,45 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 c if page.on => page.letter(&mut doc, &[c]),
                                 c => doc.insert(&[c]),
                             }
+                            if let Some(c) = whole.filter(|_| page.on) {
+                                if !c.is_alphanumeric() && phrase_typed(&mut doc, &mut page, shell, c) {
+                                    last_kind = 0;
+                                } else if let Some(t) = fixer.typed(&mut doc, &page, c, keys.shown("undo")) {
+                                    count_note = t;
+                                    last_kind = 0;
+                                }
+                            }
                         }
                         _ => {}
                     }
                     esc = 0;
                 }
                 Event::Click { x, y, .. } if exporting => ctx.feed(export_hit(x, y)),
-                Event::Click { x, y, .. } if y < TB => {
+                Event::Click { x, y, .. } if quillmacro::on_sign(x, y) => ctx.feed(b"\x1b{M"),
+                Event::Click { x, y, buttons } if quillwrite::on() && buttons & 1 != 0 && y >= h() - LH - 6 => {
+                    // Step 1665: the quiet row.
+                    if quillwrite::click(x, quiet.words(big.tally(doc.text())[0])) {
+                        ctx.feed(b"\x1bOZ");
+                    }
+                    redraw = true;
+                }
+                Event::Click { x, y, buttons }
+                    if page.paged() && quilltabs::on() && y < quilltabs::high() && !quillwrite::on() =>
+                {
+                    // Step 1675: the tabs and their buttons.
+                    match quilltabs::click(x, y, buttons) {
+                        quilltabs::Done::Type(keys) => ctx.feed(keys),
+                        quilltabs::Done::Say(words) => count_note = words,
+                        quilltabs::Done::Nothing => {}
+                    }
+                    page.ask = None;
+                    page.strip = None;
+                    help = false;
+                    redraw = true;
+                }
+                Event::Click { x, y, .. }
+                    if y < TB && !quillwrite::on() && (!page.paged() || quilltabs::mode() == 1) =>
+                {
                     // A button on the strip types its keys (round 56).
                     if let Some(k) = button_hit(x) {
                         ctx.feed(BUTTONS[k].2);
@@ -2307,7 +2719,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     help = false;
                     redraw = true;
                 }
-                Event::Click { x, y, buttons } if styled && y < y0() - 4 => {
+                Event::Click { x, y, buttons }
+                    if styled && y < y0() - 4 && !quillwrite::on() && (!page.paged() || quilltabs::mode() == 1) =>
+                {
                     // The style strip (step 1433). The right button says
                     // what a button of the page view is.
                     if buttons & 2 != 0 && page.paged() {
@@ -2337,11 +2751,27 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 Event::Click { x, y, .. } if keys.answer(x, y) => redraw = true,
                 Event::Click { x, y, .. } if styled && y >= h() - LH - 6 => {
                     // The status bar (step 1610): the zoom, or counting.
-                    if page.paged() && x > w() - 114 {
+                    if let Some(p) = crate::quillsheet::pull(x, y, false).filter(|_| page.paged()) {
+                        // Step 1678: the slider; it follows when let go.
+                        match p {
+                            Pull::Step(more) => page.place.step(more),
+                            Pull::To(z) => {
+                                page.place.to(z);
+                                sliding = true;
+                            }
+                        }
+                        redraw = true;
+                    } else if page.paged() && x > w() - 114 {
                         ctx.feed(b"\x1b{n");
                     } else {
                         ctx.feed(b"\x1b{o");
                     }
+                }
+                Event::Release { x, y } if core::mem::take(&mut sliding) => {
+                    if let Some(Pull::To(z)) = crate::quillsheet::pull(x, y, true) {
+                        page.place.to(z);
+                    }
+                    redraw = true;
                 }
                 Event::Release { x, y } => {
                     if let Some(d) = drag.take() {
@@ -2353,8 +2783,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 last_kind = 0;
                                 typed_since = true;
                             }
+                            let words = matches!(d, Drag::Words(..));
                             if let Some(to) = d.done(&mut page, &mut doc, env, (x, y), sel) {
                                 anchor = to;
+                            }
+                            if words {
+                                mini.show(&page, &doc, env, range(anchor, doc.at));
                             }
                             redraw = true;
                         } else if matches!(d, Drag::Ruler(Hold::New, _)) {
@@ -2410,6 +2844,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     }
                     let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                     ctx.open((x, y), &entries, (w(), h()));
+                    near = Some((x, y));
                     help = false;
                     picking = false;
                     redraw = true;
@@ -2461,6 +2896,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             if let Some((s, e)) = page.change(&mut doc, |t| t.word()) {
                                 (anchor, doc.at) = (Some(s), e);
                             }
+                            let env = Env { shell: &*shell, folder };
+                            mini.show(&page, &doc, env, range(anchor, doc.at));
                             drag = None;
                         } else if !shift && drag.is_none() {
                             drag = Some(Drag::Words(at));
@@ -2486,8 +2923,19 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 _ => {}
             }
         }
-        if keys.open() && keys.escape() {
+        if keys.open() && keys.escape() || fixer.window.is_some() && fixer.escape() {
             redraw = true;
+        }
+        if mini.again && panel.is_none() && page.ask.is_none() && ctx.at.is_none() {
+            let env = Env { shell: &*shell, folder };
+            mini.show(&page, &doc, env, range(anchor, doc.at));
+            redraw = true;
+        }
+        if side.escape() || macros.escape() {
+            redraw = true;
+        }
+        if picker.as_mut().is_some_and(Picker::escape) {
+            (picker, redraw) = (None, true);
         }
         if core::mem::take(&mut change_code) {
             let env = Env { shell: &*shell, folder };
@@ -2502,6 +2950,19 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         if ctx.settle() {
             redraw = true;
+        }
+        if esc == 1
+            && (exporting
+                || picking
+                || finding
+                || help
+                || outline.is_some()
+                || page.ask.is_some()
+                || page.strip.is_some()
+                || page.codes.focus
+                || quiet.before.is_some())
+        {
+            ear.alone();
         }
         if esc == 1 && panel.is_some() {
             panel = None;
@@ -2533,7 +2994,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             redraw = true;
         }
         if esc == 1 {
-            if finding {
+            if !finding && quiet.before.is_some() {
+                // Step 1665: out of the writing mode, not of the document.
+                quiet.end(win, &mut page, big.tally(doc.text())[0]);
+                esc = 0;
+                redraw = true;
+            } else if finding {
                 // Esc leaves the find line, not the window.
                 finding = false;
                 esc = 0;
@@ -2565,6 +3031,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 repl: if finding && (in_repl || repl_n > 0) { Some((r, in_repl)) } else { None },
                 note: shown_note,
             };
+            if quiet.before.is_some() && !page.paged() {
+                // F5 asked for another view.
+                let (on, sheets) = (page.on, page.sheets);
+                quiet.end(win, &mut page, big.tally(doc.text())[0]);
+                (page.on, page.sheets) = (on, sheets);
+            }
             draw_all(
                 shell,
                 win,
@@ -2576,6 +3048,25 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 &view,
                 (big.tally(doc.text())[0] as usize, marked(&doc, view.sel)),
             );
+            if page.paged() && quillside::on() {
+                let env = Env { shell: &*shell, folder };
+                side.draw(&win.canvas, &page, &doc, &Set::of(&doc, kind, shell, folder), env);
+            }
+            if panel.is_none() {
+                mini.draw(&win.canvas, &page, &doc, &Set::of(&doc, kind, shell, folder));
+            }
+            if quillwrite::on() {
+                let mut t = neo_rt::lang::Txt::new();
+                if let Some(f) = view.find {
+                    [tr_static("Nađi: ", "Find: "), f].iter().for_each(|s| t.push(s));
+                    if let Some((r, _)) = view.repl {
+                        [tr_static("   zameni sa: ", "   replace with: "), r].iter().for_each(|s| t.push(s));
+                    }
+                } else {
+                    t.push(view.note);
+                }
+                quillwrite::row(&win.canvas, quiet.words(big.tally(doc.text())[0]), t.as_str());
+            }
             page.draw_ask(&win.canvas);
             if help {
                 draw_help(&win.canvas);
@@ -2593,6 +3084,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 p.draw(&win.canvas, &Set::of(&doc, kind, shell, folder));
             }
             keys.draw(&win.canvas);
+            macros.draw(&win.canvas);
+            fixer.draw(&win.canvas);
+            if let Some(p) = &picker {
+                p.draw(&win.canvas);
+            }
             if ctx.at.is_some() {
                 let (entries, _) = menu(range(anchor, doc.at).is_some(), mistake_at_cursor(&doc), &page, &doc);
                 ctx.draw(win, &entries, &MENU_COLORS);
@@ -2617,6 +3113,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         neo_rt::sleep(1);
     }
+    quiet.end(win, &mut page, big.tally(doc.text())[0]);
     if doc.changed && !came && next.is_none() && crate::quillcmd::formatted(doc.text()) {
         // Closing: the ODT beside the note, the note as it was.
         if save_odt(shell, file, &doc).is_some() {
@@ -2700,6 +3197,12 @@ fn draw_all(
 ) {
     let c = &win.canvas;
     let env = Env { shell, folder };
+    if quillwrite::on() {
+        // Step 1665: the page alone; the quiet row comes after it.
+        page.codes.fit(false);
+        page.draw(c, doc, view.sel, env);
+        return;
+    }
     if page.on {
         page.codes.fit(true);
         page.draw(c, doc, view.sel, env);

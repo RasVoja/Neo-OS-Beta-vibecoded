@@ -4440,6 +4440,120 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 122 of 1 January 2027: Quill's side panel, small bar and paper (1676, 1677, 1678)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1676 | *View › Panel*: *Text*, *Paragraph*, *Page* and *Styles* beside the page; every click shows at once | `QUILL PANEL ON\|OFF\|LEFT\|RIGHT\|PIN\|SLIDE`, `ENVARC:quillside`, F6 twice, arrows, Tab, F9 then 9 |
+| 1677 | Words marked with the mouse get a small bar over them: font, smaller, larger, bold, italics, underlined, colour, marker, link | `QUILL MINIBAR ON\|OFF\|<action,action>`, `ENVARC:quillmini` |
+| 1678 | A zoom slider at the bottom right, a soft shadow, pages side by side where there is room, cream and night paper, a dark desk | `QUILL ZOOM 20..400\|WIDTH\|WHOLE\|PAIR`, `QUILL PAPER …`, `ENVARC:quillpaper`, `quillzoom` |
+
+- The panel and the bar end in the same code as the lists and forms, so undo and macros know them.
+- Paper and desk colours are for the screen only. Print and PDF stay as they were. The shadow goes when effects are off.
+- **Kernel:** `delay_us` is measured with the time stamp counter. A write to port 0x80 is far shorter than a microsecond on a quick PC, so waits for hardware came out short (CI found it: an igb card's link).
+- **Said plainly:** the small bar is solid, not see-through, and the slider jumps when the mouse button is let go, because a window does not hear the pointer move yet. The page scrolls as before.
+- Checked: host tests, the boot test, by hand in QEMU with the mouse and the keys. Not tried on a real PC yet (REAL-PC-TEST 4gv).
+- About 520 h (3.25 person-months). Running total about 367.9 person-months, 6.88 % of 5 350.
+
+## Round 121 of 1 January 2027: tabs in Quill (1675, first part of 1753)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1675 | One slim row of tabs, *File*, *Home*, *Insert*, *Page*, *Review* and *View*, with clear buttons for that job under it. The arrow at the right folds them away. Right click says what a button is; a second one puts it on your own tab, *Mine*. Prefs brings the old strip back | `QUILL BAR TABS\|STRIP\|OFF`, `WORDS ON\|OFF`, `ADD\|REMOVE <action>`, `ENVARC:quillbar`, `ENVARC:quillmine`, F6 and the arrows |
+| 1753, first part | the same tabs and buttons can be used by every program | `neo-ui` `shell`: where tabs and buttons stand; `shellbar`: 45 line pictures, colours from the look |
+
+- Save, undo and redo stay at the right of the tabs. Lists open under their own button.
+- In a narrow window the words under the pictures go first, then the buttons that do not fit; they stay in F9.
+- The draft and marks views keep their short strip.
+- Checked: host tests of the layout, the boot test, by hand in QEMU with the mouse and the keys, both languages, dark contrast, the strip. Not tried on a real PC yet (REAL-PC-TEST 4gu).
+- Not yet: a macro on *Mine*; the side panel, start screen and Alt+Q of the shell (1676 to 1682).
+- About 320 h (2 person-months). Running total about 364.6 person-months, 6.81 % of 5 350.
+
+## Round 120 of 1 January 2027: real bold and italic faces, smooth letters everywhere (1686, 1683)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1686 | Bold and italics in Quill and in PDFs are the real letters of the font. A Word file in Arial, Times or Courier keeps its lines. Programs › *Fonts* shows every font, each written in itself | `FONTS`, `FONTS LIST`, `FONTS CHECK`, `FONTS <file>`; your own faces as `Name-Bold.ttf`, `Name-Italic.ttf` in `DH0:Fonts/` |
+| 1683 | Menus, titles, buttons, Prefs, the Bar, icon names and right-click menus in smooth letters: Noto Sans, or PT Sans or Inter in Prefs › Look › *Letters*, with the size under it | `FONTS SYSTEM "PT Sans" 11`, `FONTS SYSTEM 9..12`, `FONTS SYSTEM OFF`, `ENVARC:sysfont`, S in the Fonts window |
+
+- 17 families. *Neo Press* Sans, Serif and Mono (Liberation under another name, as its licence asks) have all four faces; Noto has bold and italics, others what `FONTS LIST` shows. Where a face is missing, Quill thickens or leans the plain one and the window says so.
+- The letters are drawn once, kept as pictures of greys and laid a quarter of a pixel apart. Stems across are fitted to the rows of the screen. No colour fringes.
+- The desk, its menus and right-click menus use each letter's own width. Text in program windows keeps columns of 8 pixels (JetBrains Mono), so nothing moved in them. Neo DOS keeps its pixel font.
+- The looks with pixel letters of their own keep them: Workbench, GEOS, Spectrum, SymbOS, Retro Window, GEM, MiNT and First Desk. High contrast writes in them too, because the grey edge of a smooth letter is under 7 to 1 with the page (the boot test for step 1500 found it). The easy reading font goes before the smooth one.
+- Checked: host tests, the boot test, by hand in QEMU on several looks and in both languages. PDFs looked at with other programs. The desk came up no slower in QEMU (1.16 s).
+- **Said plainly:** at SCALE the finished picture is enlarged, so letters get larger but not sharper. That part of 1683 waits for a desk that draws at its real size (1740, 1753).
+- Not tried on a real PC yet (REAL-PC-TEST 4gt).
+- About 640 h (4 person-months). Running total about 362.6 person-months, 6.78 % of 5 350.
+
+## Round 119 of 1 January 2027: document formats as add-ons, and old documents (1667, 1668)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1667 | RTF opens and saves like any document. Prefs › User and profiles › *Document formats* lists what Quill reads and writes, turns each on and off, adds one from a disk | `FILTERS LIST\|ON\|OFF\|ADD\|REMOVE\|TEST` (SR `FORMATI`), `QUILL EXPORT … RTF`, `CONVERT … TO RTF`, `LIBS:filters/`, `DH0:Filters/`, `ENVARC:filtersoff`, Neo BASIC `FILTERS$()` |
+| 1668 | QL Quill, WordStar, ProWrite, Amiga text, texts with printer codes and YUSCII open with a double click, go on as `.odt`, the original stays; what was left out is said | the same filters; `FILTERS TEST <file>` shows what reads a file and what comes of it |
+
+- A filter is a small program that gets one piece of memory with the document in it. The kernel starts it without the right to look anything up (`spawn_alone`), so a damaged or wicked document has no disk, no network and no window to reach. One that hangs is ended after 30 s.
+- Room on BOOT: everything over 4 KiB is packed there now and seen unpacked under its own name; 4040 of 4608 KiB with the two filters, where 4560 was before.
+- Checked: host tests of `neo-office` (RTF there and back, broken files cut and changed at every place, samples of each old format); our RTF opens in LibreOffice and Pandoc, theirs opens here; the boot test; by hand in QEMU.
+- **Said plainly:** the samples of the old formats were made by us from descriptions, the QL one partly from memory. No file from a real QL, CP/M machine or Amiga was tried. From Wordworth and Final Writer only the words come.
+- Not yet: the old binary Word `.doc`, versions of formats in the list, filters for Sheet.
+- Not tried on a real PC yet (REAL-PC-TEST 4gs).
+- About 400 h (2.5 person-months). Running total about 358.6 person-months, 6.70 % of 5 350.
+
+## Round 118 of 1 January 2027: macros in Quill (1666)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1666 | F9 then 8: record what you do, give it a name and a key, play it again. A red *REC* shows that it records | `QUILL MACRO LIST\|SHOW\|PLAY\|RECORD\|KEY\|DELETE\|DO`, programs in `DH0:Macros/`, keys in `DH0:Macros/keys.txt`, Neo BASIC `ADDRESS QUILL "bold"` |
+
+- A macro is a Neo BASIC program with one `ADDRESS QUILL` a step. What was picked in a list is kept by its name (`font Inter`, `style Heading 1`), not by the arrows pressed.
+- `ADDRESS` is ARexx's word; Quill is the first port. The commands wait in line and the window does them through the keys and lists a person uses.
+- Found and fixed: a style picked on an empty line (Enter, then *Heading 1*, then typing) was lost.
+- Found and fixed: the Neo BASIC machine was built with 96 KB of stack, so a program inside Quill's window ended Quill; the compiler makes it now.
+- Not recorded: the place clicked with the mouse, synonyms, *Open* and *Save as*.
+- Checked: host tests, the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4gr).
+- About 160 h (1 person-month). Running total about 356.1 person-months, 6.66 % of 5 350.
+
+## Round 117 of 1 January 2027: Quill's writing mode (1665)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1665 | F11: the page over the whole screen, the line you write in the middle, the other paragraphs fade, notifications wait. A quiet row: typewriter sound, paper, fading, words of today and a goal. F11 or Esc ends it | `QUILL WRITE MODE <file>\|ON\|OFF\|SOUND\|PAPER\|FADE\|GOAL`, Neo BASIC `QUILLWRITE 1`, Prefs, `ENVARC:quillwrite`, `quillsound`, `quillsheet`, `quillfade`, `quillgoal` |
+
+- Night paper turns light and dark of the page round and keeps the hues; pictures are only a little darker.
+- A window can ask the desk for the whole screen and give it back (`WINDOW_FULL`, `Window::full`).
+- The typewriter is made from the sound font of the look; it is off until asked for.
+- The goal counts words and says nothing else: no streaks, no praise (rule 1593).
+- Found and fixed on the way: the disk of the boot test was full (8 MiB), so a disc image no longer fitted on it; it is 16 MiB now.
+- Checked: the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4gq).
+- About 160 h (1 person-month). Running total about 355.1 person-months, 6.64 % of 5 350.
+
+## Round 116 of 1 January 2027: phrases and English synonyms (1664, the 1.0 part)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1664 | `;;name` or F9, 5 puts text kept under a name (ready ones: greetings and today's date); marked text becomes a phrase by typing a name. A right click on an English word › *Synonyms…* | `QUILL PHRASE LIST\|ADD\|SHOW\|DELETE`, files in `DH0:Phrases/`, `SYNONYM <word>`, Neo BASIC `SYNONYM$()` |
+
+- The thesaurus is Princeton WordNet (through MyThes), cut to common words by `scripts/make-thesaurus.py`: 9 099 sets, 203 KB of text, 73 KB packed on BOOT:. Its licence is beside it.
+- A synonym comes in the form of the word (*demonstrated* → *established*); strong verbs are left out of the past forms.
+- Phrases are in `DH0:Phrases/` and not in `ENVARC:`, so that they are easy to see, copy and back up.
+- The Serbian thesaurus stays in 1.1.
+- Checked: `neo-page` tests, the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4gp).
+- About 160 h (1 person-month). Running total about 354.1 person-months, 6.62 % of 5 350.
+
+## Round 115 of 1 January 2027: Quill corrects as you type (1663)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1663 | While you type: quotes of the language („a“, “a”), dashes, three dots, ©, ®, ™ and the arrow, a capital after a full stop, common slips; a note says what changed and Ctrl+U takes back only that. F9 then I: each rule on or off, pairs of your own | `QUILL FIX ON\|OFF\|LIST\|ADD\|REMOVE\|TRY`, `QUILL FIX DASHES OFF`, `QUOTES SR\|EN`, Neo BASIC `QUILLFIX 0`, Prefs, `DH0:quillfix.txt`, `ENVARC:quillfix`, `quillrules`, `quillquotes` |
+
+- The rules are in `neo_page::quick`, without the window, so other fields can use them. The slips are those of `SPELL`.
+- No capital after short forms (npr., dr., e.g.), single letters and numbers; inches (`24"`) stay; code is left alone.
+- The screen fonts got “ ‘ ’ ® ™ →.
+- *My words* (905) is a 1.1 step; until then the own pairs are Quill's alone.
+- Checked: `neo-page` tests, the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4go).
+- About 160 h (1 person-month). Running total about 353.1 person-months, 6.60 % of 5 350.
+
 ## Round 114 of 1 January 2027: Quill's command line and keys as in other programs (1662)
 
 | Step | End user | Power user |

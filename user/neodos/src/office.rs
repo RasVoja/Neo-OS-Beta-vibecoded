@@ -23,7 +23,8 @@
 
 use crate::quillpics::{self, Moment};
 use crate::{tr, Shell};
-use neo_office::{Error, Kind};
+use neo_office::filter::Losses;
+use neo_office::Error;
 use neo_rt::println;
 
 /// The most a document may have, packed and with its pictures.
@@ -34,8 +35,81 @@ const USUAL: usize = 12 << 20;
 const USUAL_XML: usize = 8 << 20;
 const XML: usize = 32 << 20;
 
+/// What a document is: of the kinds inside, or an add-on's (step 1667).
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub enum Kind {
+    Docx,
+    Odt,
+    Add(u8),
+}
+
+impl From<neo_office::Kind> for Kind {
+    fn from(k: neo_office::Kind) -> Kind {
+        match k {
+            neo_office::Kind::Docx => Kind::Docx,
+            neo_office::Kind::Odt => Kind::Odt,
+        }
+    }
+}
+
+/// By its name.
 pub fn kind(name: &str) -> Option<Kind> {
-    neo_office::kind_of(name)
+    neo_office::kind_of(name).map(Kind::from).or_else(|| crate::formats::by_name(name).map(Kind::Add))
+}
+
+/// By what stands in it, where the name says nothing or not the truth: a
+/// `.doc` that is a WordStar, an Amiga text without an ending, a `.txt`
+/// full of a printer's codes.
+pub fn inside(shell: &Shell, file: &str) -> Option<Kind> {
+    let mut b = [0u8; 4096];
+    let h = shell.open(file)?;
+    let n = crate::close_after(h, neo_rt::read(h, &mut b, 0).unwrap_or(0));
+    let d = &b[..n];
+    if let Some(k) = crate::formats::by_bytes(d) {
+        return Some(Kind::Add(k));
+    }
+    let end = file.rsplit_once('.').map_or("", |x| x.1);
+    let is = |e: &str| end.eq_ignore_ascii_case(e);
+    // Markdown, HTML and programs are read as they are.
+    if d.starts_with(b"PK") && is("doc") {
+        return Some(Kind::Docx);
+    }
+    (is("txt") || is("doc") || end.is_empty() || end.len() > 4)
+        .then(|| crate::formats::by_codes(d).map(Kind::Add))
+        .flatten()
+}
+
+/// The kind by both, what stands in the file first.
+pub fn known(shell: &Shell, file: &str) -> Option<Kind> {
+    match kind(file) {
+        Some(k @ (Kind::Docx | Kind::Odt)) => Some(k),
+        k => inside(shell, file).or(k),
+    }
+}
+
+/// An old document that is only read: it goes on as an ODT beside it, or
+/// on DH0: when nothing can be written there. The new one's name; nothing
+/// is written before it is saved.
+pub fn goes_on(shell: &Shell, file: &str) -> Option<crate::Txt> {
+    match known(shell, file)? {
+        Kind::Add(k) if !crate::formats::writes(k) => {}
+        _ => return None,
+    }
+    let folder = crate::quillcmd::folder(file);
+    let here = shell.resolve(file).is_some_and(|(v, _)| crate::writable(crate::VOLUMES[v].1));
+    let name = &file[folder.len()..];
+    // `letter_doc` and `letter.ws` are both `letter`.
+    let name = name.strip_suffix("_doc").or_else(|| name.rsplit_once('.').map(|x| x.0)).unwrap_or(name);
+    (1..100).find_map(|i| {
+        let mut t = crate::Txt::new();
+        t.push(if here { folder } else { "DH0:Documents/" });
+        t.push(name);
+        let _ = match i {
+            1 => core::fmt::Write::write_str(&mut t, ".odt"),
+            _ => core::fmt::Write::write_fmt(&mut t, format_args!("-{}.odt", i)),
+        };
+        shell.open(t.as_str()).map(neo_rt::close).is_none().then_some(t)
+    })
 }
 
 /// Why the last document could not be opened, for Quill's window.
@@ -81,6 +155,8 @@ fn reason(e: Error) -> crate::Txt {
         ),
         Error::Zip(_) => tr("fajl je oštećen", "the file is damaged"),
         Error::NotDocx | Error::NotOdt => tr("ZIP, ali nije dokument", "a ZIP, but not a document"),
+        Error::NotMine => tr("nijedan format ga ne čita; spisak: FILTERS", "no format reads it; the list: FILTERS"),
+        Error::Damaged => tr("fajl je oštećen ili mu je filter stao", "the file is damaged, or its filter stopped"),
     }
 }
 
@@ -90,7 +166,11 @@ fn orig_name(file: &str, k: Kind) -> crate::Txt {
     let mut t = crate::Txt::new();
     t.push(base);
     t.push(".orig.");
-    t.push(k.ext());
+    t.push(match k {
+        Kind::Docx => "docx",
+        Kind::Odt => "odt",
+        Kind::Add(_) => file.rsplit_once('.').map_or("old", |x| x.1),
+    });
     t
 }
 
@@ -105,6 +185,9 @@ pub fn read_md(shell: &Shell, file: &str, out: &mut [u8]) -> Option<usize> {
         }
         return None;
     };
+    if let Some(Kind::Add(k)) = known(shell, file) {
+        return read_add(shell, k, file, &top[..n], out);
+    }
     let mut scratch = room(USUAL_XML)?;
     let dir = pictures_dir(shell, file);
     let mut r = neo_office::to_markdown_with(&top[..n], dir.as_str(), &mut scratch, out);
@@ -119,15 +202,10 @@ pub fn read_md(shell: &Shell, file: &str, out: &mut [u8]) -> Option<usize> {
             let own = crate::quillfont::beside(crate::quillcmd::folder(file), dir.as_str());
             put_pictures(shell, &top[..n], own.as_str(), &mut scratch);
             if r.lost > 0 {
-                let k = neo_office::sniff(&top[..n]).unwrap_or(Kind::Docx);
+                let k = neo_office::sniff(&top[..n]).map_or(Kind::Docx, Kind::from);
                 let orig = orig_name(file, k);
-                let kept = shell.open(orig.as_str()).map(|h| crate::close_after(h, ())).is_some() || {
-                    drop(scratch);
-                    Moment::new(NAME_ROOM + n).is_some_and(|mut m| {
-                        m[NAME_ROOM..NAME_ROOM + n].copy_from_slice(&top[..n]);
-                        put_after_name(shell, orig.as_str(), &mut m, n)
-                    })
-                };
+                drop(scratch);
+                let kept = keep_orig(shell, orig.as_str(), &top[..n]);
                 println!(
                     "{} {} {} {}",
                     tr("Pero:", "Quill:"),
@@ -151,6 +229,105 @@ pub fn read_md(shell: &Shell, file: &str, out: &mut [u8]) -> Option<usize> {
         Err(e) => {
             println!("{}: {}", file, why(e).as_str());
             None
+        }
+    }
+}
+
+/// The document as it was, beside it; once.
+fn keep_orig(shell: &Shell, orig: &str, data: &[u8]) -> bool {
+    shell.open(orig).map(|h| crate::close_after(h, ())).is_some() || put_copy(shell, orig, data)
+}
+
+fn put_copy(shell: &Shell, file: &str, data: &[u8]) -> bool {
+    Moment::new(NAME_ROOM + data.len()).is_some_and(|mut m| {
+        m[NAME_ROOM..NAME_ROOM + data.len()].copy_from_slice(data);
+        put_after_name(shell, file, &mut m, data.len())
+    })
+}
+
+/// The same through an add-on's filter (step 1667).
+fn read_add(shell: &Shell, k: u8, file: &str, data: &[u8], out: &mut [u8]) -> Option<usize> {
+    let dir = pictures_dir(shell, file);
+    let mut got = match crate::formats::read(k, data, file, dir.as_str(), out.len()) {
+        Ok(g) => g,
+        Err(e) => {
+            println!("{}: {}", file, why(e).as_str());
+            return None;
+        }
+    };
+    let (n, pics) = (got.text, got.pictures);
+    let p = got.mem.parts()?;
+    out.get_mut(..n)?.copy_from_slice(&p.answer[..n]);
+    let own = crate::quillfont::beside(crate::quillcmd::folder(file), dir.as_str());
+    for pic in neo_office::filter::pictures(&p.pictures[..pics]) {
+        // A filter's name for a picture is a name and no way out.
+        if pic.name.contains(['/', ':', '\\']) || pic.name.starts_with('.') {
+            continue;
+        }
+        let mut path = crate::Txt::new();
+        path.push(own.as_str());
+        path.push("/");
+        path.push(pic.name);
+        let there = shell.open(path.as_str()).map(|h| crate::close_after(h, neo_rt::file_size(h).unwrap_or(0)));
+        if there != Some(pic.data.len() as u64) && !put_copy(shell, path.as_str(), pic.data) {
+            break;
+        }
+    }
+    println!("{} {}", tr("Pero:", "Quill:"), crate::formats::said());
+    if got.losses != Losses::default() && crate::formats::writes(k) {
+        let orig = orig_name(file, Kind::Add(k));
+        if keep_orig(shell, orig.as_str(), data) {
+            println!("  {} {}", tr("original je sačuvan kao", "the original is kept as"), orig.as_str());
+        }
+    }
+    Some(n)
+}
+
+/// Markdown as an add-on's format, with its pictures.
+fn write_add(shell: &Shell, k: u8, file: &str, md: &[u8], folder: &str) -> bool {
+    if !crate::formats::writes(k) {
+        println!(
+            "{}: {} {}",
+            file,
+            crate::formats::title(k),
+            tr("se samo čita; sačuvaj kao .odt ili .rtf.", "can only be read; save as .odt or .rtf.")
+        );
+        return false;
+    }
+    let text = core::str::from_utf8(md).unwrap_or("");
+    // Every picture the text names, once.
+    let each = |f: &mut dyn FnMut(&str, (usize, usize), &[u8])| {
+        for (i, _) in text.match_indices("![") {
+            let Some(at) = text[i..].find("](").map(|k| i + k + 2) else { break };
+            let Some(name) = text[at..].split(')').next().filter(|n| n.len() <= 64 && !n.contains('\n')) else {
+                continue;
+            };
+            if text[..i].contains(&text[at - 2..at + name.len() + 1]) {
+                continue;
+            }
+            let path = crate::quillfont::beside(folder, name);
+            if let (Some(size), Some((m, n))) =
+                (quillpics::size(shell, path.as_str()), quillpics::file(shell, path.as_str()))
+            {
+                f(name, size, &m[..n]);
+            }
+        }
+    };
+    let mut total = 0;
+    each(&mut |_, _, d| total += d.len() + 128);
+    let r = crate::formats::write(k, md, total, &mut |p| {
+        each(&mut |name, size, d| {
+            if let Some(at) = p.begin(name, (size.0 as u32, size.1 as u32)) {
+                let fits = d.iter().all(|b| p.byte(*b));
+                p.end(at, fits);
+            }
+        })
+    });
+    match r {
+        Ok((mut mem, n)) => mem.parts().is_some_and(|p| put_copy(shell, file, &p.answer[..n])),
+        Err(e) => {
+            println!("{}: {}", file, why(e).as_str());
+            false
         }
     }
 }
@@ -258,6 +435,11 @@ pub fn write_from(shell: &Shell, file: &str, md: &[u8], folder: &str) -> bool {
             n = t.n;
         }
         let text = core::str::from_utf8(&own[..n]).ok()?;
+        let k = match k {
+            Kind::Docx => neo_office::Kind::Docx,
+            Kind::Odt => neo_office::Kind::Odt,
+            Kind::Add(k) => return Some(write_add(shell, k, file, text.as_bytes(), folder)),
+        };
         let mut scratch = room((8 << 20).max(n * 12))?;
         let mut out = room(USUAL)?;
         let (date, time) = neo_zip::dos_time(neo_rt::clock());

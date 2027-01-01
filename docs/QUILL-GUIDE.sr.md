@@ -14,7 +14,7 @@ Quill (SR *Pero*) je Neov sopstveni program za pisanje: mali tekst procesor koji
 | --- | --- |
 | Počnete da pišete | Neo meni › Programi › *Quill*, ili dugme **+** za šablon: pismo, dopis, biografija, seminarski rad, faktura, pozivnica, recept |
 | Otvorite Word ili LibreOffice fajl | dupli klik na njega (i na USB stiku), ili F3: prozor sa svim diskovima levo |
-| Uredite izgled | označite reči, izaberite font, veličinu, **B**, *I*, boju na traci; prva lista na traci je stil (*Naslov, Naslov 1 do 3*); set stilova (*Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija*) menja ceo dokument |
+| Uredite izgled | označite reči, izaberite font, veličinu, **B**, *I*, boju na kartici *Početak*; prva lista tamo je stil (*Naslov, Naslov 1 do 3*); set stilova (*Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija*) menja ceo dokument |
 | Vidite stranu kako će se odštampati | F5: *Stranica* (papir), *Nacrt* (brzo pisanje), *Oznake* (šta je stvarno u fajlu) |
 | Pošaljete nekome | Ctrl+E: PDF, Word, LibreOffice, EPUB, HTML, Štampa |
 | Snimite | Ctrl+S, ili Esc (snima i zatvara) |
@@ -33,7 +33,7 @@ Quill (SR *Pero*) je Neov sopstveni program za pisanje: mali tekst procesor koji
 | 5 | **Srpski na strani** | poravnat tekst se deli na slogove po srpskim pravilima; fontovi sa latinicom i ćirilicom; „srpski navodnici” u biraču simbola (Ctrl+P); `CONVERT <fajl> TO CYR` ili `TO LAT` menja pismo | šabloni za dopis i seminarski rad, set stilova *Srbija*, datum kao *31. decembar 2026.* | Koristite obostrano poravnanje bez straha od ružnih rupa; za zvaničnu poštu krenite od šablona *Zvaničan dopis* |
 | 6 | **Pomoć bez modela (F8)** | kartica pored teksta sa ključnim rečenicama, datumima iz teksta (klik ga stavlja u *Danas*), srodnim fajlovima i sledećim korakom; nema oblaka, nema AI, ništa ne napušta računar | nalazi srpske datume, kao *5. januara* | Pritisnite F8 na dugom pismu ili ugovoru da vidite rokove u njemu, i jednim klikom ih stavite u *Danas* |
 | 7 | **Poništi na Ctrl+U, ponovi na Ctrl+R** | ne Z i Y, jer ta dva tastera menjaju mesto između srpske i engleske tastature | napravljeno za ljude koji svaki dan menjaju raspored | Naučite Ctrl+U jednom; na istom je mestu na svakom rasporedu |
-| 8 | **Samo miš ili samo tastatura** | svako dugme ima taster; F6 prolazi kroz traku stilova bez miša; desni klik daje meni za mesto na koje ste kliknuli | — | Prvo koristite dugmad, čitajte taster u meniju, i tasteri dođu sami |
+| 8 | **Samo miš ili samo tastatura** | svako dugme ima taster; F6 i strelice prolaze kroz kartice i dugmad; desni klik daje meni za mesto na koje ste kliknuli | — | Prvo koristite dugmad, čitajte taster u meniju, i tasteri dođu sami |
 | 9 | **Isti Quill u Neo DOS-u** | svaka funkcija je i komanda: `QUILL EXPORT pismo.odt PDF`, `QUILL COUNT`, `QUILL STYLE`, `QUILL PAGE A4 MARGINS 2.5`, `QUILL TABLE 3x4`; skripta može da napravi sto pisama | i srpska imena komandi (`PERO OTVORI`) | Ostavite ovo za kasnije; kad isto radite deseti put, tražite skriptu |
 | 10 | **PDF koji izgleda kao strana** | PDF nosi svoje fontove i reči u njemu mogu da se traže; tu su i EPUB, HTML i posao za LaserJet štampač (`.pcl`) | — | Šaljite PDF ustanovama koje traže "fajl koji ne može da se menja"; `.docx` šaljite onima koji će ga menjati |
 | 11 | **Brzo pisanje bez imena** | `QUILL WRITE <tekst>` čuva belešku u `DH0:Documents/`, sa imenom iz prvog reda; tu su i `QUILL LETTER`, `QUILL MAIL`, `QUILL MAP` | — | Koristite `QUILL WRITE` za misao koju hoćete da sačuvate za dve sekunde |
@@ -62,8 +62,9 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 | Šta | Stanje | Korak | Preporuka za krajnjeg korisnika |
 | --- | --- | --- | --- |
 | DOCX i ODT u samom Quill-u | **Danas** | Quill-ova polovina 766 | svakodnevna pisma, seminarski, CV: Quill je dovoljan |
-| RTF | **Plan, 1.0** | ostatak 766 (oko 0,5 č-m) | do tada RTF snimite kao DOCX u drugom programu |
-| Stari `.doc` | **Plan** (sopstveni čitači starih dokumenata, 1668, usvojeno) | Quill danas kaže da ga još ne čita i šta da uradite | tražite od pošiljaoca `.docx` ili PDF |
+| RTF | **Da** (runda 119) | korak 1667, dodatak u `LIBS:filters/` | otvara se i čuva kao `.docx` |
+| QL Quill, WordStar, ProWrite, Amiga tekst, YUSCII | **Da, čitanje** (runda 119) | korak 1668; iz Wordworth-a i Final Writer-a samo reči | nastavlja kao `.odt`, original ostaje |
+| Stari binarni Word `.doc` | **Još ne** (nije u 1668, koji pokriva starije programe) | Quill danas kaže da ga još ne čita i šta da uradite | tražite od pošiljaoca `.docx` ili PDF |
 | *Pretvori u…* preko LibreOffice-a u pozadini i Pandoc-a | **Plan** (1338: `CONVERT <fajl>` i `CONVERT TO HTML` su kodirani, deo sa LibreOffice-om nije) | 1338 | — |
 | *Otvori u LibreOffice-u* za ono što Quill ne može da sačuva | **Plan** | 766, uz Linux kutiju | — |
 | LibreOffice sa Neo licem (Neo stil, meniji, prozor za fajlove, srpski šabloni na oba pisma) | **Plan, 1.1** | 1090 | za tabele i prezentacije, kad stigne |
@@ -76,7 +77,7 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 | Granica | Kad nestaje | Preporuka za krajnjeg korisnika |
 | --- | --- | --- |
 | jedan dokument do 46 KiB teksta u prozoru (oko 20 strana) | **Plan**, 1660 veliki dokumenti (usvojeno, prvi u sledećem Quill bloku) | dugu knjigu podelite na poglavlja, svako u svom fajlu |
-| podebljano i kurziv napravljeni od običnih slova | **Plan**, 1686 prava slova (usvojeno) | štampa se dobro; za korice knjige izvezite u PDF i proverite |
+| podebljano i kurziv | **Danas** (runda 120), 1686 prava slova fonta | Programi › *Fontovi* pokazuju koji font ima koji rez; gde ga nema, Pero samo podeblja ili nagne obična |
 | Neo još sam ne šalje posao štampaču | **Plan**, 708 do 711 (HP LaserJet) | izvezite u PDF i štampajte sa telefona ili drugog računara, ili kopirajte `.pcl` |
 | komentari, kolone, praćene izmene | **Plan, 1.1**, 1612 i 1613 | sačuvajte `.orig.docx` koji je Quill napravio i njega vratite |
 | prave fusnote u DOCX/ODT (danas: tekst na kraju sa podignutim brojem) | **Plan** | dovoljno za seminarski; za diplomski proverite sa profesorom |

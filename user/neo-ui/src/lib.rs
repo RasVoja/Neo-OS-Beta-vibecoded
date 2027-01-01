@@ -30,6 +30,8 @@
 
 #![cfg_attr(not(test), no_std)]
 
+pub mod shell;
+
 pub const NAME: &str = "neo-ui.library";
 pub const ALIAS: &str = "intuition.library";
 pub const VERSION: &str = "0.1";
@@ -281,6 +283,12 @@ pub trait Paint {
         false
     }
     fn text(&mut self, x: i32, y: i32, s: &str, role: Role);
+    /// Words that stand alone, in the system's own letters where the
+    /// painter has them (step 1683); with `room`, in its middle. `cells`
+    /// is how wide `text` would draw them.
+    fn label(&mut self, x: i32, y: i32, s: &str, role: Role, (room, cells): (i32, i32)) {
+        self.text(x + (room - cells).max(0) / 2, y, s, role);
+    }
 }
 
 /// A window's objects and notes. `N` objects, `M` notes.
@@ -1313,8 +1321,8 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                     self.paint(c, p);
                 }
             }
-            Class::Text | Class::About => p.text(r.0, r.1, self.shown(id, &mut buf), ink),
-            Class::Link => p.text(r.0, r.1, self.label(id), Role::Accent),
+            Class::Text | Class::About => p.label(r.0, r.1, self.shown(id, &mut buf), ink, (0, 0)),
+            Class::Link => p.label(r.0, r.1, self.label(id), Role::Accent, (0, 0)),
             Class::Button => {
                 let on = self.get(id, A_PRESSED) == Some(1);
                 if !p.button(r, self.focus() == Some(id), on) {
@@ -1323,12 +1331,14 @@ impl<const N: usize, const M: usize> Ui<N, M> {
                 let unit = cw(r, self.min_size(id, &LETTERS));
                 // On the desk the label sits in the middle of the taller button.
                 let lh = if unit > 1 { 16 } else { 1 };
-                p.text(r.0 + (r.2 - chars(self.text(id)) * unit) / 2, r.1 + (r.3 - lh).max(0) / 2, self.text(id), ink);
+                let words = (r.2, chars(self.text(id)) * unit);
+                p.label(r.0, r.1 + (r.3 - lh).max(0) / 2, self.text(id), ink, words);
             }
             Class::Check => {
                 let on = self.get(id, A_VALUE) == Some(1);
                 p.text(r.0, r.1, if on { "[x]" } else { "[ ]" }, ink);
-                p.text(r.0 + 4 * cw(r, self.min_size(id, &LETTERS)), r.1, self.text(id), ink);
+                let x = r.0 + 4 * cw(r, self.min_size(id, &LETTERS));
+                p.label(x, r.1, self.text(id), ink, (0, 0));
             }
             Class::Slider | Class::Process => {
                 let (lo, hi) = (self.get(id, A_MIN).unwrap_or(0), self.get(id, A_MAX).unwrap_or(100));

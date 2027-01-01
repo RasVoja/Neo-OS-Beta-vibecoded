@@ -330,6 +330,8 @@ fn caps(fb: u64, control: &Arc<ipc::Port>) -> Vec<process::Cap> {
         let (io, len) = pc::DISPI_IO;
         caps.push(Cap::io(io, len));
     }
+    // The boot volume, read only: the font of the desk's letters (step 1683).
+    caps.push(Cap::Dir(process::Volume::Boot));
     caps
 }
 

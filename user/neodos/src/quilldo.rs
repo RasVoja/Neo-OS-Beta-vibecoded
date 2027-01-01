@@ -37,7 +37,7 @@ fn set<'a>(page: &Page, doc: &'a Doc<'a>, e: Env<'a>) -> Set<'a> {
 
 /// Keys that change the text at once, without a list.
 pub fn silent(c: u8) -> bool {
-    matches!(c, b'f' | b'g'..=b'j' | b'u'..=b'x')
+    matches!(c, b'f' | b'g'..=b'j' | b'u'..=b'x' | b'+' | b'-')
 }
 
 /// Attributes on the marked paragraphs, which stay marked.
@@ -62,7 +62,7 @@ fn dress_blocks(page: &mut Page, doc: &mut Doc, sel: Marked, f: &dyn Fn(&mut ric
     sel
 }
 
-pub fn key(page: &mut Page, doc: &mut Doc, c: u8, sel: Marked) -> Marked {
+pub fn key(page: &mut Page, doc: &mut Doc, e: Env, c: u8, sel: Marked) -> Marked {
     let align = |a: Align| move |x: &mut rich::Attrs| x.align = Some(a);
     let at = sel.map_or(doc.at, |s| s.1);
     let look = neo_page::look_in(doc.text(), page.kind, &doc.big.block(doc.text(), at), at);
@@ -72,6 +72,15 @@ pub fn key(page: &mut Page, doc: &mut Doc, c: u8, sel: Marked) -> Marked {
         b'f' => {
             let under = Some(!wait.under.unwrap_or(look.under));
             return page.dress(doc, Dress { under, ..Dress::default() }, false, sel);
+        }
+        b'+' | b'-' => {
+            let half = page.face_at(doc, &set(page, doc, e)).1;
+            let next = match c {
+                b'+' => SIZES.iter().find(|s| **s * 2 > half),
+                _ => SIZES.iter().rfind(|s| **s * 2 < half),
+            };
+            let Some(size) = next.map(|s| s * 2) else { return sel };
+            return page.dress(doc, Dress { size: Some(size), ..Dress::default() }, false, sel).or(sel);
         }
         b'w' => return page.dress(doc, Dress { raise: raise(1), ..Dress::default() }, false, sel),
         b'x' => return page.dress(doc, Dress { raise: raise(-1), ..Dress::default() }, false, sel),
@@ -98,7 +107,7 @@ pub fn open(page: &Page, doc: &Doc, e: Env, c: u8, sel: Marked) -> Option<Panel>
     let style = neo_page::style_of(s.t, s.kind, &b);
     let own = neo_page::attrs(s.t, s.kind, &b);
     let shade = |v: u32| PALETTE.iter().position(|p| v & COLOR != 0 && *p == v & 0xFFFFFF).unwrap_or(0);
-    let list = |w: What, k: u8, at: usize| Some(Panel::new(w, under(k)).at(at));
+    let list = |w: What, k: u8, at: usize| Some(Panel::new(w, under(k)).near(crate::quillmini::from()).at(at));
     match c {
         b'a' => list(What::Styles, c, STYLES.iter().position(|x| *x == style).unwrap_or(0)),
         b'b' => {
@@ -114,7 +123,7 @@ pub fn open(page: &Page, doc: &Doc, e: Env, c: u8, sel: Marked) -> Option<Panel>
         b'm' => list(What::Grid, c, 0x22),
         b'p' if b.what == Is::Picture => Some(Panel::new(What::Picture, crate::quillstrip::under(b"\x1bOn")).at(0)),
         b'n' => {
-            let at = ZOOMS.iter().position(|z| *z == page.place.zoom).unwrap_or(4);
+            let at = ZOOMS.iter().position(|z| *z == page.place.zoom).unwrap_or(5);
             Some(Panel::new(What::Zoom, 9999).at(at))
         }
         b't' => {

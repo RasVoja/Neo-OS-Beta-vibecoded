@@ -23,14 +23,14 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 17] = [
+const GUIDE: [Pair; 26] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
     ),
     (
-        "Nov dokument: Neo meni › Programi › Pero, ili PERO OTVORI DH0:Documents/pismo.md. Dugme + na traci daje šablone: pismo, dopis, biografija, seminarski rad, faktura, pozivnica, recept. Poslednji red čuva ovaj dokument kao tvoj šablon (DH0:Templates/).",
-        "A new document: Neo menu › Programs › Quill, or QUILL OPEN DH0:Documents/letter.md. The + button on the strip has templates: letter, official letter, CV, school paper, invoice, invitation, recipe. The last row saves this document as your own template (DH0:Templates/).",
+        "Nov dokument: Neo meni › Programi › Pero, ili PERO OTVORI DH0:Documents/pismo.md. *Nov* na kartici Fajl daje šablone: pismo, dopis, biografija, seminarski rad, faktura, pozivnica, recept. Poslednji red čuva ovaj dokument kao tvoj šablon (DH0:Templates/).",
+        "A new document: Neo menu › Programs › Quill, or QUILL OPEN DH0:Documents/letter.md. *New* on the File tab has templates: letter, official letter, CV, school paper, invoice, invitation, recipe. The last row saves this document as your own template (DH0:Templates/).",
     ),
     (
         "Tri prikaza, F5 ih menja: Stranica (papir, pravi fontovi, zaglavlje), Nacrt (brzo pisanje, sve isti font) i Oznake (šta je u fajlu). Enter je nov pasus.",
@@ -41,16 +41,40 @@ const GUIDE: [Pair; 17] = [
         "Every command by a letter: F9, then a letter or the arrows and Enter; the row below says what each does. Keys (K) picks the keys you already know: Neo, Word, WordPerfect or QL Quill. In the same window you give any action a key of your own.",
     ),
     (
+        "Brzi ispravljač radi dok kucaš: \"a\" postaje „a“, -- crta, ... tri tačke, (c) znak ©, posle tačke ide veliko slovo, a nebi postaje ne bi. Ctrl+U vraća samo ispravku. F9, pa U: isključi pravilo ili dodaj svoj par.",
+        "Quick correct works while you type: \"a\" becomes “a”, -- a dash, ... three dots, (c) the sign ©, a capital comes after a full stop, and teh becomes the. Ctrl+U takes only the correction back. F9, then I: switch a rule off or add a pair of your own.",
+    ),
+    (
+        "Gotov tekst na jedan klik: obeleži ga, F9 pa 5, ukucaj ime, Enter. Posle piši ;;ime i razmak, ili ga izaberi u istoj listi; ;;danas stavlja datum. Desni klik na englesku reč, pa Sinonimi, daje druge reči istog značenja.",
+        "Ready text by one click: mark it, F9 then 5, type a name, Enter. Then write ;;name and a space, or pick it in the same list; ;;today puts the date. A right click on an English word, then Synonyms, gives other words of the same meaning.",
+    ),
+    (
         "Zašto tekst izgleda baš tako: Alt+F3 (ili desni klik) otvara traku ispod strane, sa obojenom oznakom za svaki format. Klikni oznaku: Del briše format a reči ostaju, Enter ili drugi klik ga menja.",
         "Why the text looks as it does: Alt+F3 (or a right click) opens a strip under the page with a coloured tag for every format. Click a tag: Del removes the format and the words stay, Enter or a second click changes it.",
     ),
     (
-        "Slova: obeleži reči pa izaberi font, veličinu, B, I, U, boju ili marker na traci. Bez obeleženog važi za ono što sledeće kucaš. Svoje .ttf fontove stavi u DH0:Fonts/. Jako i kurziv Pero pravi od običnih slova fonta.",
-        "Letters: mark words, then pick a font, a size, B, I, U, a colour or the marker on the strip. With nothing marked it is for what you type next. Put your own .ttf fonts in DH0:Fonts/. Quill makes bold and italics from the font's regular letters.",
+        "Gore su kartice: Fajl, Početak, Umetanje, Strana, Pregled i Prikaz, a ispod dugmad za taj posao. Strelica desno, ili opet klik na otvorenu karticu, sklanja dugmad. Desni klik na dugme kaže šta je, a drugi ga stavlja i na karticu Moje (ili skida); QUILL BAR STRIP vraća staru traku.",
+        "On top are the tabs: File, Home, Insert, Page, Review and View, and under them the buttons of that job. The arrow at the right, or the open tab again, folds the buttons away. A right click says what a button is, a second one puts it on the tab Mine too (or takes it off); QUILL BAR STRIP brings the old strip back.",
     ),
     (
-        "Stilovi: prva lista na traci (Tekst, Naslov, Naslov 1 do 3, Citat, Napomena, Kod) menja ceo pasus. Skup na dnu liste (Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija) menja ceo dokument odjednom.",
-        "Styles: the first list on the strip (Text, Title, Heading 1 to 3, Quote, Note, Code) changes the whole paragraph. A set at the bottom of the list (Classic, Book, Modern, Typewriter, Serbia) changes the whole document at once.",
+        "Panel: Prikaz › Panel (ili F9 pa 9) otvara pored strane Tekst, Pasus, Stranu i Stilove. Svaki klik se odmah vidi na strani. Bez miša: F6 dva puta, pa strelice, Enter i Tab.",
+        "The panel: View › Panel (or F9 then 9) opens Text, Paragraph, Page and Styles beside the page. Every click shows on the page at once. Without a mouse: F6 twice, then the arrows, Enter and Tab.",
+    ),
+    (
+        "Mala traka: obeleži reči mišem i iznad njih stoje font, veličina, B, I, U, boja, marker i link. Nestaje čim kucaš. QUILL MINIBAR OFF je gasi.",
+        "The small bar: mark words with the mouse and font, size, B, I, U, colour, marker and link stand over them. It goes as soon as you type. QUILL MINIBAR OFF turns it off.",
+    ),
+    (
+        "Strana na ekranu: klizač dole desno menja zum; kad ima mesta, strane stoje jedna pored druge. Papir može biti krem ili noćni, a sto taman (Podešavanja › Korisnik i profili). To važi samo za ekran, ne za štampu.",
+        "The page on the screen: the slider at the bottom right changes the zoom; where there is room, pages stand side by side. The paper can be cream or night, and the desk dark (Prefs › User and profiles). That is for the screen only, not for print.",
+    ),
+    (
+        "Slova: obeleži reči pa izaberi font, veličinu, B, I, U, boju ili marker na kartici Početak. Bez obeleženog važi za ono što sledeće kucaš. Svoje .ttf fontove stavi u DH0:Fonts/. Gde font nema masna ili kosa slova, Pero podeblja ili nagne obična.",
+        "Letters: mark words, then pick a font, a size, B, I, U, a colour or the marker on the Home tab. With nothing marked it is for what you type next. Put your own .ttf fonts in DH0:Fonts/. Where a font has no bold or italics, Quill thickens or leans the plain ones.",
+    ),
+    (
+        "Stilovi: prva lista na kartici Početak (Tekst, Naslov, Naslov 1 do 3, Citat, Napomena, Kod) menja ceo pasus. Skup na dnu liste (Klasično, Knjiga, Savremeno, Pisaća mašina, Srbija) menja ceo dokument odjednom.",
+        "Styles: the first list on the Home tab (Text, Title, Heading 1 to 3, Quote, Note, Code) changes the whole paragraph. A set at the bottom of the list (Classic, Book, Modern, Typewriter, Serbia) changes the whole document at once.",
     ),
     (
         "Pasus: četiri dugmeta poravnanja, a dugme za pasus (pored slike) otvara prored, razmak, uvlake i novu stranu. Na lenjiru vuci trouglove; klik stavlja tabulator, povuci ga dole da ga skineš. Kod obostranog poravnanja reči se dele po srpskim pravilima.",
@@ -89,12 +113,24 @@ const GUIDE: [Pair; 17] = [
         "The pictures of a Word or LibreOffice document are in the folder name.files beside it while you change it; saving puts them back in the document.",
     ),
     (
+        "RTF se otvara i čuva kao svaki drugi dokument. Stari dokumenti (QL Quill, WordStar, ProWrite, Amiga tekst, ispis za štampač, YUSCII) otvaraju se na dupli klik i nastavljaju kao .odt; original ostaje. Šta Pero čita bira se u Podešavanja › Korisnik i profili › Formati dokumenata.",
+        "RTF opens and saves like any other document. Old documents (QL Quill, WordStar, ProWrite, Amiga text, a printer's text, YUSCII) open with a double click and go on as .odt; the original stays. What Quill reads is chosen in Prefs › User and profiles › Document formats.",
+    ),
+    (
+        "Režim pisanja (F11, ili F9 pa 7): strana preko celog ekrana, red koji pišeš ostaje u sredini, ostali pasusi blede, a obaveštenja čekaju. Dole su zvuk pisaće mašine, boja papira, bleđenje i reči današnjeg dana; klik menja svako. F11 ili Esc vraća prozor.",
+        "Writing mode (F11, or F9 then 7): the page over the whole screen, the line you write stays in the middle, the other paragraphs fade, and notifications wait. At the bottom are the typewriter sound, the paper, the fading and the words of today; a click changes each. F11 or Esc brings the window back.",
+    ),
+    (
+        "Makro (F9 pa 8): Enter na Snimi nov makro, pa radi šta inače radiš; dugme REC ili opet F9 i 8 završava i pita za ime. Enter na imenu ga pušta, T mu daje taster. Pamte se tasteri i ono što izabereš u listama, a mesto koje klikneš mišem ne: po tekstu idi strelicama.",
+        "A macro (F9 then 8): Enter on Record a new macro, then do what you do; the REC button or F9 and 8 again ends it and asks for a name. Enter on a name plays it, T gives it a key. Keys and what you pick in lists are kept, but not the place you click with the mouse: move in the text with the arrows.",
+    ),
+    (
         "Brzo pisanje bez imena: PERO PIŠI <tekst> čuva u DH0:Documents/ sa imenom iz prvog reda.",
         "Quick writing without a name: QUILL WRITE <text> keeps it in DH0:Documents/, named from the first line.",
     ),
 ];
 
-const REFERENCE: [Pair; 45] = [
+const REFERENCE: [Pair; 56] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -106,6 +142,23 @@ const REFERENCE: [Pair; 45] = [
     (
         "QUILL FONT <fajl> \"PT Serif\" 12    font teksta; QUILL FONTS",
         "QUILL FONT <file> \"PT Serif\" 12    the text's font; QUILL FONTS",
+    ),
+    (
+        "QUILL BAR TABS|STRIP|OFF|WORDS ON|ADD link   dugmad gore",
+        "QUILL BAR TABS|STRIP|OFF|WORDS ON|ADD link   the buttons on top",
+    ),
+    (
+        "QUILL PANEL ON|OFF|LEFT|RIGHT|PIN|SLIDE   panel sa strane",
+        "QUILL PANEL ON|OFF|LEFT|RIGHT|PIN|SLIDE   the side panel",
+    ),
+    (
+        "QUILL MINIBAR ON|OFF|bold,link   traka nad obeleženim",
+        "QUILL MINIBAR ON|OFF|bold,link   the bar over marked words",
+    ),
+    ("QUILL ZOOM 120|WIDTH|WHOLE|PAIR   veličina strane", "QUILL ZOOM 120|WIDTH|WHOLE|PAIR   the zoom of the page"),
+    (
+        "QUILL PAPER NIGHT DESK DARK   papir i sto na ekranu",
+        "QUILL PAPER NIGHT DESK DARK   paper and desk on the screen",
     ),
     (
         "QUILL STYLE <fajl> H1 size=20 color=#2040a0 .b   stil",
@@ -139,6 +192,27 @@ const REFERENCE: [Pair; 45] = [
         "QUILL KEYS NEO|WORD|WP|QL|LIST, QUILL KEYS SET ctrl+d=footnote",
     ),
     (
+        "QUILL FIX ON|OFF|LIST, ADD nebi ne bi, DASHES OFF, TRY \"a -- b\"",
+        "QUILL FIX ON|OFF|LIST, ADD teh the, DASHES OFF, TRY \"a -- b\"",
+    ),
+    (
+        "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   fraze (;;tel)",
+        "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   phrases (;;tel)",
+    ),
+    (
+        "FILTERS LIST, ON|OFF rtf, ADD ime.format, TEST fajl; QUILL EXPORT x.md RTF",
+        "FILTERS LIST, ON|OFF rtf, ADD name.format, TEST file; QUILL EXPORT x.md RTF",
+    ),
+    (
+        "QUILL MACRO LIST|SHOW, PLAY ime fajl, KEY ime ctrl+m; ADDRESS QUILL \"bold\"",
+        "QUILL MACRO LIST|SHOW, PLAY name file, KEY name ctrl+m; ADDRESS QUILL \"bold\"",
+    ),
+    (
+        "QUILL WRITE MODE <fajl>, ON|OFF, SOUND ON, PAPER NIGHT, GOAL 500",
+        "QUILL WRITE MODE <file>, ON|OFF, SOUND ON, PAPER NIGHT, GOAL 500",
+    ),
+    ("SYNONYM quick           sinonimi engleske reči", "SYNONYM quick           synonyms of an English word"),
+    (
         "QUILL CODES ON|OFF, QUILL CODES <fajl>   oznake ispod strane; ispis",
         "QUILL CODES ON|OFF, QUILL CODES <file>   codes under the page; a list",
     ),
@@ -171,7 +245,10 @@ const REFERENCE: [Pair; 45] = [
         "Alt+F3                  oznake; strelice, Del briše, Enter menja",
         "Alt+F3                  codes; arrows, Del removes, Enter changes",
     ),
-    ("F5, F6                  stranica, nacrt, oznake; traka", "F5, F6                  page, draft, marks; the strip"),
+    (
+        "F5, F6                  stranica, nacrt, oznake; kartice i dugmad",
+        "F5, F6                  page, draft, marks; the tabs and buttons",
+    ),
     (
         "Delete, Page Up, Page Down  briše napred, strana gore, dole",
         "Delete, Page Up, Page Down  deletes ahead, a page up, down",
@@ -287,24 +364,24 @@ static STEP: AtomicU8 = AtomicU8::new(0);
 
 pub(crate) const STEPS: [Pair; 5] = [
     (
-        "1/5: Otvori vežbu: PERO OTVORI RAM:vezba.md. Klikni H1 na traci (ili kucaj # i razmak) i napiši naslov. Esc čuva i zatvara.",
-        "1/5: Open the practice copy: QUILL OPEN RAM:vezba.md. Click H1 on the strip (or type # and a space) and write a heading. Esc saves and closes.",
+        "1/5: Otvori vežbu: PERO OTVORI RAM:vezba.md. Kucaj # i razmak i napiši naslov (ili ga izaberi u prvoj listi na kartici Početak). Esc čuva i zatvara.",
+        "1/5: Open the practice copy: QUILL OPEN RAM:vezba.md. Type # and a space and write a heading (or pick it in the first list on the Home tab). Esc saves and closes.",
     ),
     (
-        "2/5: Otvori je opet i dodaj dve stavke: Enter posle naslova, dugme · na traci, pa Enter između stavki. F5 pokazuje oznake u fajlu.",
-        "2/5: Open it again and add two items: Enter after the heading, the · button on the strip, then Enter between them. F5 shows the marks in the file.",
+        "2/5: Otvori je opet i dodaj dve stavke: Enter posle naslova, dugme za listu na kartici Početak, pa Enter između stavki. F5 pokazuje oznake u fajlu.",
+        "2/5: Open it again and add two items: Enter after the heading, the list button on the Home tab, then Enter between them. F5 shows the marks in the file.",
     ),
     (
         "3/5: Istakni jednu reč: obeleži je (Shift i strelice) pa klikni B. Sačuvaj sa Ctrl+S pa Esc.",
         "3/5: Make one word stand out: mark it (Shift and the arrows), then click B. Save with Ctrl+S, then Esc.",
     ),
     (
-        "4/5: Otvori je opet, obeleži naslov, pa na traci izaberi font, veličinu i dugme za sredinu. Esc: Pero pravi RAM:vezba.odt, jer fontovi ne staju u .md.",
-        "4/5: Open it again, mark the heading, then pick a font, a size and the centre button on the strip. Esc: Quill makes RAM:vezba.odt, because fonts do not fit in .md.",
+        "4/5: Otvori je opet, obeleži naslov, pa na kartici Početak izaberi font, veličinu i dugme za sredinu. Esc: Pero pravi RAM:vezba.odt, jer fontovi ne staju u .md.",
+        "4/5: Open it again, mark the heading, then pick a font, a size and the centre button on the Home tab. Esc: Quill makes RAM:vezba.odt, because fonts do not fit in .md.",
     ),
     (
-        "5/5: Napravi PDF: otvori RAM:vezba.odt, klikni Izvoz pa PDF. Ili PERO IZVEZI RAM:vezba.odt PDF.",
-        "5/5: Make a PDF: open RAM:vezba.odt, click Export, then PDF. Or QUILL EXPORT RAM:vezba.odt PDF.",
+        "5/5: Napravi PDF: otvori RAM:vezba.odt, na kartici Fajl klikni Izvoz i štampa, pa PDF. Ili PERO IZVEZI RAM:vezba.odt PDF.",
+        "5/5: Make a PDF: open RAM:vezba.odt, on the File tab click Export, print, then PDF. Or QUILL EXPORT RAM:vezba.odt PDF.",
     ),
 ];
 

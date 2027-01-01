@@ -1,0 +1,7 @@
+name RTF
+en Rich Text Format: WordPad, TextEdit, Word since 1987, LibreOffice
+sr Rich Text Format: WordPad, TextEdit, Word od 1987, LibreOffice
+ends rtf
+starts 0 {\rtf
+does read write
+program rtf.filter
