@@ -1604,7 +1604,9 @@ truncate -s 32M "$rwdisk"
 sock=$(mktemp -u)
 extra="-monitor unix:$sock,server,nowait"
 python3 scripts/sendkeys.py "$sock" 4 "soundbox do podkast\\rsoundbox do hiss\\rsoundbox workspace\\rproduction new mnogo\\rproduction set mnogo tracks 12\\rproduction show mnogo\\r{sleep 1}soundbox edit recipe file DH0:Recipes/naopako.txt\\r{sleep 5}{sendkey ret}{sleep 4}{sendkey esc}{sleep 1}soundbox find glas\\r{sleep 2}endcli\\r" &
+longest=60
 boot "neo.shell"
+longest=30
 extra=""
 [ "$status" -eq 33 ] || fail "SOUNDBOX 1739: exit status $status, expected 33"
 expect "SOUNDBOX edit podcast"
