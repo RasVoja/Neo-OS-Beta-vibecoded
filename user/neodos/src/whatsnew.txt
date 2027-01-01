@@ -1,5 +1,6 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Pero: F11 je režim pisanja, strana preko celog ekrana sa redom u sredini, po želji zvuk pisaće mašine i cilj za danas (QUILL WRITE MODE)|Quill: F11 is the writing mode, the page over the whole screen with your line in the middle, a typewriter sound and a goal for today if you like (QUILL WRITE MODE)
 Pero: gotov tekst pod imenom (;;ime, F9 pa 5) i sinonimi engleske reči na desni klik (QUILL PHRASE, SYNONYM quick)|Quill: ready text under a name (;;name, F9 then 5) and the synonyms of an English word on a right click (QUILL PHRASE, SYNONYM quick)
 Pero ispravlja dok kucaš: navodnici, crte, tri tačke, ©, veliko slovo, nebi u ne bi; Ctrl+U vraća ispravku (F9 pa U, QUILL FIX)|Quill corrects as you type: quotes, dashes, dots, ©, capitals, common slips; Ctrl+U takes the correction back (F9 then I, QUILL FIX)
 Pero: F9 otvara sve komande po slovu, a tasteri mogu biti kao u Wordu, WordPerfectu ili QL Quillu (QUILL KEYS WORD)|Quill: F9 opens every command by a letter, and the keys can be those of Word, WordPerfect or QL Quill (QUILL KEYS WORD)

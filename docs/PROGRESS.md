@@ -4440,6 +4440,20 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 117 of 1 January 2027: Quill's writing mode (1665)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1665 | F11: the page over the whole screen, the line you write in the middle, the other paragraphs fade, notifications wait. A quiet row: typewriter sound, paper, fading, words of today and a goal. F11 or Esc ends it | `QUILL WRITE MODE <file>\|ON\|OFF\|SOUND\|PAPER\|FADE\|GOAL`, Neo BASIC `QUILLWRITE 1`, Prefs, `ENVARC:quillwrite`, `quillsound`, `quillsheet`, `quillfade`, `quillgoal` |
+
+- Night paper turns light and dark of the page round and keeps the hues; pictures are only a little darker.
+- A window can ask the desk for the whole screen and give it back (`WINDOW_FULL`, `Window::full`).
+- The typewriter is made from the sound font of the look; it is off until asked for.
+- The goal counts words and says nothing else: no streaks, no praise (rule 1593).
+- Found and fixed on the way: the disk of the boot test was full (8 MiB), so a disc image no longer fitted on it; it is 16 MiB now.
+- Checked: the boot test, and by hand in QEMU. Not tried on a real PC yet (REAL-PC-TEST 4gq).
+- About 160 h (1 person-month). Running total about 355.1 person-months, 6.64 % of 5 350.
+
 ## Round 116 of 1 January 2027: phrases and English synonyms (1664, the 1.0 part)
 
 | Step | End user | Power user |

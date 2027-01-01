@@ -630,6 +630,21 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gq. Pero: režim pisanja (1. januar 2027, runda 117)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori duži dokument u Peru, pritisni F11 | strana preko celog ekrana, ostali pasusi blede, dole jedan tih red |
+| 2 | Idi strelicom dole, pa kucaj | red koji pišeš ostaje u sredini ekrana, bez seckanja |
+| 3 | Klikni dole na *zvuk* i kucaj | tih zvuk pisaće mašine, drugačiji na Enter |
+| 4 | Klikni na *papir* dvaput | krem, pa noć: tamna strana, svetla slova, slike skoro iste |
+| 5 | Klikni na *reči danas* | cilj 250, pa 500; broj raste dok kucaš |
+| 6 | F11, pa opet F11 i Esc | svaki put prozor kakav je bio, dokument ostaje otvoren |
+
+Isto kao lista: 1) F11; 2) red u sredini; 3) zvuk; 4) papir; 5) cilj; 6) nazad u prozor.
+
 ## 4gp. Pero: fraze i sinonimi (1. januar 2027, runda 116)
 
 Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

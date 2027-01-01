@@ -630,6 +630,21 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gq. Quill: the writing mode (1 January 2027, round 117)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open a longer document in Quill, press F11 | the page over the whole screen, the other paragraphs fade, one quiet row at the bottom |
+| 2 | Go down with the arrow, then type | the line you write stays in the middle of the screen, without stutter |
+| 3 | Click *sound* at the bottom and type | a quiet typewriter, a different sound on Enter |
+| 4 | Click *paper* twice | cream, then night: a dark page, light letters, pictures almost the same |
+| 5 | Click *words today* | a goal of 250, then 500; the number grows as you type |
+| 6 | F11, then F11 again and Esc | each time the window as it was, and the document stays open |
+
+The same as a list: 1) F11; 2) the line in the middle; 3) sound; 4) paper; 5) goal; 6) back to the window.
+
 ## 4gp. Quill: phrases and synonyms (1 January 2027, round 116)
 
 About 5 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**

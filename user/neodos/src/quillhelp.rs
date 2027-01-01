@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 19] = [
+const GUIDE: [Pair; 20] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -97,12 +97,16 @@ const GUIDE: [Pair; 19] = [
         "The pictures of a Word or LibreOffice document are in the folder name.files beside it while you change it; saving puts them back in the document.",
     ),
     (
+        "Režim pisanja (F11, ili F9 pa 7): strana preko celog ekrana, red koji pišeš ostaje u sredini, ostali pasusi blede, a obaveštenja čekaju. Dole su zvuk pisaće mašine, boja papira, bleđenje i reči današnjeg dana; klik menja svako. F11 ili Esc vraća prozor.",
+        "Writing mode (F11, or F9 then 7): the page over the whole screen, the line you write stays in the middle, the other paragraphs fade, and notifications wait. At the bottom are the typewriter sound, the paper, the fading and the words of today; a click changes each. F11 or Esc brings the window back.",
+    ),
+    (
         "Brzo pisanje bez imena: PERO PIŠI <tekst> čuva u DH0:Documents/ sa imenom iz prvog reda.",
         "Quick writing without a name: QUILL WRITE <text> keeps it in DH0:Documents/, named from the first line.",
     ),
 ];
 
-const REFERENCE: [Pair; 48] = [
+const REFERENCE: [Pair; 49] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -153,6 +157,10 @@ const REFERENCE: [Pair; 48] = [
     (
         "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   fraze (;;tel)",
         "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   phrases (;;tel)",
+    ),
+    (
+        "QUILL WRITE MODE <fajl>, ON|OFF, SOUND ON, PAPER NIGHT, GOAL 500",
+        "QUILL WRITE MODE <file>, ON|OFF, SOUND ON, PAPER NIGHT, GOAL 500",
     ),
     ("SYNONYM quick           sinonimi engleske reči", "SYNONYM quick           synonyms of an English word"),
     (
