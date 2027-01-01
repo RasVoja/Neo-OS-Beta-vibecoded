@@ -2135,10 +2135,10 @@ mod pc {
     }
 
     pub fn set_mode() -> Result<(), Error> {
-        // No handle for the registers: the boot loader has set the mode.
-        match neo_rt::io_out16(DISPI, INDEX, REG_ID) {
-            Err(Error::BadHandle) => return Ok(()),
-            r => r?,
+        // No registers behind the handle (it is the boot volume then, or
+        // nothing): the boot loader has set the mode.
+        if neo_rt::io_out16(DISPI, INDEX, REG_ID).is_err() {
+            return Ok(());
         }
         let id = neo_rt::io_in16(DISPI, DATA)?;
         if !(0xB0C0..=0xB0CF).contains(&id) {
