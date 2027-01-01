@@ -359,7 +359,7 @@ fn put_after_name(shell: &Shell, file: &str, buf: &mut [u8], n: usize) -> bool {
 /// The pictures of `file` as its text names them: `<name>.files` beside
 /// it, or in RAM: when nothing can be written there (a disc, a stick that
 /// is only read).
-fn pictures_dir(shell: &Shell, file: &str) -> crate::Txt {
+pub fn pictures_dir(shell: &Shell, file: &str) -> crate::Txt {
     let mut t = crate::Txt::new();
     let own = shell.resolve(file).is_some_and(|(v, _)| crate::writable(crate::VOLUMES[v].1));
     if !own {

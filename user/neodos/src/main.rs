@@ -169,6 +169,7 @@ mod progdocs;
 mod puma;
 mod quill;
 mod quillbig;
+mod quillchart;
 mod quillcmd;
 mod quillcodes;
 mod quilldo;
@@ -2501,6 +2502,8 @@ const COMMANDS: &[&str] = &[
     "znanje",
     "treasury",
     "fonts",
+    "chart",
+    "grafikon",
     "wifi",
     "clips",
     "isecci",
@@ -7451,6 +7454,9 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("wifi") || is("wi-fi") {
         // WIFI [LIST | AIRPLANE ON|OFF] (step 626): the Wi-Fi box in words.
         wifi::command(arg);
+    } else if is("chart") || is("grafikon") {
+        // CHART <table.csv> PIE TO <file.svg> (step 1689): a table as a picture.
+        quillchart::command(shell, arg);
     } else if is("fonts") || is("fontovi") {
         // FONTS <file.ttf> (step 631): a font's names and Serbian letters.
         fonts::command(shell, arg);

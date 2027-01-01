@@ -886,6 +886,8 @@ impl<'p> Basic<'p> {
             "RADIO",
             "PRODUCTION",
             "PRODUKCIJA",
+            "CHART",
+            "GRAFIKON",
             "CATCH",
             "UHVATI",
             "ACCESS",
@@ -911,10 +913,11 @@ impl<'p> Basic<'p> {
                 // `QUILLSTATS "my book.odt"` is `QUILL STATS "my book.odt"`
                 // (step 1660): Quill's own words, the quotes kept.
                 let (own, rest) = word.split_at(if word.starts_with("QUILL") { 5 } else { 0 });
+                let keep = !own.is_empty() || matches!(word, "CHART" | "GRAFIKON");
                 let gap = if own.is_empty() { "" } else { " " };
                 let words = own.bytes().chain(gap.bytes()).chain(rest.bytes()).chain(*b" ");
                 for b in words.chain(self.src[q..stop].iter().copied()) {
-                    if (b != b'"' || !own.is_empty()) && n < line.len() {
+                    if (b != b'"' || keep) && n < line.len() {
                         line[n] = b;
                         n += 1;
                     }
@@ -3724,7 +3727,7 @@ const SHORT: [(&str, usize); 7] =
 
 /// Step 258 (B10): the other words Neo BASIC knows, shown in capitals by
 /// `show_keywords`.
-const WORDS: [&str; 87] = [
+const WORDS: [&str; 89] = [
     "NEWOBJECT",
     "SETATTR",
     "GETATTR",
@@ -3796,6 +3799,8 @@ const WORDS: [&str; 87] = [
     "AMBIENT",
     "RADIO",
     "PRODUCTION",
+    "CHART",
+    "GRAFIKON",
     "CATCH",
     "ACCESS",
     "KEYREPEAT",

@@ -24,13 +24,14 @@ use neo_page::{What, COLOR};
 use neo_rt::println;
 use Row::{Low, Top};
 
-const FILE: [Item; 8] = [
+const FILE: [Item; 9] = [
     tall("open", "Otvori", "Open"),
     tall("save", "Sačuvaj", "Save"),
     tall("saveas", "Kao…", "Save as…"),
     tall("new", "Nov", "New").group(),
     tall("print", "Izvoz i štampa", "Export, print").group(),
     tall("words", "Brojanje", "Counting"),
+    tall("fonts", "Fontovi", "Fonts"),
     tall("commands", "Sve komande", "All commands").group(),
     tall("help", "Pomoć", "Help"),
 ];
@@ -63,13 +64,13 @@ const HOME: [Item; 24] = [
 const INSERT: [Item; 9] = [
     tall("table", "Tabela", "Table"),
     tall("picture", "Slika", "Picture"),
+    tall("chart", "Grafikon", "Chart"),
     tall("link", "Link", "Link").group(),
     tall("symbol", "Znak", "Symbol"),
     tall("phrase", "Gotov tekst", "Ready text"),
     tall("footnote", "Fusnota", "Footnote").group(),
     tall("contents", "Sadržaj", "Contents"),
     tall("newpage", "Nova strana", "New page").group(),
-    tall("headings", "Naslovi", "Headings"),
 ];
 const PAGE: [Item; 5] = [
     tall("page", "Papir i margine", "Paper, margins"),

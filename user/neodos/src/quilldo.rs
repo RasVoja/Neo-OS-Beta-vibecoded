@@ -27,6 +27,8 @@ pub enum Did {
     /// A new document from row `k` of the templates (Quill's, the owner's
     /// own, then *save this one*).
     New(usize),
+    /// Another list, by its key.
+    Open(u8),
     /// Pages from, to, and what to make (`quilldress::PRINT`).
     Print(i32, i32, i32),
 }
@@ -114,7 +116,11 @@ pub fn open(page: &Page, doc: &Doc, e: Env, c: u8, sel: Marked) -> Option<Panel>
             let names = crate::quillfont::names();
             let is = |n: &str| names.iter().position(|x| x.as_str().eq_ignore_ascii_case(n));
             let at = is(font.as_str()).or_else(|| crate::quillfont::stand_in(font.as_str()).and_then(is));
-            list(What::Fonts, c, at.unwrap_or(0))
+            list(What::Fonts, c, crate::quillfont::row_of(at.unwrap_or(0)))
+        }
+        b'F' => {
+            crate::quillfont::named(s.t, &s.sheet);
+            list(What::Used, b'b', 0)
         }
         b'c' => list(What::Sizes, c, SIZES.iter().position(|x| *x * 2 >= half).unwrap_or(4)),
         b'd' => list(What::Colour, c, shade(look.color)),
@@ -235,6 +241,20 @@ pub fn count_in(t: &str, kind: Kind, part: (usize, usize), sel: Marked) -> [u32;
 pub fn panel(page: &mut Page, doc: &mut Doc, e: Env, p: &Panel, pick: Option<u32>, sel: Marked) -> Did {
     let k = pick.unwrap_or(0) as usize;
     match p.what {
+        What::Used => {
+            // Another one in place of a font that is not here.
+            let Some(n) = crate::quillfont::last_named().get(k) else { return Did::Text(sel) };
+            if n.why == crate::quillfont::Why::Here {
+                return Did::Text(sel);
+            }
+            crate::quillfont::ask(n.name.as_str());
+            return Did::Open(b'b');
+        }
+        What::Fonts if !crate::quillfont::asked().as_str().is_empty() => {
+            crate::quillfont::instead(crate::quillfont::asked().as_str(), Some(k));
+            crate::quillfont::ask("");
+            return Did::Open(b'F');
+        }
         What::Fonts => {
             let mut font = Txt::new();
             font.push(crate::quillfont::names().get(k).map_or("", |n| n.as_str()));
@@ -420,6 +440,61 @@ pub fn margin(page: &Page, doc: &Doc, e: Env, x: i32, y: i32) -> Option<usize> {
     } else {
         (y > p.h - p.bottom).then_some(1)
     }
+}
+
+/// The chart under a place on the page (step 1689): where its picture is
+/// in the text.
+pub fn chart_under(page: &Page, doc: &Doc, e: Env, x: i32, y: i32) -> Option<usize> {
+    let s = set(page, doc, e);
+    let (tx, ty) = page.place.there(&s.paper, x, y);
+    let (at, (ax, ay, aw, ah)) = crate::quillpaper::picture_at(&s, tx, ty)?;
+    if !(ax..ax + aw).contains(&tx) || !(ay..ay + ah).contains(&ty) {
+        return None;
+    }
+    let file = neo_page::picture(s.t, s.kind, &neo_page::block_at(s.t, s.kind, at)).0;
+    crate::quillchart::is_chart(e.shell, crate::quillfont::beside(e.folder, file).as_str()).then_some(at)
+}
+
+/// A chart into the document, or the one at the cursor changed; why it did
+/// not work, in words.
+pub fn chart(page: &mut Page, doc: &mut Doc, e: Env, win: &neo_gfx::Window, file: &str, sel: Marked) -> &'static str {
+    let b = page.block(doc);
+    let t = doc.text();
+    // A table marked, or the one the cursor is in.
+    let (mut from, mut to) = sel.unwrap_or((doc.at, doc.at));
+    if sel.is_none() && matches!(b.what, Is::Cell { .. }) {
+        let row = |l: &str| l.trim_start_matches(' ').starts_with('|');
+        from = t[..from].rfind('\n').map_or(0, |x| x + 1);
+        while from > 0 && row(&t[t[..from - 1].rfind('\n').map_or(0, |x| x + 1)..]) {
+            from = t[..from - 1].rfind('\n').map_or(0, |x| x + 1);
+        }
+        to = from + t[from..].split_inclusive('\n').take_while(|l| row(l)).map(str::len).sum::<usize>();
+    }
+    let (file_now, title_now) = if b.what == Is::Picture { neo_page::picture(t, page.kind, &b) } else { ("", "") };
+    let path = crate::quillfont::beside(e.folder, file_now);
+    let old = (!file_now.is_empty() && crate::quillchart::is_chart(e.shell, path.as_str())).then_some(file_now);
+    let table = if to - from <= 32 << 10 { &t[from..to] } else { "" };
+    let (again, title) = (old.is_some(), title_now.len());
+    let made = match crate::quillchart::in_quill(e.shell, win, file, table, old) {
+        Ok(Some(m)) => m,
+        Ok(None) => return "",
+        Err(why) => return why,
+    };
+    doc.step();
+    if again {
+        // `![words](file)`: the words follow the title.
+        let (at, n) = (b.outer.0 + 2, title);
+        doc.splice(at, at + n, made.title.as_str().as_bytes());
+        doc.at = b.outer.0;
+    } else {
+        doc.at = to.max(from);
+        if doc.at > from && doc.b[doc.at - 1] == b'\n' {
+            doc.at -= 1;
+        }
+        page.change(doc, |t| t.picture(made.file.as_str(), made.title.as_str()));
+    }
+    page.moved();
+    ""
 }
 
 /// What a press on the page takes hold of: a picture's corner or the edge

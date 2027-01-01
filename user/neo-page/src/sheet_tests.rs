@@ -206,3 +206,21 @@ fn the_cursor_finds_its_way() {
     fill("Strana {page} od {pages} · {title} {x}", 3, 10, "Pismo", &mut |s| o.push_str(s));
     assert_eq!(o, "Strana 3 od 10 · Pismo {x}");
 }
+
+#[test]
+fn the_language_of_a_paragraph_from_its_letters() {
+    for t in ["Љубав и грађевина", "A plain line", "Ѓорѓи и Ќиро"] {
+        assert!(!other_cyrillic(t), "{t}");
+    }
+    for t in ["Мой город", "Україна", "ещё"] {
+        assert!(other_cyrillic(t), "{t}");
+    }
+}
+
+#[test]
+fn the_fonts_a_document_names() {
+    let t = "---\nstyle.normal: font=\"Calibri\" size=11\n---\n{font=Arial}\nA font: no. [x]{font=\"Comic Sans MS\" size=9} font=no\n";
+    let mut l = Vec::new();
+    crate::rich::fonts_used(t, &mut |n| l.push(n.to_string()));
+    assert_eq!(l, ["Calibri", "Arial", "Comic Sans MS"]);
+}

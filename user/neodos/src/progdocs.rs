@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 36] = [
+pub const PAGES: [Page; 37] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -409,11 +409,32 @@ pub const PAGES: [Page; 36] = [
         first: [
             ("Strelice ili klik biraju font; desno je kako izgleda.", "Arrows or a click pick a font; its look is at the right."),
             ("Dole piše koji font zamenjuje, na primer Arial.", "The last line says what it stands in for, such as Arial."),
-            ("Svoj .ttf kopiraj u DH0:Fonts/ i biće na spisku.", "Copy a .ttf of yours to DH0:Fonts/ and it is in the list."),
+            ("Dva klika na svoj .ttf u Fioci, pa Instaliraj.", "Two clicks on a .ttf of yours in the Drawer, then Install."),
         ],
         keys_help: (
-            "Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF.",
-            "Arrows, + and - the size, S: the system writes in it (Noto Sans, PT Sans, Inter), right click, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF.",
+            "Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF, VIEW, INSTALL, STAR, SHAPE. Zvezdica (*): omiljeni.",
+            "Arrows, + and - the size, S: the system writes in it (Noto Sans, PT Sans, Inter), right click, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF, VIEW, INSTALL, STAR, SHAPE. A star (*): favourite.",
+        ),
+    },
+    Page {
+        keys: &["chart", "grafikon"],
+        name: ("Grafikon (CHART)", "Chart (CHART)"),
+        what: (
+            "Od male tabele pravi pitu, trake, stubove ili liniju, za Pero ili kao sliku PNG i SVG.",
+            "Makes a pie, bars, columns or a line from a small table, for Quill or as a PNG or SVG picture.",
+        ),
+        based: (
+            "Neo kod, neo-chart.library; brojevi ostaju u samoj slici (PNG), pa se grafikon opet otvara.",
+            "Neo's own code, neo-chart.library; the numbers stay in the picture itself (PNG), so a chart opens again.",
+        ),
+        first: [
+            ("Ukucaj ime, Enter, broj, Enter; slika se menja uz kucanje.", "Type a name, Enter, a number, Enter; the picture follows."),
+            ("Gore izaberi pitu, trake, stubove ili liniju i upiši naslov.", "Pick pie, bars, columns or line on top and write a title."),
+            ("Gotovo ga stavlja u dokument ili pita gde da ga sačuva.", "Done puts it in the document, or asks where to save it."),
+        ],
+        keys_help: (
+            "Strelice, Enter, Tab; Ctrl+V tabela, Ctrl+N nov red, Ctrl+D briše red, Ctrl+G pa P T S L vrsta, Ctrl+S gotovo; CHART troskovi.csv PIE TITLE \"Maj\" TO maj.svg.",
+            "Arrows, Enter, Tab; Ctrl+V a table, Ctrl+N a new row, Ctrl+D deletes one, Ctrl+G then P B C L the kind, Ctrl+S done; CHART costs.csv PIE TITLE \"May\" TO may.svg.",
         ),
     },
     Page {

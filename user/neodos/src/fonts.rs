@@ -24,7 +24,7 @@ use neo_rt::println;
 pub fn command(shell: &Shell, arg: &str) {
     let file = arg.trim();
     if file.is_empty() {
-        return window(shell);
+        return window(shell, None);
     }
     let is = |a: &str, b: &str| file.eq_ignore_ascii_case(a) || file.eq_ignore_ascii_case(b);
     if is("list", "spisak") || is("list family", "list families") || is("check", "provera") {
@@ -32,6 +32,20 @@ pub fn command(shell: &Shell, arg: &str) {
     }
     if let Some(rest) = after_system(file) {
         return system(rest);
+    }
+    if file.split(' ').next().is_some_and(|w| ["shape", "slog"].iter().any(|s| w.eq_ignore_ascii_case(s))) {
+        return shape(shell, file.split_once(' ').map_or("", |r| r.1));
+    }
+    if let Some((what, rest)) = file.split_once(' ') {
+        let is = |a: &str, b: &str| what.eq_ignore_ascii_case(a) || what.eq_ignore_ascii_case(b);
+        let rest = rest.trim().trim_matches('"');
+        if is("view", "vidi") {
+            return window(shell, Some(rest));
+        } else if is("install", "instaliraj") {
+            return say(install(shell, rest));
+        } else if is("star", "zvezda") {
+            return star(shell, rest);
+        }
     }
     let Some(buf) = crate::printing::block(1, 4 << 20) else {
         println!("{}", tr("Nema memorije.", "No memory."));
@@ -99,6 +113,62 @@ pub fn command(shell: &Shell, arg: &str) {
     }
 }
 
+fn say(t: Txt) {
+    println!("{}", t.as_str());
+}
+
+/// A font into `DH0:Fonts/` (step 1688); what to say about it.
+fn install(shell: &Shell, file: &str) -> Txt {
+    let name = file.rsplit(['/', ':']).next().unwrap_or(file);
+    let ttf = name.rsplit_once('.').is_some_and(|x| x.1.eq_ignore_ascii_case("ttf"));
+    let mut to = Txt::new();
+    to.push("DH0:Fonts/");
+    to.push(name);
+    if !ttf || name.len() > 44 {
+        return tr(
+            "Instaliraju se .ttf fontovi, imena do 44 znaka.",
+            "Fonts to install are .ttf, names up to 44 letters.",
+        );
+    }
+    if !quillfont::ready(shell) {
+        return tr("Nema memorije.", "No memory.");
+    }
+    // Only a font Quill can draw goes in.
+    let good = quillfont::peek(shell, file).map(|_| quillfont::unpeek()).is_some();
+    quillfont::closed();
+    if !good {
+        return tr("To nije font koji Neo može da crta.", "Not a font Neo can draw.");
+    }
+    let mut t = Txt::new();
+    if shell.copy_quiet(file, to.as_str(), true) {
+        t.push(tr("Instaliran: ", "Installed: ").as_str());
+        t.push(to.as_str());
+    } else {
+        t.push(tr("Nije snimljen: ", "Not written: ").as_str());
+        t.push(to.as_str());
+    }
+    t
+}
+
+/// `FONTS STAR "PT Serif"`: among the favourites, or no more.
+fn star(shell: &Shell, name: &str) {
+    if quillfont::ready(shell) {
+        match quillfont::names().iter().position(|n| n.as_str().eq_ignore_ascii_case(name)) {
+            Some(k) => {
+                quillfont::star(k);
+                let t = if quillfont::favourite(k) {
+                    tr("među omiljenima.", "among the favourites.")
+                } else {
+                    tr("više nije među omiljenima.", "no more among the favourites.")
+                };
+                println!("{}: {}", name, t);
+            }
+            None => println!("{}: {}", name, tr("tog fonta nema ovde.", "that font is not here.")),
+        }
+        quillfont::closed();
+    }
+}
+
 /// What follows `SYSTEM` (`SISTEM`), or `None`.
 fn after_system(arg: &str) -> Option<&str> {
     let word = arg.split(' ').next()?;
@@ -163,6 +233,48 @@ fn face(font: usize, style: usize) -> Face {
     Face { font: font as u8, bold: style & 1 != 0, italic: style & 2 != 0, ..Face::default() }
 }
 
+/// `FONTS SHAPE "<font>" [BOLD] [ITALIC] "<words>"` (step 1687): what each
+/// letter became, how wide it is and how the pairs stand.
+fn shape(shell: &Shell, arg: &str) {
+    let mut words = crate::quillcmd::Words(arg);
+    let (Some(name), mut style, mut text) = (words.next(), 0, "") else {
+        println!("FONTS SHAPE \"PT Serif\" ITALIC \"{}\"", tr("град", "град fi AV"));
+        return crate::scripts::set_rc(10);
+    };
+    for w in words {
+        match w {
+            _ if w.eq_ignore_ascii_case("bold") || w.eq_ignore_ascii_case("masno") => style |= 1,
+            _ if w.eq_ignore_ascii_case("italic") || w.eq_ignore_ascii_case("koso") => style |= 2,
+            _ => text = w,
+        }
+    }
+    if !quillfont::ready(shell) {
+        println!("{}", tr("Nema memorije.", "No memory."));
+        return;
+    }
+    let here = quillfont::stand_in(name).unwrap_or(name);
+    let at = quillfont::names().iter().position(|n| n.as_str().eq_ignore_ascii_case(here)).unwrap_or(0);
+    let f = Face { other: neo_page::sheet::other_cyrillic(text), ..face(at, style) };
+    println!("{} {}: {}", quillfont::names()[at].as_str(), tr(FACE[style].0, FACE[style].1), text);
+    let mut sum = 0;
+    quillfont::shaped(&f, text, &mut |s| {
+        sum += s.wide + s.pair;
+        let mut t = Txt::new();
+        if s.pair != 0 {
+            let _ = write!(t, "  {} {:+}", tr("par", "pair"), s.pair);
+        }
+        if s.serbian {
+            t.push(tr("  srpski oblik", "  Serbian shape").as_str());
+        }
+        if s.many > 1 {
+            t.push(tr("  sraslo", "  grown together").as_str());
+        }
+        println!("  {:<4} {:<24} {:>5} {:>5}{}", s.says, quillfont::face_name(s.face), s.glyph, s.wide, t.as_str());
+    });
+    println!("  {} {}", tr("širina u 1/2048 veličine:", "width in 1/2048 of the size:"), sum);
+    quillfont::closed();
+}
+
 /// `FONTS LIST`, and `FONTS CHECK`: only the families with a face missing.
 fn list(shell: &Shell, check: bool) {
     if !quillfont::ready(shell) {
@@ -215,12 +327,16 @@ const RH: i32 = 22;
 const LW: i32 = 196;
 const SX: i32 = 212;
 
-static MENU: [Row; 4] = [
+static MENU: [Row; 5] = [
     row("Veća slova", "Larger letters", ("+", "+"), b"+"),
     row("Manja slova", "Smaller letters", ("-", "-"), b"-").under(),
     row("Ovim fontom piše sistem", "The system writes in this font", ("S", "S"), b"s").under(),
+    row("Omiljeni (da/ne)", "Favourite (on/off)", ("*", "*"), b"*").under(),
     row("Zatvori", "Close", ("Esc", "Esc"), b"\x1b"),
 ];
+
+/// The button of a font looked at from a folder.
+const INSTALL: (i32, i32, i32, i32) = (W - 170, H - 29, 130, 24);
 
 /// The family's number among the fonts the system can write in.
 fn in_system(sel: usize) -> Option<usize> {
@@ -228,25 +344,38 @@ fn in_system(sel: usize) -> Option<usize> {
     smooth::FONTS.iter().position(|f| f.0 == name && !f.1.is_empty())
 }
 
-fn draw(c: &Canvas, sel: usize, px: i32) {
-    let names = quillfont::names();
+fn draw(c: &Canvas, at: usize, px: i32, file: Option<(&str, &Txt)>) {
+    let (names, rows) = (quillfont::names(), quillfont::rows());
+    let sel = rows[at] as usize;
     c.rect(0, 0, W, H, BACK);
     c.label(8, 7, tr("Fontovi", "Fonts").as_str(), ACCENT);
     c.rect(8, LY, LW, ROWS as i32 * RH + 2, PANEL);
     c.frame(8, LY, LW, ROWS as i32 * RH + 2, LINE);
-    let first = (sel + 1).saturating_sub(ROWS);
-    for (r, k) in (first..names.len().min(first + ROWS)).enumerate() {
+    let first = (at + 1).saturating_sub(ROWS);
+    c.set_clip((9, LY + 1, LW - 2, ROWS as i32 * RH));
+    for (r, k) in (first..rows.len().min(first + ROWS)).enumerate() {
         let y = LY + 1 + r as i32 * RH;
-        if k == sel {
+        if k == at {
             c.rect(10, y, LW - 4, RH, PICK);
         }
-        quillfont::text(c, &face(k, 0), 16, y + 16, names[k].as_str(), 16, INK);
+        if rows[k] & quillfont::GROUP != 0 {
+            let g = quillfont::GROUPS[(rows[k] & 7) as usize % 6];
+            let g = tr(g.0, g.1);
+            c.label(13, y + 4, g.as_str().split(',').next().unwrap_or(""), ACCENT);
+            continue;
+        }
+        let k = rows[k] as usize;
+        quillfont::text(c, &face(k, 0), 22, y + 16, names[k].as_str(), 16, INK);
+        if quillfont::favourite(k) {
+            quillfont::text(c, &face(15, 0), LW - 12, y + 16, "★", 16, ACCENT);
+        }
     }
+    c.clear_clip();
     let high = ROWS as i32 * RH + 2;
     c.rect(SX, LY, W - SX - 8, high, PAPER);
     c.frame(SX, LY, W - SX - 8, high, LINE);
     let has = quillfont::cuts(sel);
-    let sample = tr("Šta će žaba u čaši, Đorđe? Љубав 123", "A quick brown fox, Šabac, Љубав 123");
+    let sample = tr("Šta će žaba, Đorđe? град потпис fi AV", "A quick fox, Šabac, град потпис fi AV");
     for style in 0..4 {
         let y = LY + 8 + style as i32 * 76;
         let mut t = Txt::new();
@@ -266,6 +395,18 @@ fn draw(c: &Canvas, sel: usize, px: i32) {
             }
         }
         quillfont::text(c, &f, SX + 10, y + 22 + px, &sample.as_str()[..end], px, INK);
+    }
+    if let Some((name, said)) = file {
+        // A file looked at, not in Quill's list yet.
+        let done = !said.as_str().is_empty();
+        c.label(8, H - 24, if done { said.as_str() } else { name }, if done { INK } else { MUTED });
+        if !done {
+            let (x, y, w, h) = INSTALL;
+            c.rect(x, y, w, h, ACCENT);
+            let t = tr("Instaliraj (I)", "Install (I)");
+            c.label(x + (w - neo_gfx::label_width(t.as_str())) / 2, y + 4, t.as_str(), PAPER);
+        }
+        return;
     }
     // What it stands in for, or whose it is.
     let mut t = Txt::new();
@@ -288,7 +429,8 @@ fn draw(c: &Canvas, sel: usize, px: i32) {
     c.label(8, H - 24, t.get(..77).unwrap_or(t), MUTED);
 }
 
-fn window(shell: &Shell) {
+/// The window; `file` is a font somewhere else, to look at and install.
+fn window(shell: &Shell, file: Option<&str>) {
     crate::drawer::close_window();
     if !quillfont::ready(shell) {
         println!("{}", tr("Nema memorije.", "No memory."));
@@ -298,14 +440,22 @@ fn window(shell: &Shell) {
         quillfont::closed();
         return list(shell, false);
     };
-    let (mut sel, mut px) = (0usize, 22i32);
+    let peeked = file.and_then(|f| quillfont::peek(shell, f));
+    if file.is_some() && peeked.is_none() {
+        let _ = win.close();
+        quillfont::closed();
+        println!("{}: {}", file.unwrap_or(""), tr("to nije font koji Neo može da crta.", "not a font Neo can draw."));
+        return;
+    }
+    let mut said = Txt::new();
+    let (mut at, mut px) = (quillfont::row_of(peeked.unwrap_or(0)), 22i32);
     let mut ctx = Ctx::with_help("fonts", (W, H));
     let (mut esc, mut redraw) = (0u8, true);
-    let count = quillfont::names().len();
     'run: loop {
         while let Some(ev) = ctx.next_key(&win) {
             redraw = true;
-            if ctx.table(&ev, (W, H), |_, _| (&MENU, if in_system(sel).is_some() { 0b1111 } else { 0b1011 })) {
+            let sel = quillfont::rows()[at] as usize;
+            if ctx.table(&ev, (W, H), |_, _| (&MENU, if in_system(sel).is_some() { 0b11111 } else { 0b11011 })) {
                 continue;
             }
             match ev {
@@ -315,13 +465,28 @@ fn window(shell: &Shell) {
                 Event::Key(k) if esc == 2 => {
                     esc = 0;
                     match k {
-                        b'A' => sel = sel.saturating_sub(1),
-                        b'B' => sel = (sel + 1).min(count - 1),
+                        b'A' | b'B' => at = quillfont::next_row(at, k == b'B'),
                         _ => {}
                     }
                 }
                 Event::Key(b'+' | b'=') => (esc, px) = (0, (px + 2).min(36)),
                 Event::Key(b'-') => (esc, px) = (0, (px - 2).max(10)),
+                Event::Key(b'*') => {
+                    quillfont::star(sel);
+                    at = quillfont::row_of(sel);
+                }
+                Event::Key(b'i' | b'I' | b'\r' | b'\n') if peeked.is_some() => {
+                    esc = 0;
+                    said = copied(shell, file.unwrap_or(""), said);
+                }
+                Event::Click { x, y, buttons }
+                    if buttons & 1 != 0
+                        && peeked.is_some()
+                        && (INSTALL.0..INSTALL.0 + INSTALL.2).contains(&x)
+                        && y >= INSTALL.1 =>
+                {
+                    said = copied(shell, file.unwrap_or(""), said);
+                }
                 Event::Key(b's' | b'S') => {
                     esc = 0;
                     if let Some(k) = in_system(sel) {
@@ -333,9 +498,10 @@ fn window(shell: &Shell) {
                 Event::Key(_) => esc = 0,
                 Event::Click { x, y, buttons } if buttons & 1 != 0 && (8..8 + LW).contains(&x) => {
                     let r = (y - LY - 1).div_euclid(RH);
-                    let k = (sel + 1).saturating_sub(ROWS) as i32 + r;
-                    if (0..ROWS as i32).contains(&r) && k < count as i32 {
-                        sel = k as usize;
+                    let k = (at + 1).saturating_sub(ROWS) + r.max(0) as usize;
+                    let row = quillfont::rows().get(k);
+                    if (0..ROWS as i32).contains(&r) && row.is_some_and(|r| r & quillfont::GROUP == 0) {
+                        at = k;
                     }
                 }
                 _ => {}
@@ -346,12 +512,33 @@ fn window(shell: &Shell) {
             break;
         }
         if core::mem::take(&mut redraw) {
-            draw(&win.canvas, sel, px);
+            draw(&win.canvas, at, px, file.map(|f| (f, &said)));
             ctx.paint(&win, &Colors { page: PANEL, ink: INK, muted: MUTED, accent: ACCENT, line: LINE });
             let _ = win.drawn();
         }
         neo_rt::sleep(3);
     }
     let _ = win.close();
+    if peeked.is_some() {
+        quillfont::unpeek();
+    }
     quillfont::closed();
+}
+
+/// Copies the font looked at into the person's folder, once.
+fn copied(shell: &Shell, file: &str, said: Txt) -> Txt {
+    if !said.as_str().is_empty() {
+        return said;
+    }
+    let mut to = Txt::new();
+    to.push("DH0:Fonts/");
+    to.push(file.rsplit(['/', ':']).next().unwrap_or(file));
+    let ok = shell.copy_quiet(file, to.as_str(), true);
+    let mut t = if ok {
+        tr("Instaliran, na spisku je: ", "Installed, it is in the list: ")
+    } else {
+        tr("Nije snimljen: ", "Not written: ")
+    };
+    t.push(to.as_str());
+    t
 }

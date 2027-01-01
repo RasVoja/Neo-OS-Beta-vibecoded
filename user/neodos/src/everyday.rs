@@ -734,7 +734,7 @@ const OPEN_WITH: [(&str, &str); 35] = [
     ("gpx", "gpx"),
     ("zip", "zip list"),
     ("bas", "basic"),
-    ("ttf", "fonts"),
+    ("ttf", "fonts view"),
     ("otf", "fonts"),
     ("mod", "tracker"),
     ("srt", "subtitles"),

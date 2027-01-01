@@ -4440,6 +4440,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 123 of 1 January 2027: finer type, friendly fonts, a quick chart (1687, 1688, 1689)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1687 | Letter pairs stand closer, *fi* is one letter where the font has it, Serbian italic Cyrillic has its own г д п т, and a missing letter or emoji comes from another font, never a box | `FONTS SHAPE "PT Serif" ITALIC "град потпис"`; `neo-font.library` 0.3 |
+| 1688 | The list of fonts in groups with favourites on top; *File › Fonts* says what stands in for which font and why; two clicks on a .ttf, then *Install* | `QUILL FONTS <file>`, `QUILL FONTS INSTEAD "Calibri" "Roboto"\|OFF`, `FONTS VIEW\|INSTALL\|STAR`, `DH0:quillfonts.txt` |
+| 1689 | Stand in a table, *Insert › Chart*: a pie, bars, columns or a line in the colours of the look; two clicks on it open the numbers again | `CHART costs.csv PIE TITLE "May" TO may.svg`, `CHART PIE "Rent",60,"Food",25`, SR `GRAFIKON`, the same in Neo BASIC; `neo-chart.library` 0.1 |
+
+- A chart is an ordinary PNG in `<name>.files/` that carries its numbers, so Word, LibreOffice and a PDF show it, and Quill can change it.
+- The first colour is the look's own. The next five were picked so people who see red and green alike tell them apart; a calculation says so, no person has tried it yet.
+- **Fixed on the way:** a line's width left out its last letter, so words at the right edge or in the middle stood a little off.
+- **Said plainly:** the smooth letters of menus have no letter pairs yet; a font cannot be dragged onto Quill, because the desk has no dragging between windows yet; the chart in an ODT or DOCX is a picture, without a table of data beside it; a range from Sheet waits for 1670 (paste works).
+- New font on BOOT: a small set of Noto Emoji (SIL OFL 1.1), one colour.
+- Checked: host tests, the boot test, by hand in QEMU with the mouse and the keys, the SVG in a browser, the PDF's words. Not tried on a real PC yet (REAL-PC-TEST 4gw).
+- About 880 h (5.5 person-months). Running total about 373.4 person-months, 6.98 % of 5 350.
+
 ## Round 122 of 1 January 2027: Quill's side panel, small bar and paper (1676, 1677, 1678)
 
 | Step | End user | Power user |

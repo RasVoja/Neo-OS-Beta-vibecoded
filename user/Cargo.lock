@@ -136,6 +136,13 @@ name = "neo-bluetooth"
 version = "0.1.0"
 
 [[package]]
+name = "neo-chart"
+version = "0.1.0"
+dependencies = [
+ "neo-zip",
+]
+
+[[package]]
 name = "neo-disc"
 version = "0.1.0"
 
@@ -284,6 +291,7 @@ dependencies = [
  "neo-arena22",
  "neo-assist",
  "neo-basic",
+ "neo-chart",
  "neo-disc",
  "neo-dos",
  "neo-fast",

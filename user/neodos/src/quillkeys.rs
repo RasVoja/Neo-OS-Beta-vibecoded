@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 62] = [
+const ACTS: [Act; 64] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -63,6 +63,7 @@ const ACTS: [Act; 62] = [
     Act("sub", "Indeks", "Subscript", b"\x1b{x"),
     Act("plain", "Skini fontove i boje", "Take fonts and colours off", b"\x1b{v"),
     Act("font", "Font", "Font", b"\x1b{b"),
+    Act("fonts", "Fontovi ovog dokumenta", "Fonts of this document", b"\x1b{F"),
     Act("size", "Veličina slova", "Size of the letters", b"\x1b{c"),
     Act("smaller", "Manja slova", "Smaller letters", b"\x1b{-"),
     Act("larger", "Veća slova", "Larger letters", b"\x1b{+"),
@@ -84,6 +85,7 @@ const ACTS: [Act; 62] = [
     Act("numbers", "Lista sa brojevima", "Numbered list", b"\x1bOi"),
     Act("table", "Tabela", "Table", b"\x1b{m"),
     Act("picture", "Slika", "Picture", b"\x1bOn"),
+    Act("chart", "Grafikon", "Chart", b"\x1b{C"),
     Act("link", "Link", "Link", b"\x0b"),
     Act("symbol", "Znak", "Symbol", b"\x10"),
     Act("footnote", "Fusnota", "Footnote", b"\x0e"),
@@ -243,7 +245,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 30] = [
+const COMMANDS: [Command; 32] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -278,6 +280,11 @@ const COMMANDS: [Command; 30] = [
         ('l', "Letters", "the font of the marked words or of what you type next"),
         "font",
     ),
+    (
+        ('0', "0 fontovi dokumenta", "koji su ovde, a koji je čime zamenjen"),
+        ('0', "0 fonts of the document", "which are here, and what stands in for the others"),
+        "fonts",
+    ),
     (('p', "Pasus", "poravnanje, razmaci, uvlake"), ('g', "paraGraph", "alignment, spaces, indents"), "paragraph"),
     (('r', "maRgine", "papir, margine, zaglavlje"), ('m', "Margins", "paper, margins, header"), "page"),
     (('j', "broJ reči", "reči, strane, veličina"), ('w', "Words", "words, pages, size"), "words"),
@@ -293,6 +300,11 @@ const COMMANDS: [Command; 30] = [
     ),
     (('b', "taBela", "klikni koliko polja"), ('b', "taBle", "click how many cells"), "table"),
     (('1', "1 slika", "ukucaj ime fajla"), ('1', "1 picture", "type the name of the file"), "picture"),
+    (
+        ('%', "% grafikon", "pita, trake, stubovi ili linija iz male tabele"),
+        ('%', "% chart", "a pie, bars, columns or a line from a small table"),
+        "chart",
+    ),
     (
         ('2', "2 znak", "pa cifra: navodnici, crte, tri tačke"),
         ('2', "2 symbol", "then a digit: quotes, dashes, dots"),

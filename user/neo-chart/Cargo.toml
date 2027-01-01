@@ -1,0 +1,12 @@
+[package]
+name = "neo-chart"
+version = "0.1.0"
+edition = "2021"
+license = "GPL-3.0-or-later"
+description = "neo-chart.library (Neo's own, no Amiga alias): a small table as a pie, bars, columns or lines, drawn, as SVG, or as a PNG that carries its numbers (step 1689)"
+
+[lib]
+bench = false
+
+[dependencies]
+neo-zip = { path = "../neo-zip" }

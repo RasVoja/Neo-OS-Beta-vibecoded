@@ -107,3 +107,59 @@ fn letters_are_drawn_and_a_small_font_has_them() {
         assert!(be32(&loca, 4 * g + 4).unwrap() as usize <= glyf.len() && at < glyf.len());
     }
 }
+
+/// Step 1687: pairs, fi and the Serbian italic letters, from the fonts
+/// that ship.
+#[test]
+fn letters_side_by_side() {
+    use crate::shape::Shaper;
+    let dir = concat!(env!("CARGO_MANIFEST_DIR"), "/../../system/fonts/");
+    let read = |n: &str| std::fs::read(std::format!("{dir}{n}.ttf")).unwrap();
+    for name in [
+        "NotoSerif-Regular",
+        "NotoSans-Italic",
+        "PTF55F",
+        "NeoVukSans-Italic",
+        "NeoPressSerif-Regular",
+        "Carlito-Regular",
+    ] {
+        let d = read(name);
+        let f = Font::parse(&d).unwrap();
+        let s = Shaper::new(&f);
+        let g = |c| f.glyph(c);
+        assert!(s.pair(g('A'), g('V')) < 0, "{name}: A V {}", s.pair(g('A'), g('V')));
+        assert_eq!(s.pair(g('n'), g('n')), 0, "{name}");
+    }
+    for name in ["NotoSerif-Regular", "PTF55F", "NeoVukSerif-Italic", "NeoVukSans-BoldItalic"] {
+        let d = read(name);
+        let f = Font::parse(&d).unwrap();
+        let (got, n) = Shaper::new(&f).grown(&[f.glyph('f'), f.glyph('i'), f.glyph('x')]).unwrap();
+        assert!(n == 2 && got != f.glyph('f') && got != 0, "{name}");
+        assert_eq!(Shaper::new(&f).grown(&[f.glyph('f'), f.glyph('x')]), None);
+    }
+    for name in
+        ["NotoSerif-Italic", "NotoSans-Italic", "NeoPressSerif-Italic", "NeoVukSerif-Italic", "NeoVukSans-BoldItalic"]
+    {
+        let d = read(name);
+        let f = Font::parse(&d).unwrap();
+        let s = Shaper::new(&f);
+        for c in "гдпт".chars() {
+            assert_ne!(s.serbian(f.glyph(c)), f.glyph(c), "{name} {c}");
+        }
+        assert_eq!(s.serbian(f.glyph('ж')), f.glyph('ж'));
+        let face = crate::draw::Face::new(f).unwrap();
+        let mut parts = 0;
+        face.outline(s.serbian(f.glyph('т')), &mut |_| parts += 1);
+        assert!(parts > 10, "{name}: an empty т");
+    }
+    // A font for code keeps every sign apart.
+    let d = read("JetBrainsMono-Regular");
+    assert_eq!(Shaper::new(&Font::parse(&d).unwrap()).has(), (false, false, false));
+    // Broken tables say nothing, and nothing falls.
+    let d = read("NotoSerif-Italic");
+    for cut in (0..d.len()).step_by(997) {
+        let Ok(f) = Font::parse(&d[..cut]) else { continue };
+        let s = Shaper::new(&f);
+        let _ = (s.pair(40, 60), s.grown(&[70, 73]), s.serbian(600));
+    }
+}

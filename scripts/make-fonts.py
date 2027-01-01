@@ -5,8 +5,9 @@
 
 Kept of each font: Latin, Greek, Cyrillic (Noto's regular faces keep the
 rare extensions, Vietnamese and IPA too), punctuation, arrows, fractions, currency. Left out:
-the instructions for screens of 1995 (Neo does not run them) and the
-OpenType features (Quill does not use them).
+the instructions for screens of 1995 (Neo does not run them) and every
+OpenType feature but pairs (kern), ligatures (liga, not in fonts for code)
+and the letters of a language (locl: Serbian italics), step 1687.
 
 The originals: fonts of Google Fonts (github.com/google/fonts, folder ofl),
 Liberation 2.1 (fonts-liberation) and DejaVu 2.37 (fonts-dejavu). A font
@@ -30,7 +31,19 @@ KEEP = [
 # What the letters beside the regular Noto are without: IPA, Vietnamese and
 # the rare extensions. Quill takes such a letter from Noto Sans.
 RARE = [(0x180, 0x1F4), (0x21C, 0x2C5), (0x310, 0x36F), (0x4A0, 0x4CF), (0x500, 0x52F), (0x1E00, 0x1EFF)]
-SIGNS = "∂∆∏∑−√∞∫≈≠≤≥◊●○■□▪▫☐☑✓"
+# The little pictures people write most, from Noto Emoji (one colour).
+EMOJI = (
+    "😀😁😂🤣😃😄😅😆😉😊😋😎😍😘🥰😗😙😚🙂🤗🤩🤔🤨😐😑😶🙄😏😣😥😮🤐😯😪😫🥱😴😌😛😜😝🤤😒😓😔😕🙃🤑😲🙁😖😞😟😤😢😭😦😧😨😩"
+    "🤯😬😰😱🥵🥶😳🤪😵🥴😠😡🤬😷🤒🤕🤢🤮🤧😇🥳🥺🤠🤫🤭🧐🤓😈👿💀👻👽🤖💩😺🙈🙉🙊"
+    "👍👎👌✌🤞🤟🤘🤙👈👉👆👇☝✋🤚🖐🖖👋👏🙌👐🙏🤝💪✍👀👶👦👧👨👩👴👵"
+    "❤🧡💛💚💙💜🖤💔💕💖💯💤💬⭐🌟✨⚡🔥💧🌈☀☁❄☔🌙🌍🌲🌳🌸🌹🌻🍀🌿"
+    "🐶🐱🐭🐰🦊🐻🐼🐷🐸🐵🐔🐧🐦🦆🦉🐝🐛🦋🐌🐞🐢🐍🐙🐟🐬🐳🐎🐄🐖🐑🐐"
+    "🍎🍐🍊🍋🍌🍉🍇🍓🍒🍑🍅🥕🌽🥔🍞🧀🥚🍳🍔🍕🌭🍟🍝🍰🎂🍫🍬🍭☕🍵🍺🍻🍷🍴"
+    "⚽🏀🏈🎾🏐🎮🎲🎯🎵🎶🎤🎧🎸🎹🥁🎬🎨📷🏆🥇🎁🎉🎈🎄🚗🚕🚌🚓🚑🚒🚜🚲✈🚀🚢⛵🏠🏫🏥🏰"
+    "⌚📱💻⌨🖥🖨💾💿📞📺📻🔋💡🔦📚📖📝✏📌📎✂📅📁🔍🔒🔓🔑🔨🔧⚙💊💰💵💳✉📧📦🗑⏰⌛"
+    "✅❌❓❗⚠🚫♻➕➖➡⬅⬆⬇🔴🟢🔵🟡🏁"
+)
+SIGNS = "☺☹♥♦♣♠♩♪♫♬★☆☎✉✔✖❦☕♀♂∂∆∏∑−√∞∫≈≠≤≥◊●○■□▪▫☐☑✓"
 
 
 def google(name, file, ital=""):
@@ -56,7 +69,46 @@ JOBS = (
     + [("LiberationMono-%s.ttf" % f, None, "Neo Press Mono", f) for f in ("Regular", "Bold")]
     + [("DejaVuSans.ttf", None, "DejaVu Sans", "Regular"), ("DejaVuSans-Bold.ttf", None, "DejaVu Sans", "Bold"),
        ("DejaVuSansMono.ttf", None, "DejaVu Sans Mono", "Regular")]
+    + google("Noto Emoji", "NotoEmoji-VF.ttf")
 )
+
+
+# The Serbian italic letters a PT font lacks, from letters it has: г is a
+# long i, п a long u, д the written g, т a ш with a line over it.
+FEATURES = """
+languagesystem DFLT dflt; languagesystem latn dflt; languagesystem cyrl dflt; languagesystem cyrl SRB;
+feature liga { sub %s by %s; sub %s by %s; } liga;
+feature locl { script cyrl; language SRB; %s } locl;
+"""
+
+
+def serbian(font):
+    from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
+    from fontTools.pens.ttGlyphPen import TTGlyphPen
+
+    cmap, glyf, hmtx = font.getBestCmap(), font["glyf"], font["hmtx"]
+    sha, line = cmap[0x448], cmap[0xAF]
+    glyf[line].recalcBounds(glyf), glyf[sha].recalcBounds(glyf)
+    over = glyf[cmap[0x12B]]
+    over.recalcBounds(glyf)
+    subs = []
+    for letter, like in ((0x433, 0x12B), (0x43F, 0x16B), (0x434, 0x67), (0x442, None)):
+        name, was = "sr%04X" % letter, cmap[like or 0x448]
+        pen = TTGlyphPen(font.getGlyphSet())
+        pen.addComponent(was, (1, 0, 0, 1, 0, 0))
+        if like is None:
+            a, b = glyf[sha], glyf[line]
+            # Over the middle, leaning with the letters, as high as on i.
+            dx = (a.xMin + a.xMax) // 2 - (b.xMin + b.xMax) // 2 + a.yMax // 10
+            pen.addComponent(line, (1, 0, 0, 1, dx, over.yMax - b.yMax))
+        font.setGlyphOrder(font.getGlyphOrder() + [name])
+        glyf.glyphs[name], hmtx[name] = pen.glyph(), hmtx[was]
+        glyf[name].recalcBounds(glyf)
+        hmtx[name] = (hmtx[was][0], glyf[name].xMin)
+        subs.append("sub %s by %s;" % (cmap[letter], name))
+    f, i, l = cmap[0x66], cmap[0x69], cmap[0x6C]
+    addOpenTypeFeaturesFromString(
+        font, FEATURES % (f + " " + i, cmap[0xFB01], f + " " + l, cmap[0xFB02], " ".join(subs)), tables=["GSUB"])
 
 
 def rename(font, family, face):
@@ -82,15 +134,22 @@ def main():
                 axes["opsz"] = 14
             font = instancer.instantiateVariableFont(font, axes)
         o = subset.Options()
-        o.hinting, o.layout_features, o.glyph_names, o.notdef_outline = False, [], False, True
+        o.hinting, o.glyph_names, o.notdef_outline = False, False, True
+        code = any(w in family for w in ("Mono", "Code"))
+        o.layout_features = [] if code else ["kern", "liga", "locl"]
+        o.layout_scripts = ["DFLT.dflt", "latn.dflt", "latn.SRB", "cyrl.dflt", "cyrl.SRB", "grek.dflt"]
         o.name_IDs, o.recalc_timestamp = ["*"], False
-        o.drop_tables += ["DSIG", "FFTM", "GDEF", "GPOS", "GSUB", "kern", "STAT", "gasp", "meta", "prep"]
+        o.drop_tables += ["DSIG", "FFTM", "GDEF", "kern", "STAT", "gasp", "meta", "prep"]
         s = subset.Subsetter(o)
         letters = {c for a, b in KEEP for c in range(a, b + 1)} | {ord(c) for c in SIGNS}
         if not (family.startswith("Noto") and face == "Regular"):
             letters -= {c for a, b in RARE for c in range(a, b + 1)}
+        if family == "Noto Emoji":
+            letters = {ord(c) for c in EMOJI}
         s.populate(unicodes=sorted(letters))
         s.subset(font)
+        if "Vuk" in family and "Italic" in face:
+            serbian(font)
         rename(font, family, face)
         to = os.path.join(out, family.replace(" ", "") + "-" + face + ".ttf")
         font.save(to)
