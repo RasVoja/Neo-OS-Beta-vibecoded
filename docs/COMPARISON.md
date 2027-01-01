@@ -107,6 +107,8 @@ Said plainly, so the table above is not read as a promise:
 - No installer, no Linux box, no browser and no office programs yet.
 - All 1.0 figures are engineering estimates from comparable systems (Haiku, light Linux desktops, Raspberry Pi OS), not measurements.
 
+**The four limits Neo cannot remove in 1.0** (number of programs, anti-cheat games, newest hardware on day one, a browser equal to Chrome) and how free software makes them smaller: [FAIR-LIMITS.md](FAIR-LIMITS.md).
+
 Sources for Windows and Linux figures (to be checked again before printing): Microsoft, *Windows 11 specifications and system requirements*; Ubuntu, *Ubuntu Desktop system requirements*; Fedora, *Fedora Workstation hardware overview*.
 
 **What comes in the box, tool by tool** (Neo 1.0, 1.1 and 1.2 against a basic install of Windows 11, macOS 27 and Ubuntu 26.04, every claim with a source): [IN-THE-BOX.md](IN-THE-BOX.md).

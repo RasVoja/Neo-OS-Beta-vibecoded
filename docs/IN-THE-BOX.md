@@ -76,6 +76,8 @@ The owner asked for one table of **every tool that comes in the box** with NBPOS
 
 **Taken out of promo on 12 December 2026:** the line on Serbian in macOS, because the owner sees Serbian on iOS; it goes back only after someone checks it on a real Mac.
 
+**Fair limits go with the strengths** (31 December 2026): wherever the promo lists what Neo does, the short *Fair limits* text from [FAIR-LIMITS.md](FAIR-LIMITS.md#fair-limits-text-for-readme-docs-and-promo) goes on the same page or at the end of the video, with a link to [WHAT-DOES-NOT-WORK.md](WHAT-DOES-NOT-WORK.md). No superlatives about other products.
+
 **Not for promo yet:** every *to be checked* cell, and every NBPOS cell that is a plan. Say "planned for 1.0" (or 1.1, 1.2) next to any NBPOS feature that is not marked **(works today)**.
 
 ## Sources (read on 12 December 2026)
