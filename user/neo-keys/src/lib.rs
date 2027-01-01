@@ -411,6 +411,12 @@ impl Keys {
             // Alt+Q: tell the program in front what you want (step 1682);
             // the same byte as Ctrl+Q, told apart by the keys held.
             16 if down && self.alt && self.ctrls == 0 => return Some('\x11'),
+            // Alt+W: the workspace, and Alt+1 to Alt+9: the rooms of a
+            // program (steps 1739, 1745); neo-gfx gives them to rooms only.
+            17 if down && self.alt && self.ctrls == 0 => return Some('\x17'),
+            2..=10 if down && self.alt && self.ctrls == 0 && !self.shift => {
+                return Some((b'1' + code as u8 - 2) as char);
+            }
             _ if !down || self.alt => {}
             k if self.ctrls != 0 => {
                 // Ctrl + a letter, [, backslash, ] or space: control characters.
@@ -585,10 +591,15 @@ mod tests {
         press(&mut k, &[(LALT, true)]);
         assert_eq!(k.key_bytes(BACKSPACE, true, &mut out), 1);
         assert_eq!((out[0], k.modifiers()), (8, ALT));
-        // Alt+Q (step 1682); other letters with Alt type nothing.
+        // Alt+Q (step 1682), Alt+W and Alt+1 to 9 (1739); other letters
+        // with Alt type nothing.
         assert_eq!(k.key_bytes(16, true, &mut out), 1);
         assert_eq!((out[0], k.modifiers()), (0x11, ALT));
-        assert_eq!(k.key_bytes(17, true, &mut out), 0);
+        for (code, byte) in [(17, 0x17), (2, b'1'), (10, b'9')] {
+            assert_eq!(k.key_bytes(code, true, &mut out), 1);
+            assert_eq!((out[0], k.modifiers()), (byte, ALT));
+        }
+        assert_eq!(k.key_bytes(18, true, &mut out), 0);
         press(&mut k, &[(LALT, false), (LSHIFT, true)]);
         assert_eq!(k.key_bytes(F10, true, &mut out), 1);
         assert_eq!(out[0], MENU_TAP);

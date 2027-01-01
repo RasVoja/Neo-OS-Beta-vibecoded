@@ -972,6 +972,12 @@ impl Window {
                 }
                 neo_rt::EVENT_KEY => {
                     MODIFIERS.store(m.a1, core::sync::atomic::Ordering::Relaxed);
+                    // Alt with a digit or W is for a program with rooms (step
+                    // 1739); another would write the digit.
+                    let rooms = !AROUND.load(core::sync::atomic::Ordering::Relaxed).is_null();
+                    if m.a1 & 7 == 4 && matches!(m.a0 as u8, b'1'..=b'9' | 0x17) && !rooms {
+                        continue;
+                    }
                     Event::Key(m.a0 as u8)
                 }
                 neo_rt::EVENT_QUIT => Event::Quit,

@@ -1603,7 +1603,7 @@ PY
 truncate -s 32M "$rwdisk"
 sock=$(mktemp -u)
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "soundbox do podkast\\rsoundbox do hiss\\rsoundbox workspace\\rproduction new mnogo\\rproduction set mnogo tracks 12\\rproduction show mnogo\\r{sleep 1}soundbox edit recipe file DH0:Recipes/naopako.txt\\r{sleep 5}{sendkey ret}{sleep 4}{sendkey esc}{sleep 1}soundbox find glas\\r{sleep 2}endcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "soundbox do podkast\\rsoundbox do hiss\\rsoundbox workspace\\rproduction new mnogo\\rproduction set mnogo tracks 12\\rproduction show mnogo\\r{sleep 1}soundbox edit recipe file DH0:Recipes/naopako.txt\\r{sleep 5}{sendkey ret}{sleep 4}{sendkey esc}{sleep 1}soundbox find glas\\r{sleep 2}soundbox\\r{sleep 3}{sendkey alt-5}{sleep 2}{sendkey esc}{sleep 1}endcli\\r" &
 longest=60
 boot "neo.shell"
 longest=30
@@ -1614,6 +1614,8 @@ expect "SOUNDBOX edit fx hiss"
 expect "^\* all "
 expect "^Saved: DH0:Music/glas-2.wav"
 expect "^Found: 2"
+# Alt+5 goes to the room Sounds.
+expect "^Saved soundboxroom=sounds"
 tar -xf "$rwdisk" -C "$add" Music
 python3 - "$add/Music" <<'PY' || fail "SOUNDBOX 1743: the sound is not backwards, or the old file changed"
 import struct, sys
