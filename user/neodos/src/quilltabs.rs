@@ -87,11 +87,12 @@ const REVIEW: [Item; 6] = [
     tall("codes", "Oznake", "Codes"),
     tall("replace", "Zameni", "Replace").group(),
 ];
-const VIEW: [Item; 8] = [
+const VIEW: [Item; 9] = [
     tall("view", "Nacrt", "Draft"),
     tall("codes", "Oznake", "Codes"),
     tall("panel", "Panel", "Panel"),
-    tall("writing", "Samo strana", "Just the page").group(),
+    tall("writing", "Samo strana", "Just the page"),
+    tall("slides", "Slajdovi", "Slides").group(),
     tall("zoom", "Veličina", "Zoom"),
     tall("headings", "Naslovi", "Headings").group(),
     tall("macro", "Makroi", "Macros").group(),

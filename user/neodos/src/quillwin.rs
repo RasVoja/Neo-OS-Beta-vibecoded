@@ -2202,6 +2202,14 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             last_kind = 0;
                             typed_since = true;
                         }
+                        (7, b'H') if styled && fonts => {
+                            // Step 1690: the document as slides.
+                            match crate::quillshow::in_quill(shell, win, doc.text(), file, doc.at) {
+                                Ok(at) => doc.at = at.min(doc.text().len()),
+                                Err(why) => note = why,
+                            }
+                            anchor = None;
+                        }
                         (7, b'Y') => picker = Some(Picker::phrases(shell, range(anchor, doc.at).is_some())),
                         (7, b'S') => {
                             let part = word_at_cursor(&doc);

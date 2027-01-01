@@ -30,6 +30,8 @@ struct Out<'b> {
     b: &'b mut [u8],
     n: usize,
     full: bool,
+    /// Twips are this many thousandths of what they say (links of slides).
+    by: i32,
 }
 
 impl Out<'_> {
@@ -51,7 +53,7 @@ impl Out<'_> {
     }
     /// Twips as points.
     fn pt(&mut self, tw: i32) {
-        self.num(tw * 5);
+        self.num(if self.by == 1000 { tw * 5 } else { (tw as i64 * 5 * self.by as i64 / 1000) as i32 });
     }
     fn color(&mut self, c: u32, op: &str) {
         for s in [16, 8, 0] {
@@ -416,8 +418,23 @@ fn ps_name(k: usize) -> Txt {
     t
 }
 
+/// The look's colour on a slide: where, and which.
+pub type Band = ((i32, i32, i32, i32), u32);
+/// Slide `k` of a deck to the function given: its text laid out, which page
+/// of it, and the colour behind it (step 1690).
+pub type Slides<'f> = &'f mut dyn FnMut(i32, &mut dyn FnMut(&Set, i32, Option<Band>));
+
 /// The document as a PDF in `file`: how many pages and bytes.
 pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
+    written(s, None, file)
+}
+
+/// `n` slides, one to a page as large as the paper of `s`.
+pub fn deck(s: &Set, n: i32, file: &str, slides: Slides) -> Option<(i32, usize)> {
+    written(s, Some((n, slides)), file)
+}
+
+fn written(s: &Set, slides: Option<(i32, Slides)>, file: &str) -> Option<(i32, usize)> {
     let mut all = Moment::new(12 << 20)?;
     let mut page = Moment::new(1 << 20)?;
     let mut links = Moment::new(64 << 10)?;
@@ -435,22 +452,22 @@ pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
         )
     };
     let mut book = Book { used, signs, signs_n: 0, pics: [Txt::new(); MOST_PICTURES], pics_n: 0 };
-    let mut o = Out { b: &mut all[PATH..], n: 0, full: false };
+    let mut o = Out { b: &mut all[PATH..], n: 0, full: false, by: 1000 };
     let p = &s.paper;
-    let pages = s.pages().min(MOST_OBJECTS as i32 / 3 - 100);
+    let pages = slides.as_ref().map_or_else(|| s.pages(), |x| x.0).min(MOST_OBJECTS as i32 / 3 - 100);
     let title = crate::quillstyle::title(s.t);
     // 1 the catalogue, 2 the pages, 3 what they use, 4 about it.
     obj.n = 4 + pages as usize;
     o.raw(b"%PDF-1.5\n%\xE2\xE3\xCF\xD3\n");
     let mut now = 0;
     let mut sheet = Sheet {
-        c: Out { b: &mut page, n: 0, full: false },
-        links: Out { b: &mut links, n: 0, full: false },
+        c: Out { b: &mut page, n: 0, full: false, by: 1000 },
+        links: Out { b: &mut links, n: 0, full: false, by: 1000 },
         tall: p.h,
         y0: 0,
     };
     let finish = |sheet: &mut Sheet, book: &mut Book, o: &mut Out, obj: &mut Objects, k: i32| {
-        sheet.y0 = 0;
+        (sheet.y0, sheet.tall) = (0, p.h);
         if !(p.first && k == 0) {
             quillpaper::headers(s, k, pages, title, &mut |f, t, x, y| sheet.say(book, s, f, t, x, y));
         }
@@ -470,14 +487,49 @@ pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
         o.full |= sheet.c.full;
         (sheet.c.n, sheet.links.n) = (0, 0);
     };
-    s.lay(&mut |r| {
-        while now < r.page && now + 1 < pages {
+    if let Some((_, f)) = slides {
+        while now < pages {
+            f(now, &mut |x, page, band| {
+                let q = &x.paper;
+                sheet.tall = p.h;
+                if let Some(((x, y, w, h), ink)) = band {
+                    sheet.fill(x, y, w, h, ink);
+                }
+                // The slide is laid out on a paper of its own size.
+                let by = (p.w as i64 * 100_000 / q.w as i64) as i32;
+                sheet.links.by = by / 100;
+                let _ = write!(
+                    sheet.c,
+                    "q {}.{:05} 0 0 {}.{:05} 0 0 cm\n",
+                    by / 100_000,
+                    by % 100_000,
+                    by / 100_000,
+                    by % 100_000
+                );
+                sheet.tall = q.h;
+                quillpaper::headers(x, page, pages, "", &mut |f, t, tx, y| sheet.say(&mut book, x, f, t, tx, y));
+                sheet.y0 = page * (q.h + GAP);
+                x.lay(&mut |r| {
+                    if r.page == page {
+                        sheet.row(&mut book, x, r);
+                    }
+                });
+                sheet.c.raw(b"Q\n");
+                sheet.links.by = 1000;
+            });
             finish(&mut sheet, &mut book, &mut o, obj, now);
             now += 1;
         }
-        sheet.y0 = now * (p.h + GAP);
-        sheet.row(&mut book, s, r);
-    });
+    } else {
+        s.lay(&mut |r| {
+            while now < r.page && now + 1 < pages {
+                finish(&mut sheet, &mut book, &mut o, obj, now);
+                now += 1;
+            }
+            sheet.y0 = now * (p.h + GAP);
+            sheet.row(&mut book, s, r);
+        });
+    }
     while now < pages {
         finish(&mut sheet, &mut book, &mut o, obj, now);
         now += 1;
@@ -529,7 +581,7 @@ pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
             uni
         );
         // Which letter each sign is, so the text can be found and copied.
-        let mut u = Out { b: &mut work, n: 0, full: false };
+        let mut u = Out { b: &mut work, n: 0, full: false, by: 1000 };
         u.raw(b"/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CMapName /Neo def /CMapType 2 def\n1 begincodespacerange <0000> <FFFF> endcodespacerange\n");
         let mut left = mine().count();
         let mut it = mine();

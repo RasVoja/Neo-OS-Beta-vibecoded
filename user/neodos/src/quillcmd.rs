@@ -109,7 +109,7 @@ fn change(shell: &Shell, file: &str, f: impl FnOnce(&mut Text) -> bool) -> bool 
 }
 
 /// The document laid out on paper, for `f`.
-fn laid<R>(shell: &Shell, file: &str, f: impl FnOnce(&Set) -> R) -> Option<R> {
+pub fn laid<R>(shell: &Shell, file: &str, f: impl FnOnce(&Set) -> R) -> Option<R> {
     let mut m = Moment::new(ROOM)?;
     let n = read(shell, file, &mut m)?;
     let t = core::str::from_utf8(&m[..n]).ok()?;
@@ -176,7 +176,10 @@ fn instead(shell: &Shell, name: Option<&str>, to: Option<&str>) -> bool {
 pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     let is = |a: &str, b: &str| first.eq_ignore_ascii_case(a) || first.eq_ignore_ascii_case(b);
     let mut w = Words(rest);
-    if is("fonts", "fontovi") {
+    if is("show", "slajdovi") || is("slides", "prezentacija") {
+        // Step 1690.
+        crate::quillshow::command(shell, rest);
+    } else if is("fonts", "fontovi") {
         match w.next() {
             Some(x) if one_of(x, &["instead", "umesto"]) => return instead(shell, w.next(), w.next()),
             Some(file) => return fonts_of(shell, file),

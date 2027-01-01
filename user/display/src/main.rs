@@ -2923,11 +2923,17 @@ fn screen_layout(y: i32, w: &Window) -> (Rect, i32, i32) {
 }
 
 fn draw_screen(s: &Screen, y: i32, w: &Window) {
-    s.rect(0, y, desk_w(), TITLE_H, pal().title);
-    s.rect(0, y + TITLE_H - 1, desk_w(), 1, pal().line);
-    s.text(10, y + 6, task_name(w), 1, pal().title_ink);
-    let hint = if pal().title != pal().window { pal().title_ink } else { pal().muted };
-    s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, hint);
+    if w.before.is_some() {
+        // Writing and slides (steps 1665 and 1690) want a quiet row.
+        s.rect(0, y, desk_w(), TITLE_H, 0x202024);
+        s.text(10, y + 6, task_name(w), 1, 0x9A9AA0);
+    } else {
+        s.rect(0, y, desk_w(), TITLE_H, pal().title);
+        s.rect(0, y + TITLE_H - 1, desk_w(), 1, pal().line);
+        s.text(10, y + 6, task_name(w), 1, pal().title_ink);
+        let hint = if pal().title != pal().window { pal().title_ink } else { pal().muted };
+        s.text(10 + 8 * 12, y + 6, "· povuci dole · pull down", 1, hint);
+    }
     screen_box(s, (desk_w() - 40, y + 14));
     depth_box(s, (desk_w() - 16, y + 14));
     s.rect(0, y + TITLE_H, desk_w(), desk_h() - y - TITLE_H, 0x000000);
@@ -11118,7 +11124,9 @@ impl Desk {
         self.unmake_screen();
         if on {
             if let Some(w) = self.windows[i].as_mut() {
-                w.before = Some((w.at, w.view));
+                // A program's own size, or it would stay as large as the
+                // screen after.
+                w.before = Some((w.at, w.view.or(w.content.map(|c| (c.w, c.h)))));
                 w.view = Some((desk_w().min(FULL.0), (desk_h() - TITLE_H).min(FULL.1)));
                 (w.widget, w.icon) = (false, false);
                 // What it draws is drawn again where its window is.

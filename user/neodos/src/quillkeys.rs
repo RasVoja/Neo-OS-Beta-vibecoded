@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 64] = [
+const ACTS: [Act; 65] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -99,6 +99,7 @@ const ACTS: [Act; 64] = [
     Act("phrase", "Fraze", "Phrases", b"\x1b{Y"),
     Act("synonyms", "Sinonimi reči", "Synonyms of the word", b"\x1b{S"),
     Act("writing", "Režim pisanja", "Writing mode", b"\x1bOZ"),
+    Act("slides", "Slajdovi", "Slides", b"\x1b{H"),
     Act("macro", "Makroi", "Macros", b"\x1b{M"),
     Act("commands", "Komandna linija", "The command line", b"\x1bOX"),
     Act("deleteleft", "Briši slovo levo", "Delete the letter before", b"\x08"),
@@ -245,7 +246,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 32] = [
+const COMMANDS: [Command; 33] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -281,8 +282,8 @@ const COMMANDS: [Command; 32] = [
         "font",
     ),
     (
-        ('0', "0 fontovi dokumenta", "koji su ovde, a koji je čime zamenjen"),
-        ('0', "0 fonts of the document", "which are here, and what stands in for the others"),
+        ('0', "0 fontovi ovde", "koji su ovde, a koji je čime zamenjen"),
+        ('0', "0 fonts used", "which are here, and what stands in for the others"),
         "fonts",
     ),
     (('p', "Pasus", "poravnanje, razmaci, uvlake"), ('g', "paraGraph", "alignment, spaces, indents"), "paragraph"),
@@ -304,6 +305,11 @@ const COMMANDS: [Command; 32] = [
         ('%', "% grafikon", "pita, trake, stubovi ili linija iz male tabele"),
         ('%', "% chart", "a pie, bars, columns or a line from a small table"),
         "chart",
+    ),
+    (
+        ('!', "! slajdovi", "svaki naslov je slajd, preko celog ekrana"),
+        ('!', "! slides", "every heading is a slide, over the whole screen"),
+        "slides",
     ),
     (
         ('2', "2 znak", "pa cifra: navodnici, crte, tri tačke"),

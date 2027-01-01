@@ -187,6 +187,7 @@ mod quillpaper;
 mod quillphrase;
 mod quillpics;
 mod quillsheet;
+mod quillshow;
 mod quillside;
 mod quillstrip;
 mod quillstyle;
