@@ -5116,6 +5116,7 @@ fn set_var(arg: &str) {
     ambient::apply_env(name, text);
     gramwin::apply_env(name, text);
     hifi::apply_env(name, text);
+    boxwin::apply_env(name, text);
     fonts::apply_env(name, text);
     // Steps 1468 and 1473: the desk's moments and clicks.
     soundfont::apply_env(name, text);

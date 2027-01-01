@@ -2351,6 +2351,10 @@ pub fn run(shell: &mut Shell, arg: &str) {
                             u.help = true;
                             continue;
                         }
+                        b'Q' => {
+                            boxwin::manual();
+                            continue;
+                        }
                         _ => continue,
                     };
                     go_to(e, w, to);

@@ -292,10 +292,10 @@ pub const PAGES: [Page; 37] = [
     },
     Page {
         keys: &["soundbox", "gramophone", "gramofon", "radio"],
-        name: ("Hi Fi Sound Box · Disk", "Hi Fi Sound Box · Disc"),
+        name: ("Hi Fi Sound Box", "Hi Fi Sound Box"),
         what: (
-            "CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.",
-            "The CD player on the desk: a spinning disc, the list of tracks, big buttons; it keeps where you stopped.",
+            "Muzika u jednom prozoru sa pet soba: slušaj, uredi, pravi, snimaj, zvuci sistema. Pamti gde si stao.",
+            "Music in one window with five rooms: listen, edit, make, record, the system's sounds. It keeps where you stopped.",
         ),
         based: (
             "Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).",
@@ -303,20 +303,20 @@ pub const PAGES: [Page; 37] = [
         ),
         first: [
             ("SOUNDBOX (i GRAMOFON) otvara prozor sa muzikom iz DH0:Music/: WAV, FLAC, MP3, OGG i Opus; SOUNDBOX <pesma> odmah pušta.", "SOUNDBOX (or GRAMOPHONE) opens the window with the music of DH0:Music/: WAV, FLAC, MP3, OGG and Opus; SOUNDBOX <song> plays it at once."),
-            ("Strelice biraju, Enter pušta, Razmak pauzira.", "The arrows choose, Enter plays, Space pauses."),
+            ("Strelice biraju, Enter pušta, Razmak pauzira, / traži, E otvara pesmu za sečenje.", "The arrows choose, Enter plays, Space pauses, / searches, E opens the song to be cut."),
             ("Esc pamti mesto; sledeći put Enter nastavlja.", "Esc keeps the place; next time Enter goes on."),
         ],
         keys_help: (
-            "Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, Q kvalitet, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
-            "Up, down, Enter, Space, N, P, S, left, right (5 s), the mouse; F1 help, F2 manual, O folder, V visualiser, Q quality, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
+            "Alt+1 do 5 sobe, Alt+Q reci mu, Alt+W prostor; strelice, Enter, Razmak, N, P, S, / traži, E uredi, miš; F1, F2 priručnik, V omot ili spektar, Q kvalitet, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.",
+            "Alt+1 to 5 rooms, Alt+Q tell it, Alt+W workspace; arrows, Enter, Space, N, P, S, / search, E edit, the mouse; F1, F2 manual, V cover or spectrum, Q quality, R radio; SOUNDBOX SKIN; MANUAL SOUNDBOX, LEARN SOUNDBOX.",
         ),
     },
     Page {
         keys: &["production", "produkcija"],
         name: ("Produkcija", "Production"),
         what: (
-            "Pravi muziku: četiri trake sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI.",
-            "Makes music: four tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI.",
+            "Pravi muziku: 4 do 16 traka sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI.",
+            "Makes music: 4 to 16 tracks of patterns, a song of up to 64 bars and a mixer; exports WAV, tracks and MIDI.",
         ),
         based: (
             "Neo kod (Rust), neo-studio.library; ugledano na FL Studio (1997), LMMS (2004) i Amiga trekere (1987).",

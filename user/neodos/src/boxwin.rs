@@ -574,8 +574,43 @@ fn event(e: Event) -> Option<Event> {
     }
 }
 
+/// F2 in Listen and Edit: the whole manual over the window.
+pub fn manual() {
+    let Some(f) = frame() else { return };
+    let (w, h) = size();
+    let t = tint();
+    let col = (t.room, 0xFFFFFF, t.accent, t.ink, t.muted);
+    let (top, esc) = (core::cell::Cell::new(0i64), core::cell::Cell::new(0u8));
+    let show = || {
+        let n = crate::manview::draw(&f.win.canvas, w, h, &gramwin::CHAPTER, top.get().max(0) as usize, col);
+        top.set(n as i64);
+        let _ = f.win.drawn();
+    };
+    show();
+    wait(f, &mut |e| {
+        match *e {
+            Event::Wheel(by) => top.set(top.get() - by * 3),
+            Event::Key(b' ') => top.set(top.get() + crate::manview::page(h) as i64),
+            Event::Key(0x1B) if esc.get() == 0 => return esc.replace(1) == 9,
+            Event::Key(b'[' | b'O') if esc.get() == 1 => {
+                esc.set(2);
+                return false;
+            }
+            Event::Key(b @ b'A'..=b'B') if esc.get() == 2 => {
+                esc.set(0);
+                top.set(top.get() + if b == b'A' { -1 } else { 1 });
+            }
+            Event::Key(_) | Event::Click { .. } => return true,
+            _ => return false,
+        }
+        show();
+        false
+    });
+    place(f);
+}
+
 /// The help button: F1 comes to the room from the desk as from the keys.
-fn help() {
+pub fn help() {
     let word = match room() {
         Room::Listen => "soundbox",
         Room::Edit => "wave",
@@ -950,6 +985,26 @@ fn act(cmd: &str) -> Option<Event> {
         place(f);
     }
     Some(Event::Look)
+}
+
+/// What Prefs knows: bits 0-1 the face (modern, retro, the look's), 2
+/// compact, 3 no start screen, 4-6 the workspace.
+static PREFS: core::sync::atomic::AtomicU64 = core::sync::atomic::AtomicU64::new(2 | 1 << 4);
+
+/// SETENV and the start: Prefs shows the choice.
+pub fn apply_env(name: &str, text: &str) {
+    let t = text.trim();
+    let is = |w: &str| t.eq_ignore_ascii_case(w);
+    let (at, mask, v) = match name {
+        "soundboxface" => (0, 3, if is("modern") { 0 } else { 2 - is("retro") as u64 }),
+        "soundboxdensity" => (2, 1, is("compact") as u64),
+        "soundboxstart" => (3, 1, is("off") as u64),
+        "soundboxspace" => (4, 7, SPACES.iter().position(|s| is(s.word)).unwrap_or(1) as u64),
+        _ => return,
+    };
+    let w = PREFS.load(Relaxed) & !(mask << at) | v << at;
+    PREFS.store(w, Relaxed);
+    neo_rt::tell_desk(neo_rt::MENU_PREFS, 28, w);
 }
 
 // ------------------------------------------------------------- Neo DOS

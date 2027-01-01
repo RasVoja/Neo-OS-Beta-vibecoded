@@ -37,7 +37,7 @@ const VIEWS: [(View, &str, &str); 7] = [
     (View::Songs, "Pesme", "Songs"),
     (View::Albums, "Albumi", "Albums"),
     (View::Artists, "Izvođači", "Artists"),
-    (View::Genres, "Žanrovi", "Kinds"),
+    (View::Genres, "Žanrovi", "Genres"),
     (View::Folders, "Fascikle", "Folders"),
     (View::Radio, "Radio", "Radio"),
 ];
@@ -934,6 +934,9 @@ pub fn run(shell: &mut Shell, arg: &str, first: Option<(Option<&str>, usize)>) {
                         1
                     };
                     match b {
+                        // F1, F2.
+                        b'P' => boxwin::help(),
+                        b'Q' => boxwin::manual(),
                         b'A' => u.go(-c),
                         b'B' => u.go(c),
                         b'C' | b'D' if c > 1 => u.go(if b == b'C' { 1 } else { -1 }),

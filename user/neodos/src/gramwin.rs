@@ -2188,8 +2188,16 @@ fn parent(at: &str) -> Txt {
 
 // --------------------------------------------------------------- manual, lesson
 
-const MANUAL: [Pair; 15] = [
-    ("Hi Fi Sound Box pušta muziku; režim Disk je CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "Hi Fi Sound Box plays music; Disc mode is the CD player on the desk: a spinning disc, the list of tracks, buttons."),
+const MANUAL: [Pair; 22] = [
+    // Steps 1739 to 1752: the window with five rooms.
+    ("Prozor ima pet soba, levo: Slušaj, Uredi, Pravi, Snimaj, Zvuci (Alt+1 do Alt+5). Dole je uvek isti red: pusti, pauza, prethodna, sledeća, mesto u pesmi, jačina. Gore su radni prostor (Alt+W: Lako, Podkast, Muzika…), polje Reci mu (Alt+Q: otkucaj tiše, šum, spoji…) i dugme za retro lice.", "The window has five rooms, on the left: Listen, Edit, Make, Record, Sounds (Alt+1 to Alt+5). Below is always the same row: play, pause, previous, next, the place in the song, the volume. Above are the workspace (Alt+W: Simple, Podcast, Music…), the field Tell it (Alt+Q: type quieter, noise, join…) and the button of the retro face."),
+    ("Slušaj: Početak ima recepte i ono što si skoro uređivao; Pesme, Albumi (omoti), Izvođači, Žanrovi, Fascikle i Radio prikazuju muziku sa svih diskova. / traži dok kucaš, bez brige o kvačicama i ćirilici (djordje nalazi Đorđe i Ђорђе). Desni klik na pesmu ima još; E ili prevlačenje na Uredi je otvara za sečenje.", "Listen: Start has the recipes and what you edited lately; Songs, Albums (covers), Artists, Genres, Folders and Radio show the music of every disk. / searches while you type, with no care for accents or Cyrillic (djordje finds Đorđe and Ђорђе). A right click on a song has more; E, or a drag onto Edit, opens it to be cut."),
+    ("Uredi: otvara ceo zvuk, i dva sata, WAV, FLAC, MP3, OGG ili Opus. Pritisni na talas i povuci da izabereš; Ctrl+X, Ctrl+C, Ctrl+V, Del; Ctrl+U poništava bez ograničenja, a Istorija vraća na bilo koji korak. Točkić približava, Shift i točkić pomera. Original se ne menja: Ctrl+S piše novi WAV, a Rezovi pamti samo spisak (.talas).", "Edit: opens a whole sound, two hours too, WAV, FLAC, MP3, OGG or Opus. Press on the wave and drag to choose; Ctrl+X, Ctrl+C, Ctrl+V, Del; Ctrl+U undoes without a limit, and History goes back to any step. The wheel comes closer, Shift and the wheel moves. The original is never changed: Ctrl+S writes a new WAV, and Keep cuts keeps only the list (.talas)."),
+    ("Efekti sa strane se čuju odmah: klikni Manje šuma trake, pomeri klizač, uporedi sa Bez njega, pa Primeni. Podkast i Radio dovode jačinu na -16 i -23 LUFS. Podloga stavlja muziku ispod glasa, koja se sama stišava kad glas govori. Podeli nađe pesme na kaseti po tišini, Posebno ih snima svaku u svoj fajl.", "The effects at the side are heard at once: click Less tape hiss, move the knob, compare with Without, then Apply. Podcast and Radio bring the loudness to -16 and -23 LUFS. Music bed puts music under the voice, which gives way by itself when the voice speaks. Split finds the songs of a cassette by the silence, Each alone saves each in its own file."),
+    ("Snimi opet (kartica Uredi): izaberi pogrešan deo; Neo pusti tri sekunde pre njega, pa snima sa mikrofona tačno preko tog dela. Poništi vraća staro.", "Punch in (the Edit tab): choose the bad piece; Neo plays the three seconds before it, then records from the microphone exactly over it. Undo brings the old one back."),
+    ("Svoj recept: tekst u DH0:Recipes/, po jedna komanda u redu (open DH0:Music/glas.wav, fx hiss 40, podcast, save); pojavi se na Početku. SOUNDBOX DO <reči> kaže kako se koja komanda zove.", "Your own recipe: a text in DH0:Recipes/, one command a line (open DH0:Music/voice.wav, fx hiss 40, podcast, save); it shows on Start. SOUNDBOX DO <words> says what each command is called."),
+    ("Ispod: SOUNDBOX ROOM EDIT, EDIT <fajl>, FIND <reč>, SCAN, START ON|OFF, WORKSPACE PODCAST, SIZE 1280 800, DENSITY COMPACT, FACE MODERN|RETRO|LOOK, ROOMS OFF (svaka soba svoj prozor, kao ranije); TALAS UREDI, PODLOGA i PUNCH vode u sobu Uredi. U Podešavanjima: Zvuk.", "Below: SOUNDBOX ROOM EDIT, EDIT <file>, FIND <word>, SCAN, START ON|OFF, WORKSPACE PODCAST, SIZE 1280 800, DENSITY COMPACT, FACE MODERN|RETRO|LOOK, ROOMS OFF (each room its own window, as before); TALAS EDIT, BED and PUNCH lead to the room Edit. In Settings: Sound."),
+    ("Retro lice (dugme gore ili SOUNDBOX FACE RETRO) i režim Disk: CD plejer na stolu: disk koji se vrti, spisak pesama, dugmad.", "The retro face (the button above or SOUNDBOX FACE RETRO) and Disc mode: the CD player on the desk: a spinning disc, the list of tracks, buttons."),
     ("Otvaranje: Neo meni › Programi › Hi Fi Sound Box, ili SOUNDBOX [<fascikla> ili <pesma>], ili dupli klik na pesmu. Bez fascikle uzima DH0:Music/ ili fasciklu gde si stao.", "Opening: Neo menu › Programs › Hi Fi Sound Box, or SOUNDBOX [<folder> or <song>], or a double click on a song. Without a folder it takes DH0:Music/ or the folder where you stopped."),
     ("Pesme su muzika iz fascikle, po imenu: WAV, FLAC, MP3, OGG (Vorbis) i Opus; ceo disk u jednom FLAC fajlu sa cue spiskom unutra pokazuje svoje pesme; levo je displej Hi-Fi linije (u izgledu Korenje gramofon sa pločom), desno spisak sa dužinama.", "The tracks are the folder's music, by name: WAV, FLAC, MP3, OGG (Vorbis) and Opus; a whole disc in one FLAC file with its cue sheet inside shows its tracks; on the left the Hi-Fi line's display (in the Roots look the turntable), on the right the list with lengths."),
     ("Druga fascikla: O ili dugme O fascikla… otvara birač: diskovi (DH0:, USB0:…), fascikle sa brojem pesama, Enter otvara, prvi red pušta.", "Another folder: O or the O folder… button opens the chooser: the disks (DH0:, USB0:…), folders with their number of tracks, Enter opens, the first row plays."),
@@ -2232,12 +2240,32 @@ pub(crate) const RADIO_LESSON: [Pair; 4] = [
     ),
 ];
 
+pub(crate) const EDIT_LESSON: [Pair; 4] = [
+    (
+        "1/4: SOUNDBOX START, pa recept Podkast: glas i muzika. Izaberi snimak glasa, pa muziku za podlogu.",
+        "1/4: SOUNDBOX START, then the recipe A podcast: voice and music. Choose the voice, then the music under it.",
+    ),
+    (
+        "2/4: Razmak pušta. Povuci mišem preko greške i pritisni Del; Ctrl+U vraća.",
+        "2/4: Space plays. Drag over a mistake and press Del; Ctrl+U brings it back.",
+    ),
+    (
+        "3/4: Sa desne strane klikni Manje šuma trake, slušaj, pomeri klizač, pa Primeni.",
+        "3/4: On the right click Less tape hiss, listen, move the knob, then Apply.",
+    ),
+    (
+        "4/4: Kartica Efekti, Podkast: jačina je kao u drugim emisijama. Ctrl+S čuva novi WAV.",
+        "4/4: The tab Effects, Podcast: the loudness is that of other shows. Ctrl+S saves a new WAV.",
+    ),
+];
+
 pub(crate) const CHAPTER: crate::manview::Chapter = crate::manview::Chapter {
     title: ("Hi Fi Sound Box · priručnik (F2)", "Hi Fi Sound Box · manual (F2)"),
     sections: &[
         (("Vodič za korisnika", "User guide"), &MANUAL),
         (("Lekcija: prvi disk", "Lesson: a first disc"), &LESSON),
         (("Lekcija: radio", "Lesson: the radio"), &RADIO_LESSON),
+        (("Lekcija: moja emisija", "Lesson: my own show"), &EDIT_LESSON),
     ],
 };
 
@@ -2257,7 +2285,7 @@ pub fn manual() {
 
 pub fn learn() {
     println!("{}", tr("Lekcija: prvi disk.", "Lesson: a first disc."));
-    for p in LESSON.iter().chain(&RADIO_LESSON) {
+    for p in LESSON.iter().chain(&RADIO_LESSON).chain(&EDIT_LESSON) {
         println!("  {}", tr(p.0, p.1).as_str());
     }
     println!(
