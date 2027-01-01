@@ -206,8 +206,8 @@ The owner (31 December 2026) asked how Hi Fi Sound Box can work better with the 
 | Sound quality | **done, first part (round 103)**; before: 16-bit mono, 24 kHz | 1530 full stereo at the file's rate | 1.0 | 1.5 pm |
 | FLAC, Ogg, Opus | **done, first part (round 103)** | 1531 | 1.0 | 2 pm |
 | AAC, ALAC, AIFF, WavPack, DSD | not yet (AAC patents to check) | 1532 | 1.1 | 1 pm |
-| Tags and covers | ID3 skipped | 1533 (with old Serbian encodings fixed), 1535 editor and lookup by sound | 1.0, 1.1 | 3 pm |
-| Library | one folder, up to 40 tracks | 1534 | 1.0 | 2 pm |
+| Tags and covers | **read since round 125** (title, artist, album, genre, year, cover); no editor yet | 1533 (with old Serbian encodings fixed), 1535 editor and lookup by sound | 1.0, 1.1 | 3 pm |
+| Library | **first part (round 125)**: music of all disks by song, album, artist, genre and folder, with search | 1534 | 1.0 | 2 pm |
 | Playlists and queue | none across folders | 1536 | 1.0 | 1 pm |
 | Pause and go on after a restart | one place in `ENVARC:gramplace` | 1537 whole queue, place per book and episode | 1.0 | 0.5 pm |
 | Import from USB, players, phones | folder on `USB0:` only | 1538 import and *stick for the car*, 1539 sync | 1.0, 1.1 | 2 pm |

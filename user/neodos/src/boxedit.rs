@@ -779,7 +779,10 @@ fn ruler(c: &Canvas, e: &Ed, (x, y, w, _): (i32, i32, i32, i32), t: &Tint) {
         [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10_000, 30_000, 60_000, 120_000, 300_000, 600_000, 1_800_000];
     let by = *ROUND.iter().find(|r| **r >= ms_dot).unwrap_or(&3_600_000);
     let mut at = e.ms(e.from) / by * by;
-    while e.zoom > 0 {
+    if e.zoom == 0 {
+        return;
+    }
+    loop {
         let px = to_x(e, at * e.rate() / 1000);
         if px >= w || at > e.ms(e.len()) {
             break;

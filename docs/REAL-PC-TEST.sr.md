@@ -630,6 +630,28 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gy. Hi Fi Sound Box sa modernim licem (1. januar 2027, runda 125)
+
+Oko 15 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Neo meni › Hi Fi Sound Box | jedan prozor, pet soba levo, recepti na Početku; dole pusti, vreme i jačina |
+| 2 | Uvećaj ga na ceo ekran, pa povuci ugao | sve prati veličinu, slova ostaju oštra |
+| 3 | *Pesme*: otkucaj deo imena bez š, č, ž | tvoja muzika sa svih diskova, nalazi dok kucaš |
+| 4 | Pusti pesmu, pa Alt+2 do Alt+5 | muzika ide dalje dok menjaš sobe |
+| 5 | Desni klik na pesmu › *Uredi*, ili je prevuci na *Uredi* | cela pesma kao talas, WAV za manje od sekunde |
+| 6 | Pritisni na talas i povuci, Del, pa Ctrl+U | deo nestane, pa se vrati |
+| 7 | Klikni efekat sa strane, pomeri klizač, *Bez njega* | promenu čuješ odmah, pa i zvuk bez nje |
+| 8 | Alt+Q, *podkast*, Enter; pa Ctrl+S | jačina je podešena; nov WAV, stari fajl ostaje |
+| 9 | Sa mikrofonom: *Snimaj*, par rečenica; pa *Uredi*, izaberi lošu reč, *Snimi opet* | tri sekunde starog zvuka, pa govoriš preko loše reči |
+| 10 | *Prikaz › Podloga*, izaberi pesmu, pusti | muzika se stiša dok glas govori |
+| 11 | *Pravi*: dva puta A, pa pusti primer | još dve trake, najviše 16 |
+| 12 | Dugme za retro lice gore, dva puta | prednja strana hi-fi linije, pa opet moderno lice |
+| 13 | Podešavanja › Zvuk | lice, radni prostor, gustina i početni ekran |
+
+Isto kao lista: 1) jedan prozor; 2) svaka veličina; 3) pretraga; 4) muzika u svakoj sobi; 5) cela pesma u Uredi; 6) sečenje i poništavanje; 7) efekti; 8) Alt+Q i čuvanje; 9) snimanje i popravka; 10) podloga; 11) 16 traka; 12) retro lice; 13) Podešavanja.
+
 ## 4gx. Pero pomaže da nađeš, probaš i pokažeš; fontovi za svaki izgled (1. januar 2027, runda 124)
 
 Oko 10 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

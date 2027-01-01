@@ -26,10 +26,11 @@ use core::sync::atomic::{AtomicI64, AtomicU64, Ordering};
 #[cfg(target_arch = "x86_64")]
 pub const CODE_BASE: u64 = USER_START;
 pub const STACK_TOP: u64 = USER_START + 0x1000_0000;
-/// 128 KiB (64 KiB until round 19): Neo DOS makes its Neo BASIC machine,
+/// 256 KiB (64 KiB until round 19, 128 KiB until round 125, when Neo DOS
+/// began to be built for size and its frames grew): Neo DOS makes its Neo BASIC machine,
 /// 57 KB, on the stack the first time BASIC runs (it is no longer data in
 /// BOOT:, Zen check), and a deep command then still has room.
-const STACK_PAGES: u64 = 32;
+const STACK_PAGES: u64 = 64;
 /// Device memory is mapped here, 1 GiB above the code, in a 1 GiB window.
 const DEVICE_BASE: u64 = USER_START + 0x4000_0000;
 const DEVICE_END: u64 = DEVICE_BASE + 0x4000_0000;

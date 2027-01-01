@@ -1,5 +1,10 @@
 # What is new in this release (step 765): one line each, Serbian|English, newest first.
 # Kept by hand with each round; WHATSNEW (SR NOVO) and Help > About > What is new show it.
+Hi Fi Sound Box u jednom prozoru sa pet soba, svake veličine: Slušaj, Uredi, Pravi, Snimaj, Zvuci; muzika ide dalje dok menjaš sobe (SOUNDBOX ROOM)|Hi Fi Sound Box in one window with five rooms, any size: Listen, Edit, Make, Record, Sounds; music goes on while you change rooms (SOUNDBOX ROOM)
+Sva muzika sa diskova po pesmama, albumima i izvođačima; djordje nalazi i Đorđe i Ђорђе (SOUNDBOX FIND)|All the music on your disks by song, album and artist; djordje finds Đorđe and Ђорђе too (SOUNDBOX FIND)
+Seci zvuk mišem, i dva sata dug; efekte čuješ odmah, poništavanje nema kraja, a original ostaje (SOUNDBOX EDIT)|Cut a sound with the mouse, two hours long too; effects are heard at once, undo has no end, the original stays (SOUNDBOX EDIT)
+Recepti za zvuk: očisti glas, podeli kasetu na pesme, zvono, podkast; muzika se stišava ispod glasa (SOUNDBOX START)|Recipes for sound: clean a voice, cut a cassette into songs, a ringtone, a podcast; music goes quieter under the voice (SOUNDBOX START)
+Snimi opet samo pogrešan deo, a u Pravi sada ima do 16 traka (TALAS PUNCH)|Record only the bad piece again, and Make now has up to 16 tracks (TALAS PUNCH)
 Svaki izgled ima svoje fontove, a ti biraš za sistem, ikone, dokumente i Neo DOS (Programi › Fontovi, FONTS SET)|Each look has its own fonts, and you choose for the system, the icons, documents and Neo DOS (Programs › Fonts, FONTS SET)
 Imena ispod ikona čitljiva na svakoj slici: oreol, do tri reda, a dugo ime se skrati u sredini (ICONS LABEL)|Names under icons readable on any picture: a halo, up to three lines, a long name is cut in the middle (ICONS LABEL)
 Reci Peru: Alt+Q, pa margine, font 14 ili zum 150, i komanda je tu (QUILL DO)|Tell Quill: Alt+Q, then margins, font 14 or zoom 150, and the command is there (QUILL DO)

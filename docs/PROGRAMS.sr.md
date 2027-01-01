@@ -19,8 +19,8 @@ Pisano uputstvo za Neo radni sto i osnovne programe (korak 734). Svaka strana ov
 | 11 | Pero | Program za pisanje: tekst, Markdown i HTML, izvoz u PDF, EPUB i HTML. |
 | 12 | Soba 2.5D | Fascikla kao soba: fajlovi su predmeti na podu (sveska, ram, ploča, rolna filma, kutija). |
 | 13 | NeoFilm | Mala montažna soba: klipovi u nizu, rez, naslov i muzika, izvoz za Shotcut. |
-| 14 | Hi Fi Sound Box · Disk | CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao. |
-| 15 | Produkcija | Pravi muziku: četiri trake sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI. |
+| 14 | Hi Fi Sound Box | Muzika u jednom prozoru sa pet soba: slušaj, uredi, pravi, snimaj, zvuci sistema. Pamti gde si stao. |
+| 15 | Produkcija | Pravi muziku: 4 do 16 traka sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI. |
 | 16 | Kofer (SUITCASE) | Navike sa starog računara u Neo-u: miš, tasteri, sat, slika na stolu, prikačeni programi, obeleživači. |
 | 17 | Bluetooth (BLUETOOTH) | Bežični miševi, tastature, slušalice i telefoni: uparivanje sa brojem, zvuk, fajlovi u oba smera uz pitanje. |
 | 18 | Formati dokumenata (FILTERS) | Šta Pero čita i piše: Word, ODT, RTF i stari dokumenti (QL Quill, WordStar, Amiga); svaki se može isključiti. |
@@ -226,23 +226,23 @@ Prve tri stvari:
 2. Enter stavlja klip na traku; Tab vodi na traku, S seče.
 3. Ctrl+E piše .mlt za Shotcut; Esc čuva i zatvara.
 
-## 14. Hi Fi Sound Box · Disk
+## 14. Hi Fi Sound Box
 
-CD plejer na stolu: disk koji se vrti, spisak pesama, velika dugmad; pamti gde si stao.
+Muzika u jednom prozoru sa pet soba: slušaj, uredi, pravi, snimaj, zvuci sistema. Pamti gde si stao.
 
 - **Zasnovano na:** Neo kod (Rust), neo-wave.library; ugledano na 3DO CD Player (1993), CDTV (1991) i CD32 (1993).
-- **Tasteri:** Gore, dole, Enter, Razmak, N, P, S, levo, desno (5 s), miš; F1 pomoć, F2 priručnik, O fascikla, V vizuelizator, Q kvalitet, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.
+- **Tasteri:** Alt+1 do 5 sobe, Alt+Q reci mu, Alt+W prostor; strelice, Enter, Razmak, N, P, S, / traži, E uredi, miš; F1, F2 priručnik, V omot ili spektar, Q kvalitet, R radio; SOUNDBOX SKIN; PRIRUCNIK SOUNDBOX, UCI SOUNDBOX.
 - **Nalazi se sa:** F1, `HELP SOUNDBOX`
 
 Prve tri stvari:
 
 1. SOUNDBOX (i GRAMOFON) otvara prozor sa muzikom iz DH0:Music/: WAV, FLAC, MP3, OGG i Opus; SOUNDBOX <pesma> odmah pušta.
-2. Strelice biraju, Enter pušta, Razmak pauzira.
+2. Strelice biraju, Enter pušta, Razmak pauzira, / traži, E otvara pesmu za sečenje.
 3. Esc pamti mesto; sledeći put Enter nastavlja.
 
 ## 15. Produkcija
 
-Pravi muziku: četiri trake sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI.
+Pravi muziku: 4 do 16 traka sa paternima, pesma do 64 takta i mikser; izvozi WAV, trake i MIDI.
 
 - **Zasnovano na:** Neo kod (Rust), neo-studio.library; ugledano na FL Studio (1997), LMMS (2004) i Amiga trekere (1987).
 - **Tasteri:** 1 2 3, Razmak, Tab, strelice, Enter, , . + -, N B D X, I T M K L G, V, Q W, U, O S E, miš; F1 pomoć, F2 priručnik; PRODUKCIJA NEW, SET, EXPORT, IMPORT; UCI PRODUKCIJA.

@@ -1580,6 +1580,52 @@ sys.exit(0 if "x" * 8 in loud else 1)
 PY
 rm -f "$wav"
 mv "$kept" "$rwdisk"
+
+# Hi Fi Sound Box with a modern face 1739 to 1752 (round 125): words of both
+# languages find the command, Make takes more tracks, and the room Edit opens a
+# WAV, runs an own recipe (backwards, then saved beside the old file) and
+# leaves the old file as it was.
+kept=$(mktemp)
+cp "$rwdisk" "$kept"
+fresh_disk
+add=$(mktemp -d)
+mkdir -p "$add/Music" "$add/Recipes"
+python3 - "$add" <<'PY'
+import struct, sys
+# Quiet at the beginning, loud at the end: backwards it is the other way.
+s = [(300 if k < 24000 else 12000) * (1 if k // 40 % 2 else -1) for k in range(48000)]
+b = struct.pack("<48000h", *s)
+h = b"RIFF" + struct.pack("<I", 36 + len(b)) + b"WAVEfmt " + struct.pack("<IHHIIHH", 16, 1, 1, 24000, 48000, 2, 16) + b"data" + struct.pack("<I", len(b))
+open(sys.argv[1] + "/Music/glas.wav", "wb").write(h + b)
+open(sys.argv[1] + "/Recipes/naopako.txt", "w").write("open DH0:Music/glas.wav\nreverse\nsave\n")
+PY
+(cd "$add" && tar --format=ustar -cf "$rwdisk" Music Recipes)
+truncate -s 32M "$rwdisk"
+sock=$(mktemp -u)
+extra="-monitor unix:$sock,server,nowait"
+python3 scripts/sendkeys.py "$sock" 4 "soundbox do podkast\\rsoundbox do hiss\\rsoundbox workspace\\rproduction new mnogo\\rproduction set mnogo tracks 12\\rproduction show mnogo\\r{sleep 1}soundbox edit recipe file DH0:Recipes/naopako.txt\\r{sleep 5}{sendkey ret}{sleep 4}{sendkey esc}{sleep 1}soundbox find glas\\r{sleep 2}endcli\\r" &
+boot "neo.shell"
+extra=""
+[ "$status" -eq 33 ] || fail "SOUNDBOX 1739: exit status $status, expected 33"
+expect "SOUNDBOX edit podcast"
+expect "SOUNDBOX edit fx hiss"
+expect "^\* all "
+expect "^Saved: DH0:Music/glas-2.wav"
+expect "^Found: 2"
+tar -xf "$rwdisk" -C "$add" Music
+python3 - "$add/Music" <<'PY' || fail "SOUNDBOX 1743: the sound is not backwards, or the old file changed"
+import struct, sys
+def loud(name):
+    d = open(sys.argv[1] + "/" + name, "rb").read()
+    s = struct.unpack("<%dh" % ((len(d) - 44) // 2), d[44:])
+    h = len(s) // 2
+    return len(s), max(map(abs, s[: h - 2000])), max(map(abs, s[h + 2000 :]))
+a, b = loud("glas.wav"), loud("glas-2.wav")
+print("soundbox edit:", a, b)
+assert a == (48000, 300, 12000) and b[0] in (48000, 96000) and b[1] > 9000 and b[2] < 900
+PY
+rm -rf "$add"
+mv "$kept" "$rwdisk"
 diskfile=$olddiskfile
 diskopt=$olddiskopt
 # ICON SETS 1437 (round 83): every look has its own set; ICONS SET picks
