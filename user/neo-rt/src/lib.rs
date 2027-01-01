@@ -705,6 +705,10 @@ pub const HOLD_ENDED: u64 = 1 << 32;
 /// and the keys (`a0` 1) or lets them go (0). The desk's own keys (Win and
 /// its shortcuts) and a new focus end it too.
 pub const WINDOW_HOLD: u64 = 57;
+/// To the display: the sender's window takes the whole screen (`a0` 1), at
+/// its real size and with the title's row only, or is as it was (0). It
+/// hears the new size as `EVENT_RESIZE` (step 1665).
+pub const WINDOW_FULL: u64 = 59;
 /// To the display: the next click anywhere gives its colour to the
 /// window of the sender instead of clicking.
 pub const WINDOW_PICK: u64 = 56;

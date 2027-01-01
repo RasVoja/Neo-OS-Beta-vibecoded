@@ -33,6 +33,7 @@ use crate::quillpaper::Set;
 use crate::quillphrase::{self, Got, Picker};
 use crate::quillpics::Moment;
 use crate::quillstyle::{self, Hold};
+use crate::quillwrite;
 use crate::{tr, Shell};
 use core::sync::atomic::{AtomicBool, AtomicU32, Ordering::Relaxed};
 use neo_gfx::ctxmenu::{Colors, Entry};
@@ -46,7 +47,7 @@ pub const LH: i32 = 16;
 /// after that (step 1601).
 static SIZE: AtomicU32 = AtomicU32::new(LEAST);
 const LEAST: u32 = 640 << 16 | 400;
-const LARGEST: (i32, i32) = (1920, 1040);
+const LARGEST: (i32, i32) = (1920, 1056);
 pub fn w() -> i32 {
     (SIZE.load(Relaxed) >> 16) as i32
 }
@@ -479,6 +480,54 @@ fn phrase_typed(doc: &mut Doc, page: &mut Page, shell: &Shell, c: char) -> bool 
     doc.at = (doc.at + long).min(doc.n);
     doc.step();
     true
+}
+
+/// Step 1665: the writing mode, and how the window was before it.
+struct Writing {
+    before: Option<(bool, bool, crate::quillpaper::Zoom)>,
+    /// Focus was off, so it goes off again.
+    focus: bool,
+    /// Words of today before this document, and its words then.
+    today: u32,
+    start: u32,
+}
+
+impl Writing {
+    fn words(&self, now: u32) -> u32 {
+        self.today + now.saturating_sub(self.start)
+    }
+
+    fn begin(&mut self, win: &Window, page: &mut Page, now: u32) {
+        self.before = Some((page.on, page.sheets, page.place.zoom));
+        (page.on, page.sheets) = (true, true);
+        page.place.zoom = match w().max(1000) {
+            1700.. => crate::quillpaper::Zoom::Percent(150),
+            1300.. => crate::quillpaper::Zoom::Percent(125),
+            _ => crate::quillpaper::Zoom::Percent(100),
+        };
+        page.codes.focus = false;
+        page.moved();
+        (self.today, self.start) = (quillwrite::before(), now);
+        quillwrite::set(true);
+        self.focus = !crate::modes::focus_on();
+        if self.focus {
+            crate::setenv("focus work");
+        }
+        let _ = win.full(true);
+    }
+
+    /// The window is as it was; what Focus held back is shown.
+    fn end(&mut self, win: &Window, page: &mut Page, now: u32) {
+        let Some((on, sheets, zoom)) = self.before.take() else { return };
+        (page.on, page.sheets, page.place.zoom) = (on, sheets, zoom);
+        page.moved();
+        quillwrite::keep_today(self.words(now));
+        quillwrite::set(false);
+        if core::mem::take(&mut self.focus) {
+            crate::modes::focus("off");
+        }
+        let _ = win.full(false);
+    }
 }
 
 /// Step 1412: whether the word at the cursor has the red dots (F7 can fix it).
@@ -1514,6 +1563,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     // Whether the document came with fonts and colours (step 1600): a note
     // that gets them here is saved as ODT, and that is said once.
     let came = !lower_md || office.is_some() || crate::quillcmd::formatted(doc.text());
+    // Step 1665: the writing mode, now or when F11 asks for it.
+    let mut quiet = Writing { before: None, focus: false, today: 0, start: 0 };
+    if quillwrite::begins() {
+        ctx.feed(b"\x1bOZ");
+    }
     let mut again = keys.asks;
     'run: loop {
         let mut redraw = core::mem::take(&mut again);
@@ -1945,6 +1999,19 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             continue;
                         }
                         (3, b'X') => keys.menu = Some(0),
+                        (3, b'Z') => {
+                            let now = big.tally(doc.text())[0];
+                            if quiet.before.is_some() {
+                                quiet.end(win, &mut page, now);
+                            } else if styled && fonts {
+                                quiet.begin(win, &mut page, now);
+                            } else {
+                                note = tr_static(
+                                    "Režim pisanja je za dokumente sa stranom (.md, .odt, .docx).",
+                                    "The writing mode is for documents with a page (.md, .odt, .docx).",
+                                );
+                            }
+                        }
                         (7, b'X') => fixer.window = Some(0),
                         (7, b'Y') => picker = Some(Picker::phrases(shell, range(anchor, doc.at).is_some())),
                         (7, b'S') => {
@@ -2363,6 +2430,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                                 false
                             };
                             anchor = None;
+                            quillwrite::key(matches!(c, b'\r' | b'\n'));
                             // The letter that is whole now (step 1663).
                             let mut whole = (c.is_ascii_graphic() || c == b' ').then_some(c as char);
                             if page.on && matches!(c, b'\r' | b'\n') && !phrase_typed(&mut doc, &mut page, shell, '\n')
@@ -2421,7 +2489,14 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     esc = 0;
                 }
                 Event::Click { x, y, .. } if exporting => ctx.feed(export_hit(x, y)),
-                Event::Click { x, y, .. } if y < TB => {
+                Event::Click { x, y, buttons } if quillwrite::on() && buttons & 1 != 0 && y >= h() - LH - 6 => {
+                    // Step 1665: the quiet row.
+                    if quillwrite::click(x, quiet.words(big.tally(doc.text())[0])) {
+                        ctx.feed(b"\x1bOZ");
+                    }
+                    redraw = true;
+                }
+                Event::Click { x, y, .. } if y < TB && !quillwrite::on() => {
                     // A button on the strip types its keys (round 56).
                     if let Some(k) = button_hit(x) {
                         ctx.feed(BUTTONS[k].2);
@@ -2429,7 +2504,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                     help = false;
                     redraw = true;
                 }
-                Event::Click { x, y, buttons } if styled && y < y0() - 4 => {
+                Event::Click { x, y, buttons } if styled && y < y0() - 4 && !quillwrite::on() => {
                     // The style strip (step 1433). The right button says
                     // what a button of the page view is.
                     if buttons & 2 != 0 && page.paged() {
@@ -2659,7 +2734,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             redraw = true;
         }
         if esc == 1 {
-            if finding {
+            if !finding && quiet.before.is_some() {
+                // Step 1665: out of the writing mode, not of the document.
+                quiet.end(win, &mut page, big.tally(doc.text())[0]);
+                esc = 0;
+                redraw = true;
+            } else if finding {
                 // Esc leaves the find line, not the window.
                 finding = false;
                 esc = 0;
@@ -2691,6 +2771,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 repl: if finding && (in_repl || repl_n > 0) { Some((r, in_repl)) } else { None },
                 note: shown_note,
             };
+            if quiet.before.is_some() && !page.paged() {
+                // F5 asked for another view.
+                let (on, sheets) = (page.on, page.sheets);
+                quiet.end(win, &mut page, big.tally(doc.text())[0]);
+                (page.on, page.sheets) = (on, sheets);
+            }
             draw_all(
                 shell,
                 win,
@@ -2702,6 +2788,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                 &view,
                 (big.tally(doc.text())[0] as usize, marked(&doc, view.sel)),
             );
+            if quillwrite::on() {
+                let mut t = neo_rt::lang::Txt::new();
+                if let Some(f) = view.find {
+                    [tr_static("Nađi: ", "Find: "), f].iter().for_each(|s| t.push(s));
+                    if let Some((r, _)) = view.repl {
+                        [tr_static("   zameni sa: ", "   replace with: "), r].iter().for_each(|s| t.push(s));
+                    }
+                } else {
+                    t.push(view.note);
+                }
+                quillwrite::row(&win.canvas, quiet.words(big.tally(doc.text())[0]), t.as_str());
+            }
             page.draw_ask(&win.canvas);
             if help {
                 draw_help(&win.canvas);
@@ -2747,6 +2845,7 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         neo_rt::sleep(1);
     }
+    quiet.end(win, &mut page, big.tally(doc.text())[0]);
     if doc.changed && !came && next.is_none() && crate::quillcmd::formatted(doc.text()) {
         // Closing: the ODT beside the note, the note as it was.
         if save_odt(shell, file, &doc).is_some() {
@@ -2830,6 +2929,12 @@ fn draw_all(
 ) {
     let c = &win.canvas;
     let env = Env { shell, folder };
+    if quillwrite::on() {
+        // Step 1665: the page alone; the quiet row comes after it.
+        page.codes.fit(false);
+        page.draw(c, doc, view.sel, env);
+        return;
+    }
     if page.on {
         page.codes.fit(true);
         page.draw(c, doc, view.sel, env);

@@ -130,6 +130,29 @@ impl Canvas {
         }
     }
 
+    /// Changes every pixel of a rectangle (inside the clip) by `f`; the
+    /// same colour many times in a row is worked out once (step 1665).
+    pub fn each(&self, (x, y, w, h): Rect, f: impl Fn(u32) -> u32) {
+        let (x0, y0, x1, y1) = self.clip.get();
+        let (xa, xb) = (x.max(x0), (x + w).min(x1));
+        if xb <= xa {
+            return;
+        }
+        let mut last = (0xFFFFFF, f(0xFFFFFF));
+        for yy in y.max(y0)..(y + h).min(y1) {
+            // Inside the clip, which is inside the canvas.
+            let row = unsafe {
+                core::slice::from_raw_parts_mut(self.px.add((yy * self.w + xa) as usize), (xb - xa) as usize)
+            };
+            for p in row {
+                if *p != last.0 {
+                    last = (*p, f(*p));
+                }
+                *p = last.1;
+            }
+        }
+    }
+
     /// Copies a picture of `sw` x `sh` pixels (rows `stride` pixels apart)
     /// with its top left corner at `(x, y)`, inside the clip, a row at a
     /// time. The compositor uses it for a window's own picture (step 127).
@@ -650,6 +673,12 @@ impl Window {
     /// while it is in focus), or gives the pointer back (step 1632).
     pub fn hold(&self, on: bool) -> Result<(), Error> {
         neo_rt::send(self.display.get(), neo_rt::WINDOW_HOLD | self.second, on as u64, 0)
+    }
+
+    /// The window takes the whole screen, or is a window again (step 1665);
+    /// `Event::Resize` says how large it is now.
+    pub fn full(&self, on: bool) -> Result<(), Error> {
+        neo_rt::send(self.display.get(), neo_rt::WINDOW_FULL | self.second, on as u64, 0)
     }
 
     /// The next click anywhere on the desk gives its colour

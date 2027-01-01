@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 57] = [
+const ACTS: [Act; 58] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -93,6 +93,7 @@ const ACTS: [Act; 57] = [
     Act("quickfix", "Brzi ispravljač", "Quick correct", b"\x1b{X"),
     Act("phrase", "Fraze", "Phrases", b"\x1b{Y"),
     Act("synonyms", "Sinonimi reči", "Synonyms of the word", b"\x1b{S"),
+    Act("writing", "Režim pisanja", "Writing mode", b"\x1bOZ"),
     Act("commands", "Komandna linija", "The command line", b"\x1bOX"),
     Act("deleteleft", "Briši slovo levo", "Delete the letter before", b"\x08"),
     Act("deleteright", "Briši slovo desno", "Delete the letter after", b"\x1b[3~"),
@@ -120,7 +121,7 @@ const SETS: [(&str, &str, Map); 4] =
     [("neo", "Neo", &NEO), ("word", "Word", &WORD), ("wp", "WordPerfect", &WP), ("ql", "QL Quill", &QL)];
 
 /// What Quill's window does by itself; here to be shown.
-const NEO: [(u8, u8, &str); 25] = [
+const NEO: [(u8, u8, &str); 26] = [
     (CTRL, b's', "save"),
     (0, F + 3, "open"),
     (0, F + 4, "saveas"),
@@ -144,6 +145,7 @@ const NEO: [(u8, u8, &str); 25] = [
     (ALT, F + 3, "codes"),
     (0, F + 7, "fix"),
     (0, F + 9, "commands"),
+    (0, F + 11, "writing"),
     (0, BACK, "deleteleft"),
     (0, F + 2, "manual"),
 ];
@@ -213,7 +215,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 27] = [
+const COMMANDS: [Command; 28] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -283,6 +285,11 @@ const COMMANDS: [Command; 27] = [
         ('6', "6 sinonimi", "druge engleske reči za reč kod kursora"),
         ('6', "6 synonyms", "other words for the one at the cursor"),
         "synonyms",
+    ),
+    (
+        ('7', "7 pisanje", "strana preko celog ekrana, red u sredini (F11)"),
+        ('7', "7 writing", "the page on the whole screen, the line in the middle (F11)"),
+        "writing",
     ),
     (('?', "? pomoć", "tasteri u prozoru"), ('?', "? help", "the keys, in the window"), "help"),
 ];

@@ -186,6 +186,7 @@ mod quillstrip;
 mod quillstyle;
 mod quilltemplates;
 mod quillwin;
+mod quillwrite;
 mod radio;
 mod redirect;
 mod rescue;

@@ -634,6 +634,14 @@ pub fn command(shell: &mut Shell, arg: &str) {
     // Step 1232: write without saving.
     let rest = arg.trim_start().split_once(char::is_whitespace).map_or("", |x| x.1);
     if is("write", "pisi") || first.eq_ignore_ascii_case("piši") {
+        // Step 1665: the writing mode.
+        let (word, more) = rest.trim().split_once(' ').unwrap_or((rest.trim(), ""));
+        if word.eq_ignore_ascii_case("mode") || word.eq_ignore_ascii_case("rezim") || matches!(rest.trim(), "0" | "1") {
+            if let Some(file) = crate::quillwrite::dos(if more.is_empty() && word.len() == 1 { word } else { more }) {
+                crate::quillwin::open(shell, file, None);
+            }
+            return;
+        }
         crate::quillnow::write(shell, rest);
         return;
     }

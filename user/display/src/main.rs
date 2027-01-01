@@ -2204,6 +2204,9 @@ const TITLE_H: i32 = 28;
 const MAX_WINDOWS: usize = 4;
 /// The largest window a program may open.
 const MAX_CONTENT: (i32, i32) = (640, 400);
+/// The largest inside `WINDOW_FULL` gives; on a larger screen it is shown
+/// twice as large when it fits, else in the middle.
+const FULL: (i32, i32) = (1920, 1056);
 
 /// A program's window: its pixels live in memory it shares with us.
 #[derive(Clone, Copy)]
@@ -2250,6 +2253,9 @@ struct Window {
     /// Where it was and how large before a double click on the title bar
     /// maximized it; a second double click puts it back.
     restore: Option<((i32, i32), Option<(i32, i32)>)>,
+    /// The same, before the program asked for the whole screen
+    /// (`WINDOW_FULL`, step 1665).
+    before: Option<((i32, i32), Option<(i32, i32)>)>,
     /// Its widget face (step 147, the first slice of step 325): the window
     /// shown small, half size, as a pločica on the desk, with its name on
     /// a thin strip and no gadgets; the program keeps drawing. A double
@@ -5966,6 +5972,43 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             83,
             &["quill fix off", "quill fix on"],
         ),
+        // Step 1665.
+        Ctl::Drop(
+            ("Pero: režim pisanja (F11)", "Quill: writing mode (F11)"),
+            &[("Kad ga pozovem", "When I ask for it"), ("Pero se otvara u njemu", "Quill opens in it")],
+            84,
+            &["quill write mode off", "quill write mode on"],
+        ),
+        Ctl::Drop(
+            ("Režim pisanja: zvuk", "Writing mode: sound"),
+            &[("Bez zvuka", "No sound"), ("Pisaća mašina", "Typewriter")],
+            85,
+            &["quill write mode sound off", "quill write mode sound on"],
+        ),
+        Ctl::Drop(
+            ("Režim pisanja: papir", "Writing mode: paper"),
+            &[("Bela", "White"), ("Krem", "Cream"), ("Noć", "Night")],
+            86,
+            &["quill write mode paper white", "quill write mode paper cream", "quill write mode paper night"],
+        ),
+        Ctl::Drop(
+            ("Režim pisanja: ostalo bledi", "Writing mode: the rest fades"),
+            &[("Blago", "Lightly"), ("Jako", "Strongly"), ("Ne", "No")],
+            87,
+            &["quill write mode fade light", "quill write mode fade strong", "quill write mode fade off"],
+        ),
+        Ctl::Drop(
+            ("Režim pisanja: cilj reči za danas", "Writing mode: words for today"),
+            &[("Bez cilja", "No goal"), ("250", "250"), ("500", "500"), ("1000", "1000"), ("2000", "2000")],
+            88,
+            &[
+                "quill write mode goal 0",
+                "quill write mode goal 250",
+                "quill write mode goal 500",
+                "quill write mode goal 1000",
+                "quill write mode goal 2000",
+            ],
+        ),
     ],
     &[
         Ctl::Open(("Ekran i grafička kartica", "Screen and card"), "gfx"),
@@ -6375,6 +6418,9 @@ fn prefs_now(id: u8) -> Option<u64> {
         }),
         35 => Some(BUTTON_SET.load(Ordering::Relaxed)),
         34 => Some(QUILL.load(Ordering::Relaxed) & 15),
+        84 | 85 => Some(QUILL.load(Ordering::Relaxed) >> (id - 60) & 1),
+        86 | 87 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 86) * 2 + 26) & 3),
+        88 => Some(QUILL.load(Ordering::Relaxed) >> 30 & 7),
         83 => Some(QUILL.load(Ordering::Relaxed) >> 20 & 1),
         82 => Some(QUILL.load(Ordering::Relaxed) >> 16 & 3),
         81 => Some(QUILL.load(Ordering::Relaxed) >> 12 & 1),
@@ -10943,9 +10989,42 @@ impl Desk {
         Some(full_at())
     }
 
+    /// `WINDOW_FULL` (step 1665): window `i` as large as the screen under
+    /// the title's row, at its real size; or a window again.
+    fn full_screen(&mut self, i: usize, on: bool) -> Option<Rect> {
+        let w = self.windows[i]?;
+        let is = w.before.is_some() && self.screen.is_some_and(|sc| sc.seq == w.seq);
+        if is == on || w.content.is_none() {
+            return None;
+        }
+        // Another program's screen is a window again first.
+        self.unmake_screen();
+        if on {
+            if let Some(w) = self.windows[i].as_mut() {
+                w.before = Some((w.at, w.view));
+                w.view = Some((desk_w().min(FULL.0), (desk_h() - TITLE_H).min(FULL.1)));
+                (w.widget, w.icon) = (false, false);
+                // What it draws is drawn again where its window is.
+                w.at = (0, 0);
+            }
+            self.sized(i);
+            return self.make_screen(i);
+        }
+        Some(full_at())
+    }
+
     /// The screen becomes a window again, where it was.
     fn unmake_screen(&mut self) -> Rect {
-        self.screen = None;
+        let seq = self.screen.take().map(|sc| sc.seq);
+        // A program that asked for the whole screen is as it was (step 1665).
+        if let Some(i) = seq.and_then(|s| self.index_of(s)) {
+            if let Some((at, view)) = self.windows[i].as_mut().and_then(|w| w.before.take()) {
+                if let Some(w) = self.windows[i].as_mut() {
+                    (w.at, w.view) = (at, view);
+                }
+                self.sized(i);
+            }
+        }
         full_at()
     }
 
@@ -12159,6 +12238,7 @@ impl Desk {
                     stale: true,
                     view: None,
                     restore: None,
+                    before: None,
                     widget: false,
                     icon: false,
                     frozen: false,
@@ -12249,6 +12329,7 @@ impl Desk {
             stale: true,
             view: None,
             restore: None,
+            before: None,
             widget: false,
             icon: false,
             frozen: false,
@@ -12347,6 +12428,7 @@ fn neo_main() -> i64 {
         stale: true,
         view: None,
         restore: None,
+        before: None,
         widget: false,
         icon: false,
         frozen: false,
@@ -14777,6 +14859,12 @@ fn neo_main() -> i64 {
                             pointer = None;
                             held = true;
                         }
+                    }
+                }
+                neo_rt::WINDOW_FULL => {
+                    let of = |w: &Option<Window>| w.is_some_and(|w| w.content.is_some_and(|c| c.owner == m.sender));
+                    if let Some(r) = desk.windows.iter().position(of).and_then(|i| desk.full_screen(i, m.a0 != 0)) {
+                        add(r);
                     }
                 }
                 neo_rt::WINDOW_CLOSE => {

@@ -512,6 +512,32 @@ pub fn haptic() {
     out(neo_sound::render_click(0, clip()));
 }
 
+/// A key of the typewriter in Quill's writing mode (step 1665), in the
+/// voice of the look's font: a tap, or the bell at the end of a row.
+pub fn typewriter(line: bool) {
+    if !sound_on() {
+        return;
+    }
+    let font = match chosen() {
+        Some(Which::Made(f)) => f,
+        _ => 0,
+    };
+    let f = &neo_sound::FONTS[font.min(neo_sound::FONTS.len() - 1)];
+    let bell = neo_sound::semitone(f.root + 24);
+    if line {
+        return out(neo_sound::render(f.voice, f.fall, &[(bell, 90)], clip()));
+    }
+    // No two taps quite the same.
+    let low = neo_sound::semitone(f.root) + (crate::ticks().0 % 5) as u32 * 9;
+    let n = neo_sound::render(f.voice, f.fall, &[(low, 22)], clip());
+    let mut tap = [0i16; 24 * 12];
+    let k = neo_sound::render_click(0, &mut tap);
+    for (a, b) in clip()[..n].iter_mut().zip(tap[..k].iter().chain(core::iter::repeat(&0))) {
+        *a = (*a / 4).saturating_add(*b);
+    }
+    out(n);
+}
+
 /// CLICKS [ON|OFF] (SR KLIKOVI): the clicks you feel.
 pub fn clicks(arg: &str) {
     let a = arg.trim();
