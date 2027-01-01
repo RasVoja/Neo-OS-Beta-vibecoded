@@ -37,6 +37,7 @@ use crate::quillphrase::{self, Got, Picker};
 use crate::quillpics::Moment;
 use crate::quillsheet::Pull;
 use crate::quillside::{self, Out, Side};
+use crate::quillstart::{self, Chosen};
 use crate::quillstyle::{self, Hold};
 use crate::quilltabs;
 use crate::quillwrite;
@@ -1374,6 +1375,15 @@ fn replace_all(doc: &mut Doc, what: &[u8], with: &[u8]) -> usize {
 
 /// `QUILL OPEN <file>` (SR `PERO OTVORI`): the document in Quill's window.
 pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
+    begin(shell, file, show, crate::quillstart::wanted());
+}
+
+/// `QUILL START`: the start screen, also when it is off.
+pub fn start(shell: &mut Shell) {
+    begin(shell, "", None, true);
+}
+
+fn begin(shell: &mut Shell, file: &str, show: Option<Show>, first: bool) {
     if quillmacro::runs() {
         println!("{}", tr("Makro već ima prozor Pera.", "The macro already has Quill's window."));
         return;
@@ -1391,9 +1401,20 @@ pub fn open(shell: &mut Shell, file: &str, show: Option<Show>) {
     now.push(file);
     if file.is_empty() {
         // QUILL OPEN alone, the menu's Open: which one?
-        match ask_open(shell, &win, "DH0:Documents/") {
-            Some(t) => now = t,
-            None => {
+        let first = first && fonts;
+        loop {
+            let how = if first { quillstart::run(shell, &win, (w(), h()), "") } else { Chosen::Open };
+            let file = match how {
+                Chosen::File(t) => Some(t),
+                Chosen::Open => ask_open(shell, &win, "DH0:Documents/"),
+                Chosen::Close => None,
+            };
+            if let Some(t) = file {
+                now = t;
+                break;
+            }
+            // From the requester back to the pictures.
+            if !(first && matches!(how, Chosen::Open)) {
                 crate::quillfont::closed();
                 let _ = win.close();
                 return;
@@ -1448,6 +1469,7 @@ fn old_letters(buf: &mut [u8], n: usize, file: &str) -> usize {
 /// to another one (this one is saved first).
 fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, fonts: bool) -> Option<neo_rt::lang::Txt> {
     let began = crate::ticks();
+    crate::quillstart::opened(shell, file);
     let Some(mut mem) = Moment::new(MAX) else { return cannot(shell, win, file) };
     let buf: &mut [u8] = &mut mem[..MAX];
     // Step 766: a Word or LibreOffice document opens as Markdown.
@@ -2235,6 +2257,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             anchor = None;
                             last_kind = 0;
                             typed_since = true;
+                        }
+                        (7, b'G') if fonts => {
+                            // Step 1680: the templates and recent documents.
+                            match quillstart::run(shell, win, (w(), h()), folder) {
+                                Chosen::File(t) if t.as_str() != file => {
+                                    next = Some(t);
+                                    break 'run;
+                                }
+                                Chosen::Open => ctx.feed(b"\x1bOR"),
+                                _ => {}
+                            }
+                            page.moved();
                         }
                         (7, b'H') if styled && fonts => {
                             // Step 1690: the document as slides.

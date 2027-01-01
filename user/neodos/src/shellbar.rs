@@ -270,7 +270,7 @@ impl Bar<'_> {
 /// a dot, `o` a ring; `a` `i` `g` `w` change the colour to the accent, ink,
 /// grey and white. So they follow every look and need no files.
 #[rustfmt::skip]
-const PICTURES: [(&str, &str); 52] = [
+const PICTURES: [(&str, &str); 53] = [
     ("smaller", "i L 4 16 8 6 L 8 6 12 16 l 6 12 10 12 a r 13 5 6 2"),
     ("larger", "i L 3 17 8 4 L 8 4 13 17 l 5 12 11 12 a r 13 5 6 2 r 15 3 2 6"),
     ("marker", "a L 8 13 15 5 l 6 15 9 12"),
@@ -278,6 +278,7 @@ const PICTURES: [(&str, &str); 52] = [
     ("save", "a f 3 3 14 14 r 6 3 8 5 i r 11 4 2 3 a f 6 11 8 6"),
     ("open", "a l 2 5 8 5 l 8 5 10 7 l 10 7 17 7 f 2 5 1 12 r 2 9 16 8 w r 4 11 12 1"),
     ("saveas", "a f 2 2 12 12 r 5 2 6 4 i L 10 17 17 10 l 9 18 11 17"),
+    ("start", "i f 4 2 12 16 a r 9 6 2 8 r 6 9 8 2"),
     ("new", "i f 4 2 12 16 a r 9 6 2 8 r 6 9 8 2"),
     ("print", "i f 5 2 10 6 r 2 8 16 6 w f 5 12 10 6 i f 5 12 10 6 a r 14 9 2 2"),
     ("help", "a o 10 10 8 i l 7 7 9 5 l 9 5 12 6 l 12 6 12 8 l 12 8 10 10 l 10 10 10 12 r 9 14 2 2"),

@@ -38,10 +38,11 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 65] = [
+const ACTS: [Act; 66] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
+    Act("start", "Novo i skorašnje, u slikama", "New and recent, in pictures", b"\x1b{G"),
     Act("new", "Nov dokument iz šablona", "New from a template", b"\x1b{t"),
     Act("print", "Izvoz i štampa", "Export and print", b"\x05"),
     Act("quit", "Sačuvaj i zatvori", "Save and close", b"\x1b"),
@@ -192,7 +193,7 @@ const WORD: [(u8, u8, &str); 23] = [
     (CTRL, b'd', "font"),
     (CTRL, b'm', "paragraph"),
     (CTRL, b'q', "plain"),
-    (CTRL, b'n', "new"),
+    (CTRL, b'n', "start"),
     (CTRL, b'o', "open"),
     (CTRL, b'p', "print"),
     (CTRL, b'h', "replace"),
@@ -250,7 +251,11 @@ const COMMANDS: [Command; 33] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
-    (('n', "Nov", "bira šablon za nov dokument"), ('n', "New", "picks a template for a new document"), "new"),
+    (
+        ('n', "Nov", "bira šablon ili skorašnji dokument"),
+        ('n', "New", "picks a template or a recent document"),
+        "start",
+    ),
     (
         ('i', "Izvoz", "pa slovo: W Word, O ODT, P PDF, S štampa…"),
         ('p', "Print", "then a letter: S print, P PDF, W Word, O ODT…"),

@@ -182,6 +182,9 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     } else if is("nav", "navigacija") {
         // Step 1679.
         crate::quillnav::dos(shell, rest);
+    } else if is("start", "pocetak") {
+        // Step 1680.
+        crate::quillstart::dos(shell, rest);
     } else if is("fonts", "fontovi") {
         match w.next() {
             Some(x) if one_of(x, &["instead", "umesto"]) => return instead(shell, w.next(), w.next()),
@@ -383,7 +386,7 @@ fn stats(shell: &Shell, file: Option<&str>) {
 }
 
 /// The owner's own templates, and the most shown.
-const MINE: &str = "DH0:Templates/";
+pub const MINE: &str = "DH0:Templates/";
 pub const OWN: usize = 8;
 
 /// Their file names.

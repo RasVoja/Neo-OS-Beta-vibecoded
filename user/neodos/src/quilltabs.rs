@@ -28,7 +28,7 @@ const FILE: [Item; 9] = [
     tall("open", "Otvori", "Open"),
     tall("save", "Sačuvaj", "Save"),
     tall("saveas", "Kao…", "Save as…"),
-    tall("new", "Nov", "New").group(),
+    tall("start", "Nov", "New").group(),
     tall("print", "Izvoz i štampa", "Export, print").group(),
     tall("words", "Brojanje", "Counting"),
     tall("fonts", "Fontovi", "Fonts"),

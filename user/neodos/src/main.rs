@@ -190,6 +190,7 @@ mod quillpics;
 mod quillsheet;
 mod quillshow;
 mod quillside;
+mod quillstart;
 mod quillstrip;
 mod quillstyle;
 mod quilltabs;
