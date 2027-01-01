@@ -832,7 +832,8 @@ input=""
 expect "^One layer for all: the mouse, the keys and touch"
 expect "^  Long press "
 expect "^  Long press = right click (HOLD): off"
-expect "^ANSWER "
+# The desk writes it, so it can come behind the prompt.
+expect "ANSWER [0-9]"
 expect "^  A look shows when pointed at (PREVIEW): off"
 # Steps 1416 and 1418: Win+Space knows a verb, windows keep their place.
 input='find all write a letter\rwindow places off\rwindow places forget\rendcli\r'
