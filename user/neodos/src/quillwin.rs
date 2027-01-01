@@ -1608,7 +1608,8 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     // played a step a turn.
     let mut macros = Macros::new(shell);
     let mut ear = Ear::new();
-    let mut again = keys.asks;
+    // The first picture comes before the loop and without the note.
+    let mut again = keys.asks || !note.is_empty();
     'run: loop {
         let mut redraw = core::mem::take(&mut again);
         // Step 1428: a click in the card beside the text.

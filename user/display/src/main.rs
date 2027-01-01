@@ -4762,6 +4762,8 @@ const MGROUPS: [((&str, &str), &[MAct]); 23] = [
             MAct::X(&MAct::Dos("assign", ("Dodele i fascikle (ASSIGN)", "Assigns and folders (ASSIGN)"))),
             MAct::X(&MAct::Dos("filenote list", ("Beleške fajlova (FILENOTE)", "File notes (FILENOTE)"))),
             MAct::X(&MAct::Dos("charset", ("Kodne strane (CHARSETCONVERT)", "Code pages (CHARSETCONVERT)"))),
+            // Step 1667.
+            MAct::X(&MAct::Dos("filters", ("Formati dokumenata (FILTERS)", "Document formats (FILTERS)"))),
             MAct::X(&MAct::Dos("events", ("Skripte događaja (EVENTS)", "Event scripts (EVENTS)"))),
         ],
     ),
@@ -5972,6 +5974,8 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             83,
             &["quill fix off", "quill fix on"],
         ),
+        // Step 1667: what Quill reads and writes, with its own window.
+        Ctl::Open(("Pero: formati dokumenata…", "Quill: document formats…"), "filters"),
         // Step 1665.
         Ctl::Drop(
             ("Pero: režim pisanja (F11)", "Quill: writing mode (F11)"),

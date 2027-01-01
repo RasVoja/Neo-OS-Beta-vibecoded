@@ -5,7 +5,7 @@
 //! and nothing else: no disks, no network, no ports.
 //!
 //! End user: an `.rtf`, a WordStar or a QL Quill document opens with a
-//! double click; *Settings › Document formats* lists what Quill reads and
+//! double click; *Prefs › User and profiles › Document formats* lists what Quill reads and
 //! writes, and turns each on and off. Power user: `FILTERS`, `FILTERS ON|
 //! OFF <name>`, `ADD <file.format>`, `REMOVE <name>`, `TEST <file>`;
 //! `ENVARC:filtersoff`; `FILTERS$()` in Neo BASIC.
@@ -24,6 +24,22 @@ use neo_rt::println;
 
 const MOST: usize = 16;
 const OWN: &str = "DH0:Filters/";
+/// The lesson (LEARN FILTERS).
+pub const LESSON: [(&str, &str); 3] = [
+    (
+        "U ovom prozoru je spisak svega što Pero čita i piše. Klikni RTF: red ispod kaže odakle takvi fajlovi dolaze.",
+        "This window lists everything Quill reads and writes. Click RTF: the line below says where such files come from.",
+    ),
+    (
+        "Uzmi neki .rtf ili stari dokument sa stika i dupli klik: otvara se u Peru. Ako je nešto izostavljeno, to piše dole desno.",
+        "Take an .rtf or an old document from a stick and double-click it: it opens in Quill. What was left out is said at the lower right.",
+    ),
+    (
+        "Stari dokument čuvaj slobodno: nov fajl je .odt pored njega, a original ostaje kakav je bio.",
+        "Save an old document freely: the new file is an .odt beside it, and the original stays as it was.",
+    ),
+];
+
 /// A filter that takes longer is given up (100 ticks a second).
 const PATIENCE: u64 = 30 * 100;
 

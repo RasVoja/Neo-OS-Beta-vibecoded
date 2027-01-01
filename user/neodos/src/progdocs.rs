@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 34] = [
+pub const PAGES: [Page; 35] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -372,6 +372,27 @@ pub const PAGES: [Page; 34] = [
         keys_help: (
             "Strelice, Enter, S, D, F, O, T, R, U, W, Y, N, desni klik; BLUETOOTH LIST, SCAN, PAIR 1, SEND <fajl>; SOUND OUT BLUETOOTH; UCI TELEFON.",
             "Arrows, Enter, S, D, F, O, T, R, U, W, Y, N, right click; BLUETOOTH LIST, SCAN, PAIR 1, SEND <file>; SOUND OUT BLUETOOTH; LEARN PHONE.",
+        ),
+    },
+    Page {
+        keys: &["filters", "formati"],
+        name: ("Formati dokumenata (FILTERS)", "Document formats (FILTERS)"),
+        what: (
+            "Šta Pero čita i piše: Word, ODT, RTF i stari dokumenti (QL Quill, WordStar, Amiga); svaki se može isključiti.",
+            "What Quill reads and writes: Word, ODT, RTF and old documents (QL Quill, WordStar, Amiga); each can be off.",
+        ),
+        based: (
+            "Neo kod, neo-office.library; ugledano na Amiga datatypes (1992) i dodatke AbiWord-a (1998).",
+            "Neo's own code, neo-office.library; modelled on Amiga datatypes (1992) and AbiWord's plugins (1998).",
+        ),
+        first: [
+            ("Dupli klik na .rtf ili stari dokument otvara ga u Peru.", "A double click on an .rtf or an old document opens it in Quill."),
+            ("Stari dokument nastavlja kao .odt; original se ne menja.", "An old document goes on as .odt; the original is not changed."),
+            ("FILTERS pokazuje spisak; Enter uključuje i isključuje.", "FILTERS shows the list; Enter turns one on and off."),
+        ],
+        keys_help: (
+            "Strelice, Enter, A dodaj, Del ukloni svoj, miš, desni klik; FILTERS LIST, ON, OFF, ADD, REMOVE, TEST <fajl>.",
+            "Arrows, Enter, A add, Del remove yours, the mouse, right click; FILTERS LIST, ON, OFF, ADD, REMOVE, TEST <file>.",
         ),
     },
     Page {

@@ -62,8 +62,9 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 | Šta | Stanje | Korak | Preporuka za krajnjeg korisnika |
 | --- | --- | --- | --- |
 | DOCX i ODT u samom Quill-u | **Danas** | Quill-ova polovina 766 | svakodnevna pisma, seminarski, CV: Quill je dovoljan |
-| RTF | **Plan, 1.0** | ostatak 766 (oko 0,5 č-m) | do tada RTF snimite kao DOCX u drugom programu |
-| Stari `.doc` | **Plan** (sopstveni čitači starih dokumenata, 1668, usvojeno) | Quill danas kaže da ga još ne čita i šta da uradite | tražite od pošiljaoca `.docx` ili PDF |
+| RTF | **Da** (runda 119) | korak 1667, dodatak u `LIBS:filters/` | otvara se i čuva kao `.docx` |
+| QL Quill, WordStar, ProWrite, Amiga tekst, YUSCII | **Da, čitanje** (runda 119) | korak 1668; iz Wordworth-a i Final Writer-a samo reči | nastavlja kao `.odt`, original ostaje |
+| Stari binarni Word `.doc` | **Još ne** (nije u 1668, koji pokriva starije programe) | Quill danas kaže da ga još ne čita i šta da uradite | tražite od pošiljaoca `.docx` ili PDF |
 | *Pretvori u…* preko LibreOffice-a u pozadini i Pandoc-a | **Plan** (1338: `CONVERT <fajl>` i `CONVERT TO HTML` su kodirani, deo sa LibreOffice-om nije) | 1338 | — |
 | *Otvori u LibreOffice-u* za ono što Quill ne može da sačuva | **Plan** | 766, uz Linux kutiju | — |
 | LibreOffice sa Neo licem (Neo stil, meniji, prozor za fajlove, srpski šabloni na oba pisma) | **Plan, 1.1** | 1090 | za tabele i prezentacije, kad stigne |

@@ -3914,6 +3914,39 @@ expect "^šta će žaba"
 expect "^CHARSET: dh0:old/dobar.txt: it is right already"
 rm -r "$old"
 
+# Steps 1667 and 1668 (round 119): documents in other formats, each read by
+# a program that sees only the document. The samples are made here.
+fresh_disk
+old=$(mktemp -d)
+mkdir -p "$old/old"
+python3 - "$old/old" <<'PY'
+import struct, sys
+def put(name, data): open(sys.argv[1] + "/" + name, "wb").write(data)
+put("a.md", "# Užice\n\nOvo je **jako** pismo.\n".encode())
+body = b"none\0page nnn\0\x0fNASLOV\x0f\0\0Ima \x0fjako\x0f.\0\x0e"
+put("ql_doc", b"\0\x14vrm1qdf0" + struct.pack(">I", len(body) + 20) + bytes([0, 4, 0, 2, 0, 2]) + body + bytes(8))
+put("star.ws", b"Ovo je \x02jako\x02 pis\x1f\x8d\nmo.\r\n.pa\r\nKra\xea \r\n\x1a")
+text = b"Ima \x9b1mjako\x9b0m.\n"
+put("amiga", b"FORM" + struct.pack(">I", 12 + len(text)) + b"FTXTCHRS" + struct.pack(">I", len(text)) + text)
+PY
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" old
+truncate -s 32M "$rwdisk"
+input='convert dh0:old/a.md to rtf\rfilters test dh0:old/a.rtf\rfilters test dh0:old/ql_doc\rfilters test dh0:old/star.ws\rfilters test dh0:old/amiga\rfilters off rtf\rfilters test dh0:old/a.rtf\rfilters on rtf\rbasic print filters$()\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "FILTERS: exit status $status, expected 33"
+expect "^dh0:old/a.rtf: RTF, "
+expect "^  # Užice"
+expect "^  Ovo je \*\*jako\*\* pismo."
+expect "^dh0:old/ql_doc: QL Quill, "
+expect "^  # NASLOV"
+expect "^dh0:old/star.ws: WordStar, "
+expect "^dh0:old/amiga: "
+expect "^  Ima \*\*jako\*\*."
+expect "^FILTERS: RTF off"
+expect "^docx+ odt+ .*rtf+"
+rm -r "$old"
+
 # Steps 1560 and 1563 (round 104): the suitcase. A stick with a small
 # Windows of a pretend person gets the packing script; the habits come from
 # the suitcase on DH0: and from the registry file on the stick.

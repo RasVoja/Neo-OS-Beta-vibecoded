@@ -226,14 +226,14 @@ impl<'a> Iterator for Entries<'a> {
             let mut base = c_field(&h[0..100]);
             let mut name_len = name_len;
             let n = &name[..name_len];
-            let end = match () {
+            let cut = match () {
                 _ if n.starts_with(b"bin/") && n.ends_with(b".z") => 2,
                 _ if n.ends_with(b".lz") => 3,
                 _ => 0,
             };
-            let packed = end > 0;
-            name_len -= end;
-            base = &base[..base.len().saturating_sub(end)];
+            let packed = cut > 0;
+            name_len -= cut;
+            base = &base[..base.len().saturating_sub(cut)];
             return Some(Ok(File { name, name_len, base, data: &self.data[body..end], packed }));
         }
     }

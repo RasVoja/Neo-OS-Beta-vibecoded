@@ -4440,6 +4440,21 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 119 of 1 January 2027: document formats as add-ons, and old documents (1667, 1668)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1667 | RTF opens and saves like any document. Prefs › User and profiles › *Document formats* lists what Quill reads and writes, turns each on and off, adds one from a disk | `FILTERS LIST\|ON\|OFF\|ADD\|REMOVE\|TEST` (SR `FORMATI`), `QUILL EXPORT … RTF`, `CONVERT … TO RTF`, `LIBS:filters/`, `DH0:Filters/`, `ENVARC:filtersoff`, Neo BASIC `FILTERS$()` |
+| 1668 | QL Quill, WordStar, ProWrite, Amiga text, texts with printer codes and YUSCII open with a double click, go on as `.odt`, the original stays; what was left out is said | the same filters; `FILTERS TEST <file>` shows what reads a file and what comes of it |
+
+- A filter is a small program that gets one piece of memory with the document in it. The kernel starts it without the right to look anything up (`spawn_alone`), so a damaged or wicked document has no disk, no network and no window to reach. One that hangs is ended after 30 s.
+- Room on BOOT: everything over 4 KiB is packed there now and seen unpacked under its own name; 4040 of 4608 KiB with the two filters, where 4560 was before.
+- Checked: host tests of `neo-office` (RTF there and back, broken files cut and changed at every place, samples of each old format); our RTF opens in LibreOffice and Pandoc, theirs opens here; the boot test; by hand in QEMU.
+- **Said plainly:** the samples of the old formats were made by us from descriptions, the QL one partly from memory. No file from a real QL, CP/M machine or Amiga was tried. From Wordworth and Final Writer only the words come.
+- Not yet: the old binary Word `.doc`, versions of formats in the list, filters for Sheet.
+- Not tried on a real PC yet (REAL-PC-TEST 4gs).
+- About 400 h (2.5 person-months). Running total about 358.6 person-months, 6.70 % of 5 350.
+
 ## Round 118 of 1 January 2027: macros in Quill (1666)
 
 | Step | End user | Power user |

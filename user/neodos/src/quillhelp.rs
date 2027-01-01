@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 21] = [
+const GUIDE: [Pair; 22] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -97,6 +97,10 @@ const GUIDE: [Pair; 21] = [
         "The pictures of a Word or LibreOffice document are in the folder name.files beside it while you change it; saving puts them back in the document.",
     ),
     (
+        "RTF se otvara i čuva kao svaki drugi dokument. Stari dokumenti (QL Quill, WordStar, ProWrite, Amiga tekst, ispis za štampač, YUSCII) otvaraju se na dupli klik i nastavljaju kao .odt; original ostaje. Šta Pero čita bira se u Podešavanja › Korisnik i profili › Formati dokumenata.",
+        "RTF opens and saves like any other document. Old documents (QL Quill, WordStar, ProWrite, Amiga text, a printer's text, YUSCII) open with a double click and go on as .odt; the original stays. What Quill reads is chosen in Prefs › User and profiles › Document formats.",
+    ),
+    (
         "Režim pisanja (F11, ili F9 pa 7): strana preko celog ekrana, red koji pišeš ostaje u sredini, ostali pasusi blede, a obaveštenja čekaju. Dole su zvuk pisaće mašine, boja papira, bleđenje i reči današnjeg dana; klik menja svako. F11 ili Esc vraća prozor.",
         "Writing mode (F11, or F9 then 7): the page over the whole screen, the line you write stays in the middle, the other paragraphs fade, and notifications wait. At the bottom are the typewriter sound, the paper, the fading and the words of today; a click changes each. F11 or Esc brings the window back.",
     ),
@@ -110,7 +114,7 @@ const GUIDE: [Pair; 21] = [
     ),
 ];
 
-const REFERENCE: [Pair; 50] = [
+const REFERENCE: [Pair; 51] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -161,6 +165,10 @@ const REFERENCE: [Pair; 50] = [
     (
         "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   fraze (;;tel)",
         "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   phrases (;;tel)",
+    ),
+    (
+        "FILTERS LIST, ON|OFF rtf, ADD ime.format, TEST fajl; QUILL EXPORT x.md RTF",
+        "FILTERS LIST, ON|OFF rtf, ADD name.format, TEST file; QUILL EXPORT x.md RTF",
     ),
     (
         "QUILL MACRO LIST|SHOW, PLAY ime fajl, KEY ime ctrl+m; ADDRESS QUILL \"bold\"",

@@ -295,6 +295,10 @@ fn rtf_dump() {
         let n = p.n;
         std::fs::write(std::format!("{dir}/{name}.rtf"), ask_write(md, &b[..n])).unwrap();
     }
+    let names = ["letter_doc", "izvestaj.ws", "star7.ws", "amiga.ftxt", "prica", "popis.txt"];
+    for (d, name) in samples().iter().zip(names) {
+        std::fs::write(std::format!("{dir}/{name}"), d).unwrap();
+    }
     for e in std::fs::read_dir(&dir).unwrap() {
         let p = e.unwrap().path();
         let name = p.to_string_lossy().into_owned();

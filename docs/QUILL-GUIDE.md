@@ -62,8 +62,9 @@ Quill is **not** built on LibreOffice and does not need it. LibreOffice comes la
 | What | Status | Step | Recommendation for the end user |
 | --- | --- | --- | --- |
 | DOCX and ODT in Quill itself | **Today** | Quill's half of 766 | everyday letters, school papers, CVs: Quill is enough |
-| RTF | **Plan, 1.0** | rest of 766 (about 0.5 pm) | until then, save RTF as DOCX in the other program |
-| Old `.doc` | **Plan** (own old-doc readers, 1668, adopted) | Quill says today that it cannot read it yet and what to do | ask the sender for `.docx` or PDF |
+| RTF | **Yes** (round 119) | step 1667, an add-on in `LIBS:filters/` | opens and saves like a `.docx` |
+| QL Quill, WordStar, ProWrite, Amiga text, YUSCII | **Yes, reading** (round 119) | step 1668; from Wordworth and Final Writer the words only | goes on as `.odt`, the original stays |
+| Old binary Word `.doc` | **Not yet** (not in 1668, which covers the older programs) | Quill says today that it cannot read it yet and what to do | ask the sender for `.docx` or PDF |
 | *Convert to…* through headless LibreOffice and Pandoc | **Plan** (1338: `CONVERT <file>` and `CONVERT TO HTML` are coded, the LibreOffice part is not) | 1338 | — |
 | *Open in LibreOffice* for what Quill cannot keep | **Plan** | 766, with the Linux box | — |
 | LibreOffice with the Neo face (Neo style, menus, file window, Serbian templates in both scripts) | **Plan, 1.1** | 1090 | for spreadsheets and presentations, when it comes |

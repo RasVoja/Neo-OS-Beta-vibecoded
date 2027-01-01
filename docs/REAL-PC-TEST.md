@@ -630,6 +630,21 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gs. Quill: RTF and old documents (1 January 2027, round 119)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far, and the old formats only on samples we made ourselves, so an old file of yours is worth the most. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Windows make a document in WordPad or Word with a heading, bold words and a table, save it as `.rtf` on a stick; in Neo double-click it | it opens in Quill, looking the same |
+| 2 | Change a word, Ctrl+S, open it again in Windows | the change is there, the rest is as it was |
+| 3 | Prefs › User and profiles › *Document formats* | the list; Enter turns RTF off and on |
+| 4 | If you have an old file (QL Quill, WordStar, Amiga, YUSCII): double-click it | words, headings and bold are there; *the original stays, this is a new ODT* at the lower right |
+| 5 | `FILTERS TEST <that file>` | its name and the first lines; write down what it says if something is wrong |
+| 6 | `FONTS`, and change the font in Quill | all fonts are there and open quickly (they are packed in a new way) |
+
+The same as a list: 1) open an RTF; 2) change and save it; 3) look at the formats; 4) open an old file; 5) ask what reads it; 6) look at the fonts.
+
 ## 4gr. Quill: macros (1 January 2027, round 118)
 
 About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**

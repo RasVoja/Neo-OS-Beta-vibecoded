@@ -89,6 +89,13 @@ const OLD: Chapter = Chapter {
         (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI STARAPISMA.", "LEARN CHARSET.")]),
     ],
 };
+const FORMATS: Chapter = Chapter {
+    title: ("Lekcija: stari dokument u Peru", "Lesson: an old document in Quill"),
+    sections: &[
+        (("Koraci", "Steps"), &crate::formats::LESSON),
+        (("Isto u Neo DOS-u", "The same in Neo DOS"), &[("UCI FORMATI.", "LEARN FILTERS.")]),
+    ],
+};
 const FILM: Chapter = Chapter {
     title: ("Lekcija: prvi film za tri minuta", "Lesson: a first film in three minutes"),
     sections: &[
@@ -172,7 +179,7 @@ pub struct Lesson {
 use Check::{New, Quill, See, There};
 
 /// The lessons, in the order of the list.
-pub static LESSONS: [Lesson; 14] = [
+pub static LESSONS: [Lesson; 15] = [
     Lesson {
         key: ("PRVI", "FIRST"),
         chapter: &FIRST,
@@ -262,6 +269,13 @@ pub static LESSONS: [Lesson; 14] = [
         chapter: &OLD,
         line: ("Stara pisma: tekst opet čitljiv", "Old letters: a text readable again"),
         cmd: "charset",
+        checks: &[See, See, See],
+    },
+    Lesson {
+        key: ("FORMATI", "FILTERS"),
+        chapter: &FORMATS,
+        line: ("Formati: stari dokument u Peru", "Formats: an old document in Quill"),
+        cmd: "filters",
         checks: &[See, See, See],
     },
     Lesson {

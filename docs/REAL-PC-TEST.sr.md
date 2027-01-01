@@ -630,6 +630,21 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gs. Pero: RTF i stari dokumenti (1. januar 2027, runda 119)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini, a stari formati samo na uzorcima koje smo sami napravili, pa tvoj stari fajl vredi najviše. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Windows-u napravi u WordPad-u ili Word-u dokument sa naslovom, jakim rečima i tabelom, sačuvaj kao `.rtf` na stik; u Neu dupli klik | otvara se u Peru i izgleda isto |
+| 2 | Promeni reč, Ctrl+S, pa ga opet otvori u Windows-u | promena je tu, ostalo je kakvo je bilo |
+| 3 | Podešavanja › Korisnik i profili › *Formati dokumenata* | spisak; Enter isključuje i uključuje RTF |
+| 4 | Ako imaš star fajl (QL Quill, WordStar, Amiga, YUSCII): dupli klik | reči, naslovi i jaka slova su tu; dole desno piše *original ostaje kakav je, ovo je novi ODT* |
+| 5 | `FILTERS TEST <taj fajl>` | ime formata i prvi redovi; ako nešto nije dobro, zapiši šta piše |
+| 6 | `FONTS`, pa promeni font u Peru | svi fontovi su tu i otvaraju se brzo (spakovani su na nov način) |
+
+Isto kao lista: 1) otvori RTF; 2) promeni i sačuvaj; 3) pogledaj formate; 4) otvori star fajl; 5) pitaj šta ga čita; 6) pogledaj fontove.
+
 ## 4gr. Pero: makroi (1. januar 2027, runda 118)
 
 Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
