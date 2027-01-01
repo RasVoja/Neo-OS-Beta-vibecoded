@@ -543,7 +543,11 @@ impl Place {
                 let base = r.y + r.base;
                 let size = r.face.half as i32 * 10;
                 if tick > 0 {
-                    let (x, y, d) = (px(r.x - 320), py(base - size * 7 / 10), self.px(size * 7 / 10).max(if self.ink { 2 } else { 7 }));
+                    let (x, y, d) = (
+                        px(r.x - 320),
+                        py(base - size * 7 / 10),
+                        self.px(size * 7 / 10).max(if self.ink { 2 } else { 7 }),
+                    );
                     c.frame(x, y, d, d, INK);
                     if tick == 2 {
                         c.line(x + 2, y + d / 2, x + d / 2 - 1, y + d - 3, 2, ACCENT);

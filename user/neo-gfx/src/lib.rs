@@ -600,6 +600,12 @@ pub enum Event {
         x: i32,
         y: i32,
     },
+    /// The pointer moved over the window with no button held, or left it
+    /// (-1, -1); only for a window that asked with `want_moves` (1681).
+    Move {
+        x: i32,
+        y: i32,
+    },
     /// The colour picked with `pick_colour`.
     Colour(u32),
     /// While the window holds the mouse (`hold`, step 1632): how it moved
@@ -800,6 +806,9 @@ impl Window {
                 neo_rt::EVENT_RELEASE if self.releases.get() => {
                     Event::Release { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
                 }
+                neo_rt::EVENT_MOVE => {
+                    Event::Move { x: (m.a0 >> 16) as i32 - 0x4000, y: (m.a0 & 0xFFFF) as i32 - 0x4000 }
+                }
                 neo_rt::EVENT_COLOUR => Event::Colour(m.a0 as u32),
                 neo_rt::EVENT_MOUSE if m.a1 & neo_rt::HOLD_ENDED != 0 => Event::HoldEnded,
                 neo_rt::EVENT_MOUSE => {
@@ -835,6 +844,12 @@ impl Window {
     /// while it is in focus), or gives the pointer back (step 1632).
     pub fn hold(&self, on: bool) -> Result<(), Error> {
         neo_rt::send(self.display.get(), neo_rt::WINDOW_HOLD | self.second, on as u64, 0)
+    }
+
+    /// From now on (`true`) the window hears where the pointer goes over it
+    /// (`Event::Move`), or not any more (step 1681).
+    pub fn want_moves(&self, on: bool) -> Result<(), Error> {
+        neo_rt::send(self.display.get(), neo_rt::WINDOW_MOVES | self.second, on as u64, 0)
     }
 
     /// The window takes the whole screen, or is a window again (step 1665);

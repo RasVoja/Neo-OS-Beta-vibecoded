@@ -38,7 +38,7 @@ pub struct Stroke(u8, u8);
 /// What a key can do: its name in `QUILL KEYS`, SR, EN, the bytes.
 struct Act(&'static str, &'static str, &'static str, &'static [u8]);
 
-const ACTS: [Act; 66] = [
+const ACTS: [Act; 67] = [
     Act("save", "Sačuvaj", "Save", b"\x13"),
     Act("open", "Otvori", "Open", b"\x1bOR"),
     Act("saveas", "Sačuvaj pod imenom", "Save as", b"\x1bOS"),
@@ -63,6 +63,7 @@ const ACTS: [Act; 66] = [
     Act("super", "Izložilac", "Superscript", b"\x1b{w"),
     Act("sub", "Indeks", "Subscript", b"\x1b{x"),
     Act("plain", "Skini fontove i boje", "Take fonts and colours off", b"\x1b{v"),
+    Act("brush", "Četkica: prenesi izgled", "Brush: copy the look", b"\x1b{B"),
     Act("font", "Font", "Font", b"\x1b{b"),
     Act("fonts", "Fontovi ovog dokumenta", "Fonts of this document", b"\x1b{F"),
     Act("size", "Veličina slova", "Size of the letters", b"\x1b{c"),
@@ -247,7 +248,7 @@ const QL: [(u8, u8, &str); 5] = [
 /// The commands of F9: the letter, the word and the prompt in Serbian and
 /// in English, and what it does.
 type Command = ((char, &'static str, &'static str), (char, &'static str, &'static str), &'static str);
-const COMMANDS: [Command; 33] = [
+const COMMANDS: [Command; 34] = [
     (('s', "Sačuvaj", "čuva fajl"), ('s', "Save", "keeps the file"), "save"),
     (('o', "Otvori", "bira drugi dokument"), ('o', "Open", "picks another document"), "open"),
     (('d', "poD imenom", "traži novo ime i mesto"), ('a', "save As", "asks for a new name and place"), "saveas"),
@@ -311,6 +312,7 @@ const COMMANDS: [Command; 33] = [
         ('%', "% chart", "a pie, bars, columns or a line from a small table"),
         "chart",
     ),
+    (('x', "x četkica", "prenosi izgled"), ('x', "x brush", "copies the look"), "brush"),
     (
         ('!', "! slajdovi", "svaki naslov je slajd, preko celog ekrana"),
         ('!', "! slides", "every heading is a slide, over the whole screen"),

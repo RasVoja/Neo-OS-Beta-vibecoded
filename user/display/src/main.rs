@@ -10691,6 +10691,9 @@ struct Desk {
     inside: Option<(Handle, (i32, i32))>,
     /// The window that asked for the colour of the next click (K39).
     pick: Option<u64>,
+    /// The window that wants to know where the pointer goes, and the place
+    /// it heard last (step 1681).
+    moves: Option<(u64, (i32, i32))>,
     buttons: u64,
     /// A title and an event port waiting for their window, and who sent
     /// them.
@@ -11675,6 +11678,23 @@ impl Desk {
             });
         SIZE_POINTER.store(over_edge, Ordering::Relaxed);
         self.buttons = buttons;
+        if let Some((owner, last)) = self.moves.filter(|_| buttons == 0) {
+            let of = |w: &Option<Window>| w.is_some_and(|w| w.content.is_some_and(|c| c.owner == owner));
+            if let Some(i) = self.windows.iter().position(of) {
+                let w = self.windows[i].filter(|_| !overview_open() && self.hit((px, py)) == Some(i));
+                let at = w.and_then(|w| {
+                    let (c, at) = (w.content?, (px - w.at.0 - 1, py - w.at.1 - TITLE_H - 1));
+                    ((0..c.w).contains(&at.0) && (0..c.h).contains(&at.1)).then_some(at)
+                });
+                let at = at.unwrap_or((-1, -1));
+                if let Some(port) = self.windows[i].and_then(|w| w.content?.events).filter(|_| at != last) {
+                    let n = |v: i32| (v + 0x4000) as u64;
+                    if neo_rt::try_send(port, neo_rt::EVENT_MOVE, n(at.0) << 16 | n(at.1), 0).is_ok() {
+                        self.moves = Some((owner, at));
+                    }
+                }
+            }
+        }
         if overview_open() {
             // The view of all windows takes the clicks (step 1421).
             return if pressed & 1 != 0 { self.overview_pick(Some((px, py))) } else { None };
@@ -12568,6 +12588,7 @@ fn neo_main() -> i64 {
         grab: None,
         inside: None,
         pick: None,
+        moves: None,
         buttons: 0,
         title: None,
         events: None,
@@ -14999,6 +15020,8 @@ fn neo_main() -> i64 {
                         }
                     }
                 }
+                neo_rt::WINDOW_MOVES if m.a0 != 0 => desk.moves = Some((m.sender, (-1, -1))),
+                neo_rt::WINDOW_MOVES => desk.moves = desk.moves.filter(|q| q.0 != m.sender),
                 neo_rt::WINDOW_FULL => {
                     let of = |w: &Option<Window>| w.is_some_and(|w| w.content.is_some_and(|c| c.owner == m.sender));
                     if let Some(r) = desk.windows.iter().position(of).and_then(|i| desk.full_screen(i, m.a0 != 0)) {
@@ -15009,6 +15032,7 @@ fn neo_main() -> i64 {
                     if desk.pick == Some(m.sender) {
                         desk.pick = None;
                     }
+                    desk.moves = desk.moves.filter(|q| q.0 != m.sender);
                     if let Some(r) = desk.close(m.sender) {
                         add(r);
                     }

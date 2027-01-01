@@ -169,6 +169,7 @@ mod progdocs;
 mod puma;
 mod quill;
 mod quillbig;
+mod quillbrush;
 mod quillchart;
 mod quillcmd;
 mod quillcodes;

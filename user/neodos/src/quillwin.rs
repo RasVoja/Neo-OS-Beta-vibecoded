@@ -24,6 +24,7 @@
 //! the Amiga's Ed and CygnusEd (1987), Mac Write (1984).
 
 use crate::quillbig::{Big, MAX};
+use crate::quillbrush::{self, Brush, Preview};
 use crate::quillcodes::Reveal;
 use crate::quilldress::{self, Answer, Panel};
 use crate::quillfix::Fixer;
@@ -111,6 +112,16 @@ pub struct Doc<'a> {
     from: Option<usize>,
 }
 
+/// The document before a look was tried on it.
+pub struct Aside {
+    log: (usize, usize),
+    at: usize,
+    changed: bool,
+    from: Option<usize>,
+}
+/// Bytes of changes a tried look needs free.
+const ROOM: usize = 512 << 10;
+
 impl Doc<'_> {
     pub fn text(&self) -> &str {
         if !self.whole {
@@ -171,6 +182,18 @@ impl Doc<'_> {
         } else {
             log.back(&mut one)
         }
+    }
+
+    /// What comes next is only tried (step 1681); `put_back` ends it.
+    pub fn aside(&mut self) -> Option<Aside> {
+        let log = self.big.log.borrow_mut().aside(ROOM)?;
+        let from = self.from.take();
+        Some(Aside { log, at: self.at, changed: self.changed, from })
+    }
+    pub fn put_back(&mut self, a: Aside) {
+        let big = self.big;
+        big.log.borrow_mut().aside_back(a.log, &mut |s: &Swap| self.put(s.at, s.at + s.was, s.with));
+        (self.at, self.changed, self.from) = (a.at.min(self.n), a.changed, a.from);
     }
 
     /// Puts bytes in at the cursor.
@@ -1622,6 +1645,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     // mouse pulls, the click before (for a double one), what Counting says.
     let mut panel: Option<Panel> = None;
     let mut drag: Option<Drag> = None;
+    // Step 1681: a look being tried, and the brush.
+    let mut preview = Preview::new();
+    let mut brush = Brush::default();
+    let mut follows = false;
     let mut tapped = (0u64, 0i32, 0i32);
     // Step 1662: the command line and the key sets.
     let mut keys = Keys::new(shell);
@@ -1696,6 +1723,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             _ => {}
         }
         while let Some(e) = ctx.next(win) {
+            if let Event::Move { x, y } = e {
+                // Step 1681: the row under the pointer is tried on.
+                redraw |= panel.as_mut().is_some_and(|p| p.hover(x, y));
+                continue;
+            }
+            redraw |= preview.off(&mut page, &mut doc, &mut anchor);
             if matches!(e, Event::Look) {
                 redraw = true;
                 continue;
@@ -2257,6 +2290,17 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             anchor = None;
                             last_kind = 0;
                             typed_since = true;
+                        }
+                        (7, b'B') if styled && page.paged() => {
+                            // Step 1681: the brush.
+                            let (say, new) = brush.press(&mut page, &mut doc, &mut anchor);
+                            note = say;
+                            if new {
+                                (last_kind, typed_since) = (0, true);
+                            }
+                        }
+                        (7, b'B') => {
+                            note = tr_static("Četkica je u prikazu strane (F5).", "The brush is in the page view (F5).")
                         }
                         (7, b'G') if fonts => {
                             // Step 1680: the templates and recent documents.
@@ -2890,7 +2934,11 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
                             if let Some(to) = d.done(&mut page, &mut doc, env, (x, y), sel) {
                                 anchor = to;
                             }
-                            if words {
+                            if words && brush.holds() && page.paged() {
+                                // Step 1681: what was marked is painted.
+                                brush.used(&mut page, &mut doc, &mut anchor);
+                                (last_kind, typed_since) = (0, true);
+                            } else if words {
                                 mini.show(&page, &doc, env, range(anchor, doc.at));
                             }
                             redraw = true;
@@ -3084,6 +3132,10 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             esc = 0;
             redraw = true;
         }
+        if esc == 1 && brush.down() {
+            note = tr_static("Četkica je spuštena.", "The brush is put down.");
+            (esc, redraw) = (0, true);
+        }
         if esc == 1 && (exporting || picking || outline.is_some() || manual.is_some()) {
             exporting = false;
             picking = false;
@@ -3122,6 +3174,17 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
             } else {
                 break;
             }
+        }
+        if panel.is_some() != follows {
+            follows = panel.is_some();
+            let _ = win.want_moves(follows && quillbrush::wanted());
+        }
+        match &panel {
+            Some(p) => {
+                let env = Env { shell: &*shell, folder };
+                redraw |= preview.show(&mut page, &mut doc, env, p, &mut anchor);
+            }
+            None => redraw |= preview.off(&mut page, &mut doc, &mut anchor),
         }
         if redraw {
             if core::mem::take(&mut doc.full) {
@@ -3224,13 +3287,17 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         }
         // Every 5 seconds; a long book, which takes longer to write, less
         // often: 1 MB every 21.
-        if typed_since && doc.changed && neo_rt::clock() >= kept_at + 5 + (doc.n >> 16) as u64 {
+        if typed_since && !preview.is_on() && doc.changed && neo_rt::clock() >= kept_at + 5 + (doc.n >> 16) as u64 {
             crate::session::keep(shell, file, &doc.b[..doc.n]);
             crate::session::opened(shell, file, doc.at);
             kept_at = neo_rt::clock();
             typed_since = false;
         }
         neo_rt::sleep(1);
+    }
+    preview.off(&mut page, &mut doc, &mut anchor);
+    if follows {
+        let _ = win.want_moves(false);
     }
     quiet.end(win, &mut page, big.tally(doc.text())[0]);
     if doc.changed && !came && next.is_none() && crate::quillcmd::formatted(doc.text()) {

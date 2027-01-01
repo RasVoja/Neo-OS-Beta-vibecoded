@@ -507,6 +507,24 @@ impl<'m> Log<'m> {
         true
     }
 
+    /// The next changes go after the ones that can be done again, so that
+    /// neither those nor the ones before are lost when they are taken back
+    /// (a look that is only tried, step 1681). `None` without `room` bytes.
+    pub fn aside(&mut self, room: usize) -> Option<(usize, usize)> {
+        if self.b.len() - self.end < room {
+            return None;
+        }
+        let was = (self.now, self.end);
+        (self.now, self.step) = (self.end, true);
+        Some(was)
+    }
+    /// Takes back every change since `aside`.
+    pub fn aside_back(&mut self, was: (usize, usize), f: &mut dyn FnMut(&Swap)) {
+        while self.now > was.1 && self.back(f) {}
+        (self.now, self.end) = was;
+        self.step = true;
+    }
+
     /// The cursor after the last change, when it is not at its end.
     pub fn cursor(&mut self, to: usize) {
         if self.now == 0 || self.end != self.now {

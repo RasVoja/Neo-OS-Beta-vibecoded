@@ -182,6 +182,11 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     } else if is("nav", "navigacija") {
         // Step 1679.
         crate::quillnav::dos(shell, rest);
+    } else if is("preview", "pregled") {
+        // Step 1681.
+        crate::quillbrush::preview_dos(rest);
+    } else if is("brush", "cetkica") {
+        crate::quillbrush::brush_dos(shell, rest);
     } else if is("start", "pocetak") {
         // Step 1680.
         crate::quillstart::dos(shell, rest);

@@ -178,7 +178,7 @@ impl Ctx {
                 self.at = None;
                 return false;
             }
-            Event::Release { .. } | Event::Colour(_) | Event::Look => {}
+            Event::Release { .. } | Event::Move { .. } | Event::Colour(_) | Event::Look => {}
             _ => {
                 // Any other key or a click outside closes it.
                 self.at = None;

@@ -35,10 +35,11 @@ const FILE: [Item; 9] = [
     tall("commands", "Sve komande", "All commands").group(),
     tall("help", "Pomoć", "Help"),
 ];
-const HOME: [Item; 24] = [
+const HOME: [Item; 25] = [
     tall("paste", "Nalepi", "Paste"),
     small("cut", "Iseci, Ctrl+X", "Cut, Ctrl+X", Top, 24),
     small("copy", "Kopiraj, Ctrl+C", "Copy, Ctrl+C", Low, 24),
+    small("brush", "Četkica: prenesi izgled (dvaput: ostaje)", "Brush: copy the look (twice: it stays)", Top, 24),
     small("style", "Stil pasusa (Tekst, Naslov…)", "The paragraph's style", Top, 96).group(),
     small("font", "Font", "The font", Top, 116),
     small("size", "Veličina slova", "The size of the letters", Top, 44),
@@ -331,6 +332,7 @@ pub fn draw(p: &Page, c: &Canvas, doc: &Doc, s: &Set) {
         "picture" => block.what == What::Picture,
         "codes" => crate::quillcodes::tall() > 0,
         "panel" => crate::quillside::on(),
+        "brush" => crate::quillbrush::held(),
         "headings" => crate::quillnav::on(),
         _ => false,
     };

@@ -481,6 +481,7 @@ fn run() -> Result<i64, Error> {
             }
             match event {
                 Event::Release { .. }
+                | Event::Move { .. }
                 | Event::Colour(_)
                 | Event::Mouse { .. }
                 | Event::Held { .. }
