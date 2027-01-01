@@ -674,7 +674,7 @@ Oko 5 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši
 | 4 | Programi › *Fontovi*; strelice, + i - | svaki font napisan sobom: obično, masno, koso i oboje |
 | 5 | U Peru otvori Word fajl u Arialu ili Timesu sa masnim i kosim slovima | redovi se lome gde i u Wordu; masno je pravo masno |
 | 6 | Izvezi ga kao PDF i otvori u Windowsu | izgleda isto |
-| 7 | Win+L do izgleda Workbench ili Spectrum, pa nazad | tamo ostaju pikselska slova, zatim se vraćaju glatka |
+| 7 | Win+L do izgleda Workbench, Spectrum ili Visok kontrast, pa nazad | tamo ostaju pikselska slova, zatim se vraćaju glatka |
 
 Isto kao lista: 1) pogledaj okolo; 2) izaberi slova; 3) izaberi veličinu; 4) pogledaj fontove; 5) otvori Word fajl; 6) napravi PDF; 7) probaj stari izgled.
 
