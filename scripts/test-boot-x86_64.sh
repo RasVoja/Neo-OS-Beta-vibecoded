@@ -118,11 +118,11 @@ expect "fib(50) = 12586269025"
 expect "Self-test: Rust programs ok"
 expect "Program crash stopped: general protection fault\|Program crash stopped: page fault"
 expect "Grim Reaper: Guru Meditation #0000000[DE]\.[0-9A-F]\{8\}; the system carries on."
-expect "Boot image at 0x[0-9a-f]*: 52 files"
+expect "Boot image at 0x[0-9a-f]*: 75 files"
 expect "bin/hello-rust ("
-expect "Self-test: boot image ok (52 files"
+expect "Self-test: boot image ok (75 files"
 # Step 342: the system volume checked against its SHA-256 list.
-expect "^System volume: 51 files whole (SHA-256), read only."
+expect "^System volume: 74 files whole (SHA-256), read only."
 expect "runner: README says: Neo Boing Platinum OS boot image"
 expect "runner: bin/crash was stopped, as it should be"
 expect "Disk: virtio, [0-9]* sectors"
@@ -201,10 +201,10 @@ input=""
 [ "$status" -eq 33 ] || fail "exit status $status, expected 33"
 expect "Neo DOS 0.7. Type HELP for the commands."
 expect "Files: DIR .vol:. .pattern., TYPE <file>, MORE <file>"
-expect "  BOOT:  *52 files"
+expect "  BOOT:  *75 files"
 expect "  DH0:  *13 files"
 expect "  bin/neodos "
-expect "52 files on BOOT:"
+expect "75 files on BOOT:"
 expect "Neo Boing Platinum OS boot image"
 expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
@@ -3190,6 +3190,8 @@ scan caps ram:j.xml
 fonts boot:README
 fonts boot:fonts/Sysfont.otf
 fonts boot:fonts/NotoSans-Regular.ttf
+fonts list
+fonts check
 sound map ritam 1
 wifi
 jpeg test
@@ -3207,6 +3209,9 @@ expect "^FONTS: boot:README: not a TrueType or OpenType font"
 expect "^boot:fonts/Sysfont.otf: Sysfont"
 expect "^boot:fonts/NotoSans-Regular.ttf: Noto Sans Regular"
 expect "^  Has every Serbian letter, Latin and Cyrillic."
+expect "^  Neo Press Serif    Regular, Bold, Italic, Bold italic"
+expect "^  Noto Sans          Bold italic"
+expect "^FONTS: 13 families lack a face"
 expect "^  Ritam 8 *───> 1"
 expect "^Wi-Fi adapters:"
 expect "^Airplane mode: off"
@@ -3601,7 +3606,7 @@ PY
     expect "^NVMe namespace 2: 128 MiB, 512-byte sectors, a disk of its own, read only."
     expect "^IOSTAT BATCH: [0-9]* files of BOOT: ([0-9]* KiB), sizes in 1 call, first 512 bytes of each ([0-9]* bytes) in 1 call: 2 calls instead of [0-9]*."
     expect "^I/O batches (step 299): 2 calls carried [0-9]* requests"
-    expect "^SYSCHECK: the system is whole: 51 files on BOOT: match their SHA-256 sums."
+    expect "^SYSCHECK: the system is whole: 74 files on BOOT: match their SHA-256 sums."
     expect "^2 NUMA nodes (ACPI SRAT):"
     expect "^  Node 0: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 0 1)"
     expect "^  Node 1: 25[0-9] MiB in [0-9]* ranges*, 2 processors (APIC 2 3)"

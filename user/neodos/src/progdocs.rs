@@ -25,7 +25,7 @@ pub struct Page {
     pub keys_help: Pair,
 }
 
-pub const PAGES: [Page; 35] = [
+pub const PAGES: [Page; 36] = [
     Page {
         keys: &["neodos", "neo dos", "dos", "shell", "terminal"],
         name: ("Neo DOS", "Neo DOS"),
@@ -393,6 +393,27 @@ pub const PAGES: [Page; 35] = [
         keys_help: (
             "Strelice, Enter, A dodaj, Del ukloni svoj, miš, desni klik; FILTERS LIST, ON, OFF, ADD, REMOVE, TEST <fajl>.",
             "Arrows, Enter, A add, Del remove yours, the mouse, right click; FILTERS LIST, ON, OFF, ADD, REMOVE, TEST <file>.",
+        ),
+    },
+    Page {
+        keys: &["fonts", "fontovi"],
+        name: ("Fontovi (FONTS)", "Fonts (FONTS)"),
+        what: (
+            "Svi fontovi za Pero, svaki napisan sobom: obično, masno, koso i oboje.",
+            "Every font Quill has, each written in itself: plain, bold, italic and both.",
+        ),
+        based: (
+            "Neo kod, neo-font.library; fontovi su slobodni: Noto, PT, Liberation, DejaVu i drugi (FONTS:LICENCES.txt).",
+            "Neo's own code, neo-font.library; the fonts are free ones: Noto, PT, Liberation, DejaVu and more (FONTS:LICENCES.txt).",
+        ),
+        first: [
+            ("Strelice ili klik biraju font; desno je kako izgleda.", "Arrows or a click pick a font; its look is at the right."),
+            ("Dole piše koji font zamenjuje, na primer Arial.", "The last line says what it stands in for, such as Arial."),
+            ("Svoj .ttf kopiraj u DH0:Fonts/ i biće na spisku.", "Copy a .ttf of yours to DH0:Fonts/ and it is in the list."),
+        ],
+        keys_help: (
+            "Strelice, + i - veličina, miš, desni klik, Esc; FONTS LIST, FONTS CHECK, FONTS <fajl.ttf>.",
+            "Arrows, + and - the size, the mouse, right click, Esc; FONTS LIST, FONTS CHECK, FONTS <file.ttf>.",
         ),
     },
     Page {
