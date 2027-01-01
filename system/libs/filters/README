@@ -1,0 +1,17 @@
+LIBS:filters/ holds the document formats Quill can read and write beside
+its own (step 1667). A format is two files:
+
+  <name>.format   what it is, in a few lines:
+      name RTF                 its name (ime: in Serbian)
+      en ... / sr ...          one line about it
+      ends rtf                 the endings of its files
+      starts 0 {\rtf           what stands at a place in the file (\x1d: a byte)
+      does read write          or only read
+      program rtf.filter       the program beside it
+  <name>.filter   an ordinary Neo program. It gets one thing as its handle
+                  0: a piece of memory with the document in it and room for
+                  the answer (neo_office::filter::serve does the rest). It
+                  has no disks, no network and no ports.
+
+Your own go into DH0:Filters/ the same way: FILTERS ADD <file.format>.
+Inspired by: Amiga datatypes (1992), AbiWord's import plugins (1998).

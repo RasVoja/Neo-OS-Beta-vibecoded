@@ -17,8 +17,11 @@
 
 pub mod common;
 pub mod docx;
+pub mod filter;
 pub mod mdout;
 pub mod odt;
+pub mod old;
+pub mod rtf;
 pub mod xml;
 
 pub const NAME: &str = "neo-office.library";
@@ -35,6 +38,9 @@ pub enum Error {
     NotOdt,
     /// The text or the file does not fit the buffers.
     TooBig,
+    /// Not of the kind its filter reads.
+    NotMine,
+    Damaged,
 }
 
 /// What reading gave: Markdown bytes, and how many things were left out.
@@ -152,5 +158,7 @@ pub fn picture_file<'a>(
     Some(zip.unpack(&e, out).map(|m| (n, m)).map_err(Error::Zip))
 }
 
+#[cfg(test)]
+mod filter_tests;
 #[cfg(test)]
 mod tests;

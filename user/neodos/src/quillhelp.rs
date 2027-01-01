@@ -23,7 +23,7 @@ use neo_rt::println;
 
 type Pair = (&'static str, &'static str);
 
-const GUIDE: [Pair; 17] = [
+const GUIDE: [Pair; 22] = [
     (
         "Pero je program za pisanje, mali Word: običan tekst (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) i Word (.docx). Vrsta dolazi od imena fajla.",
         "Quill is the writing program, a small word processor: plain text (.txt), Markdown (.md), HTML (.html), LibreOffice (.odt) and Word (.docx). The kind comes from the file's name.",
@@ -39,6 +39,14 @@ const GUIDE: [Pair; 17] = [
     (
         "Sve komande po slovu: F9, pa slovo ili strelice i Enter; red ispod kaže šta svaka radi. Prečice (C) biraju tastere koje već znaš: Neo, Word, WordPerfect ili QL Quill. U istom prozoru svakoj radnji daješ i svoj taster.",
         "Every command by a letter: F9, then a letter or the arrows and Enter; the row below says what each does. Keys (K) picks the keys you already know: Neo, Word, WordPerfect or QL Quill. In the same window you give any action a key of your own.",
+    ),
+    (
+        "Brzi ispravljač radi dok kucaš: \"a\" postaje „a“, -- crta, ... tri tačke, (c) znak ©, posle tačke ide veliko slovo, a nebi postaje ne bi. Ctrl+U vraća samo ispravku. F9, pa U: isključi pravilo ili dodaj svoj par.",
+        "Quick correct works while you type: \"a\" becomes “a”, -- a dash, ... three dots, (c) the sign ©, a capital comes after a full stop, and teh becomes the. Ctrl+U takes only the correction back. F9, then I: switch a rule off or add a pair of your own.",
+    ),
+    (
+        "Gotov tekst na jedan klik: obeleži ga, F9 pa 5, ukucaj ime, Enter. Posle piši ;;ime i razmak, ili ga izaberi u istoj listi; ;;danas stavlja datum. Desni klik na englesku reč, pa Sinonimi, daje druge reči istog značenja.",
+        "Ready text by one click: mark it, F9 then 5, type a name, Enter. Then write ;;name and a space, or pick it in the same list; ;;today puts the date. A right click on an English word, then Synonyms, gives other words of the same meaning.",
     ),
     (
         "Zašto tekst izgleda baš tako: Alt+F3 (ili desni klik) otvara traku ispod strane, sa obojenom oznakom za svaki format. Klikni oznaku: Del briše format a reči ostaju, Enter ili drugi klik ga menja.",
@@ -89,12 +97,24 @@ const GUIDE: [Pair; 17] = [
         "The pictures of a Word or LibreOffice document are in the folder name.files beside it while you change it; saving puts them back in the document.",
     ),
     (
+        "RTF se otvara i čuva kao svaki drugi dokument. Stari dokumenti (QL Quill, WordStar, ProWrite, Amiga tekst, ispis za štampač, YUSCII) otvaraju se na dupli klik i nastavljaju kao .odt; original ostaje. Šta Pero čita bira se u Podešavanja › Korisnik i profili › Formati dokumenata.",
+        "RTF opens and saves like any other document. Old documents (QL Quill, WordStar, ProWrite, Amiga text, a printer's text, YUSCII) open with a double click and go on as .odt; the original stays. What Quill reads is chosen in Prefs › User and profiles › Document formats.",
+    ),
+    (
+        "Režim pisanja (F11, ili F9 pa 7): strana preko celog ekrana, red koji pišeš ostaje u sredini, ostali pasusi blede, a obaveštenja čekaju. Dole su zvuk pisaće mašine, boja papira, bleđenje i reči današnjeg dana; klik menja svako. F11 ili Esc vraća prozor.",
+        "Writing mode (F11, or F9 then 7): the page over the whole screen, the line you write stays in the middle, the other paragraphs fade, and notifications wait. At the bottom are the typewriter sound, the paper, the fading and the words of today; a click changes each. F11 or Esc brings the window back.",
+    ),
+    (
+        "Makro (F9 pa 8): Enter na Snimi nov makro, pa radi šta inače radiš; dugme REC ili opet F9 i 8 završava i pita za ime. Enter na imenu ga pušta, T mu daje taster. Pamte se tasteri i ono što izabereš u listama, a mesto koje klikneš mišem ne: po tekstu idi strelicama.",
+        "A macro (F9 then 8): Enter on Record a new macro, then do what you do; the REC button or F9 and 8 again ends it and asks for a name. Enter on a name plays it, T gives it a key. Keys and what you pick in lists are kept, but not the place you click with the mouse: move in the text with the arrows.",
+    ),
+    (
         "Brzo pisanje bez imena: PERO PIŠI <tekst> čuva u DH0:Documents/ sa imenom iz prvog reda.",
         "Quick writing without a name: QUILL WRITE <text> keeps it in DH0:Documents/, named from the first line.",
     ),
 ];
 
-const REFERENCE: [Pair; 45] = [
+const REFERENCE: [Pair; 51] = [
     (
         "QUILL OPEN <fajl> [PAGE|DRAFT|MARKS]  prozor za pisanje",
         "QUILL OPEN <file> [PAGE|DRAFT|MARKS]  the writing window",
@@ -138,6 +158,27 @@ const REFERENCE: [Pair; 45] = [
         "QUILL KEYS NEO|WORD|WP|QL|LIST, QUILL KEYS SET ctrl+d=footnote",
         "QUILL KEYS NEO|WORD|WP|QL|LIST, QUILL KEYS SET ctrl+d=footnote",
     ),
+    (
+        "QUILL FIX ON|OFF|LIST, ADD nebi ne bi, DASHES OFF, TRY \"a -- b\"",
+        "QUILL FIX ON|OFF|LIST, ADD teh the, DASHES OFF, TRY \"a -- b\"",
+    ),
+    (
+        "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   fraze (;;tel)",
+        "QUILL PHRASE LIST, ADD tel \"011 123\", SHOW, DELETE   phrases (;;tel)",
+    ),
+    (
+        "FILTERS LIST, ON|OFF rtf, ADD ime.format, TEST fajl; QUILL EXPORT x.md RTF",
+        "FILTERS LIST, ON|OFF rtf, ADD name.format, TEST file; QUILL EXPORT x.md RTF",
+    ),
+    (
+        "QUILL MACRO LIST|SHOW, PLAY ime fajl, KEY ime ctrl+m; ADDRESS QUILL \"bold\"",
+        "QUILL MACRO LIST|SHOW, PLAY name file, KEY name ctrl+m; ADDRESS QUILL \"bold\"",
+    ),
+    (
+        "QUILL WRITE MODE <fajl>, ON|OFF, SOUND ON, PAPER NIGHT, GOAL 500",
+        "QUILL WRITE MODE <file>, ON|OFF, SOUND ON, PAPER NIGHT, GOAL 500",
+    ),
+    ("SYNONYM quick           sinonimi engleske reči", "SYNONYM quick           synonyms of an English word"),
     (
         "QUILL CODES ON|OFF, QUILL CODES <fajl>   oznake ispod strane; ispis",
         "QUILL CODES ON|OFF, QUILL CODES <file>   codes under the page; a list",

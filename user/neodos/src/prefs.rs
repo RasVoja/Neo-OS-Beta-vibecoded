@@ -73,7 +73,7 @@ const HUBS: [(&str, &str, (&str, &str), &[(&str, &str)]); 8] = [
     ("privacy", "privatnost", ("Privatnost i bezbednost", "Privacy and security"), &[PRIVACY]),
 ];
 
-const PREFS: [Pref; 68] = [
+const PREFS: [Pref; 69] = [
     // Step 1563.
     p(
         LOOK,
@@ -511,6 +511,14 @@ const PREFS: [Pref; 68] = [
         "shelf",
         "TREASURY ADD|REMOVE <group>",
         "riznica treasury programi apps paketi packages",
+        false,
+    ),
+    p(
+        LOOK,
+        ("Slova sistema", "The system's letters"),
+        "sysfont",
+        "FONTS SYSTEM \"Noto Sans\"|\"PT Sans\"|Inter|OFF 9..12",
+        "font fontovi slova letters menus meniji smooth glatka veličina size",
         false,
     ),
     p(LOOK, ("Fontovi", "Fonts"), "", "FONTS <file.ttf>", "font fontovi slova letters dejavu liberation", false),

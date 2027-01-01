@@ -703,6 +703,10 @@ impl Paint for Pixels<'_> {
     fn text(&mut self, x: i32, y: i32, s: &str, role: Role) {
         self.0.text(x, y, s, 1, role_rgb(role));
     }
+    fn label(&mut self, x: i32, y: i32, s: &str, role: Role, (room, _): (i32, i32)) {
+        let x = if room > 0 { x + (room - neo_gfx::label_width(s)) / 2 } else { x };
+        self.0.label(x, y, s, role_rgb(role));
+    }
 }
 
 /// The root objects, one under the other: their ids and the size they need.

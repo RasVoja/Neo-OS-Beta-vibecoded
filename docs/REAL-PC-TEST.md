@@ -630,6 +630,97 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gt. Smooth letters and real bold (1 January 2027, round 120)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the menus, the Bar and Prefs | smooth letters, nothing cut off or running over its edge |
+| 2 | Prefs › Look › *Letters*: PT Sans, Inter, then Neo 8x16, then the one you like | everything changes at once; write down which reads best on your screen |
+| 3 | *Size of the letters* 9, then 12 | everything still fits; write down where it does not |
+| 4 | Programs › *Fonts*; arrows, + and - | each font in itself, plain, bold, italic and both |
+| 5 | In Quill open a Word file written in Arial or Times with bold and italics | the lines break where they do in Word; the bold is real bold |
+| 6 | Export it as PDF and open that in Windows | it looks the same |
+| 7 | Win+L to Workbench, Spectrum or High contrast, and back | there the pixel letters stay, then the smooth ones return |
+
+The same as a list: 1) look around; 2) choose letters; 3) choose a size; 4) look at the fonts; 5) open a Word file; 6) make a PDF; 7) try an old look.
+
+## 4gs. Quill: RTF and old documents (1 January 2027, round 119)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far, and the old formats only on samples we made ourselves, so an old file of yours is worth the most. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Windows make a document in WordPad or Word with a heading, bold words and a table, save it as `.rtf` on a stick; in Neo double-click it | it opens in Quill, looking the same |
+| 2 | Change a word, Ctrl+S, open it again in Windows | the change is there, the rest is as it was |
+| 3 | Prefs › User and profiles › *Document formats* | the list; Enter turns RTF off and on |
+| 4 | If you have an old file (QL Quill, WordStar, Amiga, YUSCII): double-click it | words, headings and bold are there; *the original stays, this is a new ODT* at the lower right |
+| 5 | `FILTERS TEST <that file>` | its name and the first lines; write down what it says if something is wrong |
+| 6 | `FONTS`, and change the font in Quill | all fonts are there and open quickly (they are packed in a new way) |
+
+The same as a list: 1) open an RTF; 2) change and save it; 3) look at the formats; 4) open an old file; 5) ask what reads it; 6) look at the fonts.
+
+## 4gr. Quill: macros (1 January 2027, round 118)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill F9, 8, Enter on *Record a new macro* | a red *REC* at the top right |
+| 2 | Type your name, Enter, then F9, T and *Heading 1*, then type `Diary` | writing works as always |
+| 3 | Click *REC*, type `diary`, Enter | *Kept* |
+| 4 | T, then Ctrl+D; Esc | the key stands beside the name |
+| 5 | On a new line press Ctrl+D | it all happens again, the heading is a heading |
+| 6 | In Neo DOS `QUILL MACRO SHOW diary` | a readable program with `ADDRESS QUILL` |
+
+The same as a list: 1) begin the record; 2) work; 3) end it; 4) give it a key; 5) play it; 6) look at the program.
+
+## 4gq. Quill: the writing mode (1 January 2027, round 117)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open a longer document in Quill, press F11 | the page over the whole screen, the other paragraphs fade, one quiet row at the bottom |
+| 2 | Go down with the arrow, then type | the line you write stays in the middle of the screen, without stutter |
+| 3 | Click *sound* at the bottom and type | a quiet typewriter, a different sound on Enter |
+| 4 | Click *paper* twice | cream, then night: a dark page, light letters, pictures almost the same |
+| 5 | Click *words today* | a goal of 250, then 500; the number grows as you type |
+| 6 | F11, then F11 again and Esc | each time the window as it was, and the document stays open |
+
+The same as a list: 1) F11; 2) the line in the middle; 3) sound; 4) paper; 5) goal; 6) back to the window.
+
+## 4gp. Quill: phrases and synonyms (1 January 2027, round 116)
+
+About 5 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In a document type `;;today` and a space | today's date |
+| 2 | Write your name and phone, mark them, F9, 5, type `sign`, Enter, Esc | *Kept* |
+| 3 | On a new line type `;;sign` and a space | your name and phone |
+| 4 | F9, 5; the arrows; Enter | the phrase picked goes in |
+| 5 | Type `a quick walk`; right click on *quick* › *Synonyms…*; click *speedy* | *a speedy walk* |
+| 6 | The same on a Serbian word | *No synonyms for this word*, or the row is grey |
+
+The same as a list: 1) the date; 2) keep a phrase; 3) call it; 4) pick from the list; 5) a synonym; 6) a word that has none.
+
+## 4go. Quill: quick correct (1 January 2027, round 115)
+
+About 5 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open a document and type `He said "hi" -- ok...` and a space | curly quotes, a dash, three dots; a note at the bottom says what changed |
+| 2 | Type `teh`, a space, then Ctrl+U | *the*, and after Ctrl+U *teh* again |
+| 3 | Type `End. then` | *End. Then* |
+| 4 | F9, I; click *Dashes*; × ; type `a -- b` | the two hyphens stay |
+| 5 | F9, I; type `omw on my way`, Enter; Esc; type `omw` and a space | *on my way* |
+| 6 | Prefs › Language and keyboard › *Quill: quick correct* › Off, open Quill again | nothing is corrected |
+
+The same as a list: 1) quotes, dash, dots; 2) undo one correction; 3) the capital; 4) a rule off; 5) a pair of your own; 6) Prefs.
+
 ## 4gn. Quill: the command line and your keys (1 January 2027, round 114)
 
 About 10 minutes. Tried so far only in tests and in QEMU. **Write down your BitLocker recovery key before testing.**

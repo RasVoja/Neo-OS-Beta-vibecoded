@@ -1056,15 +1056,15 @@ impl Page {
             Ask::Picture => tr("Fajl slike: ", "Picture file: "),
             Ask::Words => tr("Potpis slike: ", "Words under it: "),
         };
-        let x = c.text(8, y + 3, head.as_str(), 1, INK);
+        let x = c.label(8, y + 3, head.as_str(), INK);
         // The end of a long address is what is being typed.
         let t = self.asked();
         let skip = t.chars().count().saturating_sub(28);
         let from = t.char_indices().nth(skip).map_or(t.len(), |k| k.0);
-        let x = c.text(x, y + 3, &t[from..], 1, INK);
+        let x = c.label(x, y + 3, &t[from..], INK);
         c.rect(x, y + 3, 2, LH, ACCENT);
         let hint = tr("Enter stavlja · Esc odustaje", "Enter puts in · Esc cancels");
-        c.text(w() - 40 - hint.as_str().chars().count() as i32 * 8, y + 3, hint.as_str(), 1, MUTED);
+        c.label(w() - 40 - neo_gfx::label_width(hint.as_str()), y + 3, hint.as_str(), MUTED);
     }
 }
 

@@ -195,7 +195,7 @@ impl Sheet<'_> {
             if matches!(ch, '\t' | '\n' | neo_page::OBJECT) {
                 continue;
             }
-            let (k, g) = quillfont::find(f.font as usize, ch);
+            let (k, g) = quillfont::find(f, ch);
             let Some(o) = quillfont::outline(k) else { continue };
             if now != Some(k) {
                 if now.is_some() {
@@ -203,7 +203,8 @@ impl Sheet<'_> {
                 }
                 now = Some(k);
                 self.c.color(f.color, "rg");
-                if f.bold {
+                let (thick, lean) = quillfont::lacks(f, k);
+                if thick {
                     // Quill thickens the regular letters, here as there.
                     self.c.color(f.color, "RG");
                     self.c.num((size * 5 / 24).max(10));
@@ -213,7 +214,7 @@ impl Sheet<'_> {
                 }
                 let _ = write!(self.c, "BT /F{} ", k);
                 self.c.pt(size);
-                let _ = write!(self.c, "Tf 1 0 {} 1 ", if f.italic { "0.21" } else { "0" });
+                let _ = write!(self.c, "Tf 1 0 {} 1 ", if lean { "0.21" } else { "0" });
                 self.c.pt(x);
                 self.c.pt(yy);
                 self.c.raw(b"Tm [");
@@ -391,7 +392,7 @@ impl Sheet<'_> {
 fn ps_name(k: usize) -> Txt {
     let mut t = Txt::new();
     t.push("NEOQLL+");
-    for ch in quillfont::names()[k].as_str().chars().filter(|c| c.is_ascii_alphanumeric()) {
+    for ch in quillfont::face_name(k).chars().filter(|c| c.is_ascii_alphanumeric()) {
         t.push(ch.encode_utf8(&mut [0; 4]));
     }
     t
@@ -403,14 +404,14 @@ pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
     let mut page = Moment::new(1 << 20)?;
     let mut links = Moment::new(64 << 10)?;
     let mut work = Moment::new(4 << 20)?;
-    let mut fonts = Moment::new(quillfont::MOST * core::mem::size_of::<Used>())?;
+    let mut fonts = Moment::new(quillfont::FACES * core::mem::size_of::<Used>())?;
     let mut signs = Moment::new(4096 * core::mem::size_of::<Sign>())?;
     let mut table = Moment::new(core::mem::size_of::<Objects>())?;
     // Safe: each block is page aligned, zeroed and long enough, and zeroes
     // are a good value of all three.
     let (used, signs, obj) = unsafe {
         (
-            core::slice::from_raw_parts_mut(fonts.as_mut_ptr() as *mut Used, quillfont::MOST),
+            core::slice::from_raw_parts_mut(fonts.as_mut_ptr() as *mut Used, quillfont::FACES),
             core::slice::from_raw_parts_mut(signs.as_mut_ptr() as *mut Sign, 4096),
             &mut *(table.as_mut_ptr() as *mut Objects),
         )
@@ -464,8 +465,8 @@ pub fn pdf(s: &Set, file: &str) -> Option<(i32, usize)> {
         now += 1;
     }
     // The fonts, each with only the letters used.
-    let mut first = [0u16; quillfont::MOST];
-    for k in 0..quillfont::MOST {
+    let mut first = [0u16; quillfont::FACES];
+    for k in 0..quillfont::FACES {
         if !book.signs[..book.signs_n].iter().any(|x| x.font as usize == k) {
             continue;
         }

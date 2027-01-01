@@ -1378,7 +1378,7 @@ pub fn convert(shell: &Shell, arg: &str) {
         return;
     }
     let (Some(file), Some(kind)) = (file, kind) else {
-        println!("CONVERT <{}> TO CYR|LAT|TSV|CSV|TXT|HTML|MD|DOCX|ODT", tr("fajl", "file"));
+        println!("CONVERT <{}> TO CYR|LAT|TSV|CSV|TXT|HTML|MD|DOCX|ODT|RTF", tr("fajl", "file"));
         println!(
             "{}",
             tr(
@@ -1389,7 +1389,7 @@ pub fn convert(shell: &Shell, arg: &str) {
         return;
     };
     // Step 766: a DOCX or ODT is Markdown from here on.
-    let office = crate::office::kind(file).is_some();
+    let office = crate::office::known(shell, file).is_some();
     let n = if office {
         let Some(n) = crate::office::read_md(shell, file, big()) else { return };
         n
@@ -1401,8 +1401,12 @@ pub fn convert(shell: &Shell, arg: &str) {
         n
     };
     let src = core::str::from_utf8(&big()[..n]).unwrap_or("");
-    if word_is(kind, &["docx", "odt", "word", "libreoffice"]) {
-        let ext = if word_is(kind, &["odt", "libreoffice"]) { "odt" } else { "docx" };
+    if word_is(kind, &["docx", "odt", "word", "libreoffice", "rtf"]) {
+        let ext = match () {
+            _ if word_is(kind, &["odt", "libreoffice"]) => "odt",
+            _ if word_is(kind, &["rtf"]) => "rtf",
+            _ => "docx",
+        };
         let mut name = crate::Txt::new();
         with_ext(&mut name, file, ext);
         if name.as_str().eq_ignore_ascii_case(file) {

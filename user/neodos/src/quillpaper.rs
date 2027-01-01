@@ -12,7 +12,7 @@
 use crate::quillbig::{Big, Near};
 use crate::quillfont::{self, Fonts};
 use crate::quillwin::{h, w, Doc, ACCENT, INK, LH, MUTED, SELECT, TB};
-use crate::Shell;
+use crate::{quillwrite, Shell};
 use neo_gfx::{contrast, Canvas};
 use neo_page::big::Laid;
 use neo_page::rich::{self, Align, Border, Paper, Sheet, Style};
@@ -201,6 +201,9 @@ impl<'a> Set<'a> {
 }
 
 pub fn top(ruler: bool) -> i32 {
+    if quillwrite::on() {
+        return 0;
+    }
     TB + crate::quillpage::SB + if ruler { RULER } else { 0 }
 }
 
@@ -332,13 +335,16 @@ impl Place {
         let all = self.px(total.pages * (p.h + GAP) - GAP) + 2 * ROOM;
         let (cy, ch) = (self.px(cur.y) + ROOM, self.px(cur.h).max(8));
         if follow {
-            if cy - 12 < self.top {
+            if quillwrite::on() {
+                // Step 1665: the line being written stays in the middle.
+                self.top = cy + ch / 2 - self.seen() / 2;
+            } else if cy - 12 < self.top {
                 // A page's first row shows the paper's edge too.
                 let edge = self.px(cur.page * (p.h + GAP));
                 self.top =
                     if cy - edge < self.seen() - 40 && cy - self.px(p.top) - ROOM - edge < 24 { edge } else { cy - 12 };
             }
-            if cy + ch + 12 > self.top + self.seen() {
+            if !quillwrite::on() && cy + ch + 12 > self.top + self.seen() {
                 self.top = cy + ch + 12 - self.seen();
             }
             let (cx, x0) = (self.px(cur.x), self.x0(p));
@@ -348,15 +354,17 @@ impl Place {
                 self.left = Some(cx + 60 - w());
             }
         }
-        self.top = self.top.clamp(0, (all - self.seen()).max(0));
+        // In the writing mode the first and last line reach the middle too.
+        let room = if quillwrite::on() { self.seen() / 2 } else { 0 };
+        self.top = self.top.clamp(-room, (all - self.seen()).max(0) + room);
         let (x0, y0, seen) = (self.x0(p), self.yy(), self.seen());
         c.set_clip((0, self.y0(), w(), seen));
-        c.rect(0, self.y0(), w(), seen, DESK);
+        c.rect(0, self.y0(), w(), seen, if quillwrite::on() { PAPER } else { DESK });
         let (pw, ph) = (self.px(p.w), self.px(p.h));
         let title = titled(s);
         for k in 0..total.pages {
             let y = y0 + self.px(k * (p.h + GAP));
-            if y + ph < self.y0() || y > self.y0() + seen {
+            if quillwrite::on() || y + ph < self.y0() || y > self.y0() + seen {
                 continue;
             }
             c.paint(x0 + 3, y + 3, pw, ph, 0x8E8A80);
@@ -364,6 +372,7 @@ impl Place {
             c.frame(x0 - 1, y - 1, pw + 2, ph + 2, LINE);
             self.head(c, s, k, total.pages, title, (x0, y));
         }
+        let (here, mut lit) = (s.block(doc.at).inner, (i32::MAX, i32::MIN));
         let (from, to) = (self.tw(self.y0() - y0) - 400, self.tw(self.y0() + seen - y0) + 400);
         s.near(Near::Y(from, to), &mut |r| {
             let (_, ay, _, ah) = r.around;
@@ -371,12 +380,28 @@ impl Place {
                 return;
             }
             self.row(c, s, r, sel, doc.at, (x0, y0));
+            if r.block.inner == here {
+                lit = (lit.0.min(y0 + self.px(r.y) - 4), lit.1.max(y0 + self.px(r.y + r.h) + 4));
+            }
         });
+        if quillwrite::on() {
+            quillwrite::dress(c, (0, self.y0(), w(), seen), lit);
+        }
+        if quillwrite::night() {
+            s.near(Near::Y(from, to), &mut |r| {
+                if r.block.what == neo_page::What::Picture {
+                    self.row(c, s, r, sel, doc.at, (x0, y0));
+                    let (x, y, wide, high) = r.around;
+                    let part = (x0 + self.px(x), y0 + self.px(y), self.px(wide), self.px(high));
+                    c.tint(part, (170, 170, 170));
+                }
+            });
+        }
         // The cursor: a thin bar as high as its letters.
         let y = y0 + self.px(cur.y);
         c.paint(x0 + self.px(cur.x) - 1, y, 2, ch, contrast::ink(ACCENT));
         c.clear_clip();
-        if self.ruler {
+        if self.ruler && !quillwrite::on() {
             crate::quillstyle::draw_ruler(c, self, s, doc);
         }
     }

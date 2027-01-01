@@ -55,12 +55,18 @@ impl<'a> File<'a> {
     /// image as `bin/<name>.z` (Neo Zen, step 401: BOOT: stays small): a
     /// 4-byte little-endian length, then raw LZMA (round 104). They show under
     /// their own names and are unpacked once, on first use, into memory
-    /// kept for as long as the system runs.
+    /// kept for as long as the system runs. Any other file may be packed
+    /// the same way as `<name>.lz` (round 119: fonts, filters).
     pub fn bytes(&self) -> &'a [u8] {
         if !self.packed {
             return self.data;
         }
         unpacked(self.name(), self.data).unwrap_or(&[])
+    }
+
+    /// How the file is kept, when it is packed (see `later`).
+    pub fn packed(&self) -> Option<&'a [u8]> {
+        self.packed.then_some(self.data)
     }
 
     /// The file's own name without its directory ("hello-rust").
@@ -74,6 +80,16 @@ impl<'a> File<'a> {
 /// The programs unpacked so far: name and bytes.
 static UNPACKED: SpinLock<alloc::vec::Vec<(alloc::string::String, &'static [u8])>> =
     SpinLock::new(alloc::vec::Vec::new());
+
+/// A packed file's length, known without unpacking it.
+pub fn long(packed: &[u8]) -> usize {
+    packed.get(..4).map_or(0, |b| u32::from_le_bytes([b[0], b[1], b[2], b[3]]) as usize)
+}
+
+/// A packed file's contents, unpacked once.
+pub fn later(name: &str, packed: &[u8]) -> &'static [u8] {
+    unpacked(name, packed).unwrap_or(&[])
+}
 
 fn unpacked(name: &str, packed: &[u8]) -> Option<&'static [u8]> {
     if let Some(&(_, d)) = UNPACKED.lock().iter().find(|(n, _)| n == name) {
@@ -209,11 +225,15 @@ impl<'a> Iterator for Entries<'a> {
             name.copy_within(skip..n, 0);
             let mut base = c_field(&h[0..100]);
             let mut name_len = name_len;
-            let packed = name[..name_len].starts_with(b"bin/") && name[..name_len].ends_with(b".z");
-            if packed {
-                name_len -= 2;
-                base = &base[..base.len().saturating_sub(2)];
-            }
+            let n = &name[..name_len];
+            let cut = match () {
+                _ if n.starts_with(b"bin/") && n.ends_with(b".z") => 2,
+                _ if n.ends_with(b".lz") => 3,
+                _ => 0,
+            };
+            let packed = cut > 0;
+            name_len -= cut;
+            base = &base[..base.len().saturating_sub(cut)];
             return Some(Ok(File { name, name_len, base, data: &self.data[body..end], packed }));
         }
     }

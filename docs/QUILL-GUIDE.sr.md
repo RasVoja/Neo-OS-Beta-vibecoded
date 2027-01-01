@@ -62,8 +62,9 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 | Šta | Stanje | Korak | Preporuka za krajnjeg korisnika |
 | --- | --- | --- | --- |
 | DOCX i ODT u samom Quill-u | **Danas** | Quill-ova polovina 766 | svakodnevna pisma, seminarski, CV: Quill je dovoljan |
-| RTF | **Plan, 1.0** | ostatak 766 (oko 0,5 č-m) | do tada RTF snimite kao DOCX u drugom programu |
-| Stari `.doc` | **Plan** (sopstveni čitači starih dokumenata, 1668, usvojeno) | Quill danas kaže da ga još ne čita i šta da uradite | tražite od pošiljaoca `.docx` ili PDF |
+| RTF | **Da** (runda 119) | korak 1667, dodatak u `LIBS:filters/` | otvara se i čuva kao `.docx` |
+| QL Quill, WordStar, ProWrite, Amiga tekst, YUSCII | **Da, čitanje** (runda 119) | korak 1668; iz Wordworth-a i Final Writer-a samo reči | nastavlja kao `.odt`, original ostaje |
+| Stari binarni Word `.doc` | **Još ne** (nije u 1668, koji pokriva starije programe) | Quill danas kaže da ga još ne čita i šta da uradite | tražite od pošiljaoca `.docx` ili PDF |
 | *Pretvori u…* preko LibreOffice-a u pozadini i Pandoc-a | **Plan** (1338: `CONVERT <fajl>` i `CONVERT TO HTML` su kodirani, deo sa LibreOffice-om nije) | 1338 | — |
 | *Otvori u LibreOffice-u* za ono što Quill ne može da sačuva | **Plan** | 766, uz Linux kutiju | — |
 | LibreOffice sa Neo licem (Neo stil, meniji, prozor za fajlove, srpski šabloni na oba pisma) | **Plan, 1.1** | 1090 | za tabele i prezentacije, kad stigne |
@@ -76,7 +77,7 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 | Granica | Kad nestaje | Preporuka za krajnjeg korisnika |
 | --- | --- | --- |
 | jedan dokument do 46 KiB teksta u prozoru (oko 20 strana) | **Plan**, 1660 veliki dokumenti (usvojeno, prvi u sledećem Quill bloku) | dugu knjigu podelite na poglavlja, svako u svom fajlu |
-| podebljano i kurziv napravljeni od običnih slova | **Plan**, 1686 prava slova (usvojeno) | štampa se dobro; za korice knjige izvezite u PDF i proverite |
+| podebljano i kurziv | **Danas** (runda 120), 1686 prava slova fonta | Programi › *Fontovi* pokazuju koji font ima koji rez; gde ga nema, Pero samo podeblja ili nagne obična |
 | Neo još sam ne šalje posao štampaču | **Plan**, 708 do 711 (HP LaserJet) | izvezite u PDF i štampajte sa telefona ili drugog računara, ili kopirajte `.pcl` |
 | komentari, kolone, praćene izmene | **Plan, 1.1**, 1612 i 1613 | sačuvajte `.orig.docx` koji je Quill napravio i njega vratite |
 | prave fusnote u DOCX/ODT (danas: tekst na kraju sa podignutim brojem) | **Plan** | dovoljno za seminarski; za diplomski proverite sa profesorom |

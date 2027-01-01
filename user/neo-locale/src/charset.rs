@@ -148,7 +148,7 @@ fn table(c: Charset) -> Option<&'static [u16; 128]> {
 }
 
 /// One byte of a single-byte set as a character.
-fn decode_byte(c: Charset, b: u8) -> char {
+pub fn decode_byte(c: Charset, b: u8) -> char {
     if c == Charset::Yuscii {
         return YU.iter().find(|(k, _)| *k == b).map(|(_, ch)| *ch).unwrap_or(b as char);
     }

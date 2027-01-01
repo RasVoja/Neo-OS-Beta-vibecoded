@@ -3,9 +3,9 @@ use super::*;
 use std::string::String;
 use std::vec;
 
-const MD: &str = "# Pismo iz Nea\n\nDraga Dijana, ovo je **debelo**, ovo *kurziv* i `kod`.\nNovi red u istom pasusu.\n\n## Spisak\n\n- jabuke\n- kruške\n  - viljamovke\n1. prvo\n2. drugo\n\n> Citat iz knjige\n\nLink: [Neo](https://example.org/neo?a=1&b=2)\n\n| Ime | Grad |\n|---|---|\n| Vojin | Beograd |\n| Ана | Ниш |\n\n```\nDIR DH0:\n```\n\nĆirilica: Ђурђевдан, čćžšđ.\n";
+pub const MD: &str = "# Pismo iz Nea\n\nDraga Dijana, ovo je **debelo**, ovo *kurziv* i `kod`.\nNovi red u istom pasusu.\n\n## Spisak\n\n- jabuke\n- kruške\n  - viljamovke\n1. prvo\n2. drugo\n\n> Citat iz knjige\n\nLink: [Neo](https://example.org/neo?a=1&b=2)\n\n| Ime | Grad |\n|---|---|\n| Vojin | Beograd |\n| Ана | Ниш |\n\n```\nDIR DH0:\n```\n\nĆirilica: Ђурђевдан, čćžšđ.\n";
 
-const EXPECT: &str = "# Pismo iz Nea\n\nDraga Dijana, ovo je **debelo**, ovo *kurziv* i `kod`. Novi red u istom pasusu.\n\n## Spisak\n\n- jabuke\n- kruške\n  - viljamovke\n\n1. prvo\n2. drugo\n\n> Citat iz knjige\n\nLink: [Neo](https://example.org/neo?a=1&b=2)\n\n| Ime | Grad |\n|---|---|\n| Vojin | Beograd |\n| Ана | Ниш |\n\n```\nDIR DH0:\n```\n\nĆirilica: Ђурђевдан, čćžšđ.\n";
+pub const EXPECT: &str = "# Pismo iz Nea\n\nDraga Dijana, ovo je **debelo**, ovo *kurziv* i `kod`. Novi red u istom pasusu.\n\n## Spisak\n\n- jabuke\n- kruške\n  - viljamovke\n\n1. prvo\n2. drugo\n\n> Citat iz knjige\n\nLink: [Neo](https://example.org/neo?a=1&b=2)\n\n| Ime | Grad |\n|---|---|\n| Vojin | Beograd |\n| Ана | Ниш |\n\n```\nDIR DH0:\n```\n\nĆirilica: Ђурђевдан, čćžšđ.\n";
 
 fn round(kind: Kind, md: &str) -> (String, usize) {
     let mut scratch = vec![0u8; 1 << 20];
@@ -145,7 +145,7 @@ fn too_small_buffer() {
 }
 
 /// Everything step 1600 adds, there and back.
-const RICH: &str = "---\npage: A5 landscape\nmargins: 2cm 1.5cm 2cm 3cm\nheader: Izveštaj |  | strogo\nfooter: | strana {page} od {pages} |\nfirst-page: clean\nstyle.h1: size=30 color=#2040a0\n---\n\n{.title}\nGodišnji izveštaj\n\n# Uvod\n\n{.justify line=1.5 before=6pt first=1cm}\nPrihod je [porastao]{font=\"Open Sans\" size=14 color=#c00000} za **5** i [~~pao~~]{.u} za H[2]{.sub}O, [*žuto*]{mark=#fff200} polje.\n\n{.center .newpage}\nNa sredini\n\n{tabs=5cm,14cm:r}\nPotpis\t[ime]{.u}\tdatum\n\n{.note}\nNapomena uz tekst.\n\n{.light cols=3cm,5cm,4cm}\n| Stavka | Opis | Cena |\n|---|:-:|--:|\n| Sto || 100 |\n| Stolica | drvena | 40 |\n| ^^ | plastična | 20 |\n\n{width=5cm}\n![Naš sto](slike/image1.png)\n\nKraj.\n";
+pub const RICH: &str = "---\npage: A5 landscape\nmargins: 2cm 1.5cm 2cm 3cm\nheader: Izveštaj |  | strogo\nfooter: | strana {page} od {pages} |\nfirst-page: clean\nstyle.h1: size=30 color=#2040a0\n---\n\n{.title}\nGodišnji izveštaj\n\n# Uvod\n\n{.justify line=1.5 before=6pt first=1cm}\nPrihod je [porastao]{font=\"Open Sans\" size=14 color=#c00000} za **5** i [~~pao~~]{.u} za H[2]{.sub}O, [*žuto*]{mark=#fff200} polje.\n\n{.center .newpage}\nNa sredini\n\n{tabs=5cm,14cm:r}\nPotpis\t[ime]{.u}\tdatum\n\n{.note}\nNapomena uz tekst.\n\n{.light cols=3cm,5cm,4cm}\n| Stavka | Opis | Cena |\n|---|:-:|--:|\n| Sto || 100 |\n| Stolica | drvena | 40 |\n| ^^ | plastična | 20 |\n\n{width=5cm}\n![Naš sto](slike/image1.png)\n\nKraj.\n";
 
 struct Two;
 impl common::Files for Two {

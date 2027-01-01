@@ -128,10 +128,10 @@ pub fn draw(c: &Canvas, at: (i32, i32), entries: &[Entry], hover: Option<usize>,
         } else {
             col.muted
         };
-        c.text(x + PAD, ry + 2, e.label, 1, ink);
+        c.label(x + PAD, ry + 2, e.label, ink);
         if !e.key.is_empty() {
-            let kx = x + w - PAD - 8 * chars(e.key);
-            c.text(kx, ry + 2, e.key, 1, if lit { col.page } else { col.muted });
+            let kx = x + w - PAD - crate::label_width(e.key);
+            c.label(kx, ry + 2, e.key, if lit { col.page } else { col.muted });
         }
         if e.line {
             c.rect(x + 8, ry + ROW + GAP / 2, w - 16, 1, col.line);

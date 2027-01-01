@@ -500,11 +500,22 @@ pub fn getc() -> Option<u8> {
 /// With `-device isa-debug-exit,iobase=0xf4,iosize=0x04` QEMU exits with
 /// status (value << 1) | 1, so 0x10 -> 33 means success and 0x11 -> 35 failure.
 /// Without that device this does nothing.
-/// Waits roughly `us` microseconds: a write to port 0x80 (the POST code
-/// port, unused) takes about a microsecond on PC hardware. For short device
-/// waits, before or without the timer.
+/// Waits `us` microseconds, for short device waits. Before the clock is
+/// measured by writes to port 0x80 (the POST code port, unused), about a
+/// microsecond each on PC hardware.
 pub fn delay_us(us: u64) {
-    for _ in 0..us {
+    // Measured against the time stamp counter once its speed is known: a
+    // port write is a microsecond on an old PC, and far less on many new
+    // ones and in an emulator, where the waits came out short.
+    let per = TSC_PER_MS.load(core::sync::atomic::Ordering::Relaxed);
+    if per == 0 {
+        for _ in 0..us {
+            unsafe { outb(0x80, 0) };
+        }
+        return;
+    }
+    let (from, long) = (rdtsc(), (us as u128 * per as u128).div_ceil(1000) as u64);
+    while rdtsc().wrapping_sub(from) < long {
         unsafe { outb(0x80, 0) };
     }
 }

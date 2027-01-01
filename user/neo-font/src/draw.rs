@@ -29,6 +29,8 @@ pub struct Face<'a> {
     pub em: i32,
     pub up: i32,
     pub down: i32,
+    /// How high the small letters, the capitals and `d` are.
+    zones: [i32; 3],
 }
 
 /// A part of an outline, in 1/256 of a pixel; y goes up.
@@ -49,6 +51,8 @@ pub struct Cut {
     pub slant: bool,
     /// Where in a pixel it begins: 0 to 3 quarters.
     pub part: u8,
+    /// Heights moved to whole pixels: for small letters on the screen.
+    pub fit: bool,
 }
 
 /// Where a picture of a letter goes: its box from the line's start.
@@ -71,7 +75,7 @@ impl<'a> Face<'a> {
         if up + down < em / 2 {
             (up, down) = (em * 4 / 5, em / 5);
         }
-        Some(Face {
+        let mut face = Face {
             font,
             glyf: font.table(b"glyf")?,
             loca: font.table(b"loca")?,
@@ -81,7 +85,41 @@ impl<'a> Face<'a> {
             em: em.max(16),
             up,
             down,
-        })
+            zones: [0; 3],
+        };
+        for (k, ch) in ['x', 'H', 'd'].into_iter().enumerate() {
+            face.zones[k] = face.data(font.glyph(ch)).map_or(0, |d| i16at(d, 8));
+        }
+        Some(face)
+    }
+
+    /// A height in font units as 1/256 of a pixel, with the line, the small
+    /// letters and the capitals on whole pixels; the small rise of round
+    /// letters over them is left out.
+    fn fitted(&self, y: i32, num: i64) -> i32 {
+        let plain = |v: i32| (v as i64 * num / self.em as i64) as i32;
+        let near = self.em / 36;
+        if (-near..=0).contains(&y) {
+            return 0;
+        }
+        if y < 0 {
+            return plain(y);
+        }
+        let (mut from, mut at) = (0, 0);
+        for z in self.zones {
+            if z <= from {
+                continue;
+            }
+            let to = (plain(z) + 128) & !255;
+            if (z..=z + near).contains(&y) {
+                return to;
+            }
+            if y < z {
+                return at + ((y - from) as i64 * (to - at) as i64 / (z - from) as i64) as i32;
+            }
+            (from, at) = (z, to);
+        }
+        at + plain(y - from)
     }
 
     /// How far the next letter is, in font units.
@@ -261,7 +299,8 @@ impl<'a> Face<'a> {
             glyph,
             &|x, y| {
                 let x = if cut.slant { x as i64 * 1024 + y as i64 * 213 } else { x as i64 * 1024 };
-                ((x * num / em / 1024) as i32 + shift, (y as i64 * num / em) as i32)
+                let up = if cut.fit { self.fitted(y, num) } else { (y as i64 * num / em) as i32 };
+                ((x * num / em / 1024) as i32 + shift, up)
             },
             0,
             f,

@@ -32,10 +32,12 @@ mod html;
 mod html_out;
 mod lay;
 mod md;
+pub mod quick;
 pub mod rich;
 pub mod sheet;
 #[cfg(test)]
 mod sheet_tests;
+pub mod synonym;
 #[cfg(test)]
 mod tests;
 

@@ -1,31 +1,32 @@
-LICENCES for the fonts in FONTS: (BOOT:fonts/), step 1398.
-Each font ships unchanged. On BOOT: the bigger ones are packed with raw deflate
-(.z); FONTS unpacks them, byte for byte the same font. Taken from the Ubuntu
-packages named below. Sysfont and ChiKareGo2: see README and OFL-Sysfont.txt.
+LICENCES for the fonts in FONTS: (BOOT:fonts/), steps 1398 and 1686.
+PT Sans and PT Serif (PTS55F, PTF55F), IBM Plex Sans, Carlito, Caladea,
+Sysfont and ChiKareGo2 ship unchanged (ChiKareGo2 as TTF; see README and
+OFL-Sysfont.txt). The others are cut smaller by scripts/make-fonts.py: fewer
+letters, no instructions. Where a licence keeps a name for the original, the
+cut font has another name. Anyone may use and change the cut fonts under the
+same licences. On BOOT: the files are packed and seen unpacked.
 
 ========================================================================
-Noto Sans  (NotoSans-Regular.ttf, Ubuntu package fonts-noto-core)
+Noto Sans  (NotoSans-Regular, -Bold, -Italic; cut from Google Fonts)
 Licence: SIL OFL 1.1
-Copyright (from the font): Copyright 2015 Google LLC. All Rights Reserved.
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
 
 ========================================================================
-Noto Serif  (NotoSerif-Regular.ttf, Ubuntu package fonts-noto-core)
+Noto Serif  (NotoSerif-Regular, -Bold, -Italic; cut from Google Fonts)
 Licence: SIL OFL 1.1
-Copyright (from the font): Copyright 2015 Google LLC. All Rights Reserved.
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This Font Software is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. See the SIL Open Font License for the specific language, permissions and limitations governing your use of this Font Software.
 
 ========================================================================
-Open Sans  (OpenSans-Regular.ttf, Ubuntu package fonts-open-sans)
-Licence: Apache License 2.0
-Copyright (from the font): Digitized data copyright © 2010-2011, Google Corporation.
-Licence (from the font): Licensed under the Apache License, Version 2.0
+Open Sans  (OpenSans-Regular.ttf; cut from Google Fonts)
+Licence: SIL OFL 1.1
+Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)
 
 ========================================================================
-Roboto  (Roboto-Regular.ttf, Ubuntu package fonts-roboto-unhinted)
-Licence: Apache License 2.0
-Copyright (from the font): Copyright 2011 Google Inc. All Rights Reserved.
-Licence (from the font): Licensed under the Apache License, Version 2.0
+Roboto  (Roboto-Regular.ttf; cut from Google Fonts)
+Licence: SIL OFL 1.1
+Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)
 
 ========================================================================
 PT Sans  (PTS55F.ttf, Ubuntu package fonts-paratype)
@@ -46,19 +47,19 @@ Copyright (from the font): Copyright 2018 IBM Corp. All rights reserved.
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
 
 ========================================================================
-Inter  (Inter-Regular.otf, Ubuntu package fonts-inter)
+Inter  (Inter-Regular.ttf; cut from Google Fonts)
 Licence: SIL OFL 1.1
-Copyright (from the font): Copyright 2016 The Inter Project Authors
+Copyright 2020 The Inter Project Authors (https://github.com/rsms/inter)
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
 
 ========================================================================
-Fira Code  (FiraCode-Regular.ttf, Ubuntu package fonts-firacode)
+Fira Code  (FiraCode-Regular.ttf; cut from Google Fonts)
 Licence: SIL OFL 1.1
 Copyright (from the font): Copyright 2014-2021 The Fira Code Project Authors (https://github.com/tonsky/FiraCode)
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
 
 ========================================================================
-JetBrains Mono  (JetBrainsMono-Regular.ttf, Ubuntu package fonts-jetbrains-mono)
+JetBrains Mono  (JetBrainsMono-Regular.ttf; cut from Google Fonts)
 Licence: SIL OFL 1.1, as the font says (Debian's copyright file below still lists Apache 2.0)
 Copyright (from the font): Copyright 2020 The JetBrains Mono Project Authors (https://github.com/JetBrains/JetBrainsMono)
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://scripts.sil.org/OFL
@@ -74,6 +75,70 @@ Caladea  (Caladea-Regular.ttf, Ubuntu package fonts-crosextra-caladea)
 Licence: Apache License 2.0
 Copyright (from the font): Copyright 2012 The Caladea Project Authors (https://github.com/huertatipografica/Caladea)
 Licence (from the font): This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: http://scripts.sil.org/OFL
+
+========================================================================
+Neo Vuk Sans, Neo Vuk Serif  (bold, italic, bold italic)
+Licence: SIL OFL 1.1. Cut from PT Sans and PT Serif Web (Google Fonts).
+Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with
+Reserved Font Names "PT Sans", "PT Serif" and "ParaType".
+
+========================================================================
+Neo Press Sans, Neo Press Serif, Neo Press Mono  (as wide as Arial, Times
+New Roman and Courier New)
+Licence: SIL OFL 1.1. Cut from Liberation 2.1.5.
+Digitized data copyright (c) 2010 Google Corporation with Reserved Font
+Arimo, Tinos and Cousine.
+Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.
+
+========================================================================
+DejaVu Sans, DejaVu Sans Mono  (cut from DejaVu 2.37)
+Copyright: Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved. 
+ Bitstream Vera is a trademark of Bitstream, Inc.
+ DejaVu changes are in public domain.
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of the fonts accompanying this license ("Fonts") and associated
+ documentation files (the "Font Software"), to reproduce and distribute the
+ Font Software, including without limitation the rights to use, copy, merge,
+ publish, distribute, and/or sell copies of the Font Software, and to permit
+ persons to whom the Font Software is furnished to do so, subject to the
+ following conditions:
+
+ The above copyright and trademark notices and this permission notice shall
+ be included in all copies of one or more of the Font Software typefaces.
+
+ The Font Software may be modified, altered, or added to, and in particular
+ the designs of glyphs or characters in the Fonts may be modified and
+ additional glyphs or characters may be added to the Fonts, only if the fonts
+ are renamed to names not containing either the words "Bitstream" or the word
+ "Vera".
+
+ This License becomes null and void to the extent applicable to Fonts or Font
+ Software that has been modified and is distributed under the "Bitstream
+ Vera" names.
+
+ The Font Software may be sold as part of a larger software package but no
+ copy of one or more of the Font Software typefaces may be sold by itself.
+
+ THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+ OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT OF COPYRIGHT, PATENT,
+ TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL BITSTREAM OR THE GNOME
+ FOUNDATION BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, INCLUDING
+ ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES,
+ WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF
+ THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE
+ FONT SOFTWARE.
+
+ Except as contained in this notice, the names of Gnome, the Gnome
+ Foundation, and Bitstream Inc., shall not be used in advertising or
+ otherwise to promote the sale, use or other dealings in this Font Software
+ without prior written authorization from the Gnome Foundation or Bitstream
+ Inc., respectively. For further information, contact: fonts at gnome dot
+ org.
+
+Some letters come from Arev: Copyright (c) 2006 by Tavmjong Bah, under the
+same terms with the names "Tavmjong Bah" and "Arev" in place of "Bitstream"
+and "Vera".
 
 ========================================================================
 Debian copyright file of fonts-noto-core:

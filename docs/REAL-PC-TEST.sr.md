@@ -630,6 +630,97 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gt. Glatka slova i prava masna (1. januar 2027, runda 120)
+
+Oko 5 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj menije, Traku i Podešavanja | glatka slova, ništa nije odsečeno niti prelazi ivicu |
+| 2 | Podešavanja › Izgled › *Slova*: PT Sans, Inter, pa Neo 8x16, pa ono koje ti se sviđa | sve se menja odmah; zapiši koji se najbolje čita na tvom ekranu |
+| 3 | *Veličina slova* 9, pa 12 | sve i dalje staje; zapiši gde ne staje |
+| 4 | Programi › *Fontovi*; strelice, + i - | svaki font napisan sobom: obično, masno, koso i oboje |
+| 5 | U Peru otvori Word fajl u Arialu ili Timesu sa masnim i kosim slovima | redovi se lome gde i u Wordu; masno je pravo masno |
+| 6 | Izvezi ga kao PDF i otvori u Windowsu | izgleda isto |
+| 7 | Win+L do izgleda Workbench, Spectrum ili Visok kontrast, pa nazad | tamo ostaju pikselska slova, zatim se vraćaju glatka |
+
+Isto kao lista: 1) pogledaj okolo; 2) izaberi slova; 3) izaberi veličinu; 4) pogledaj fontove; 5) otvori Word fajl; 6) napravi PDF; 7) probaj stari izgled.
+
+## 4gs. Pero: RTF i stari dokumenti (1. januar 2027, runda 119)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini, a stari formati samo na uzorcima koje smo sami napravili, pa tvoj stari fajl vredi najviše. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Windows-u napravi u WordPad-u ili Word-u dokument sa naslovom, jakim rečima i tabelom, sačuvaj kao `.rtf` na stik; u Neu dupli klik | otvara se u Peru i izgleda isto |
+| 2 | Promeni reč, Ctrl+S, pa ga opet otvori u Windows-u | promena je tu, ostalo je kakvo je bilo |
+| 3 | Podešavanja › Korisnik i profili › *Formati dokumenata* | spisak; Enter isključuje i uključuje RTF |
+| 4 | Ako imaš star fajl (QL Quill, WordStar, Amiga, YUSCII): dupli klik | reči, naslovi i jaka slova su tu; dole desno piše *original ostaje kakav je, ovo je novi ODT* |
+| 5 | `FILTERS TEST <taj fajl>` | ime formata i prvi redovi; ako nešto nije dobro, zapiši šta piše |
+| 6 | `FONTS`, pa promeni font u Peru | svi fontovi su tu i otvaraju se brzo (spakovani su na nov način) |
+
+Isto kao lista: 1) otvori RTF; 2) promeni i sačuvaj; 3) pogledaj formate; 4) otvori star fajl; 5) pitaj šta ga čita; 6) pogledaj fontove.
+
+## 4gr. Pero: makroi (1. januar 2027, runda 118)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U Peru F9, 8, Enter na *Snimi nov makro* | gore desno crveno *REC* |
+| 2 | Ukucaj svoje ime, Enter, pa F9, L i *Naslov 1*, pa ukucaj `Dnevnik` | piše se kao i inače |
+| 3 | Klikni *REC*, ukucaj `dnevnik`, Enter | *Sačuvano* |
+| 4 | T, pa Ctrl+D; Esc | taster stoji pored imena |
+| 5 | U novom redu pritisni Ctrl+D | sve se ponovi, naslov je naslov |
+| 6 | U Neo DOS-u `QUILL MACRO SHOW dnevnik` | čitljiv program sa `ADDRESS QUILL` |
+
+Isto kao lista: 1) počni snimak; 2) radi; 3) završi; 4) daj taster; 5) pusti; 6) pogledaj program.
+
+## 4gq. Pero: režim pisanja (1. januar 2027, runda 117)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori duži dokument u Peru, pritisni F11 | strana preko celog ekrana, ostali pasusi blede, dole jedan tih red |
+| 2 | Idi strelicom dole, pa kucaj | red koji pišeš ostaje u sredini ekrana, bez seckanja |
+| 3 | Klikni dole na *zvuk* i kucaj | tih zvuk pisaće mašine, drugačiji na Enter |
+| 4 | Klikni na *papir* dvaput | krem, pa noć: tamna strana, svetla slova, slike skoro iste |
+| 5 | Klikni na *reči danas* | cilj 250, pa 500; broj raste dok kucaš |
+| 6 | F11, pa opet F11 i Esc | svaki put prozor kakav je bio, dokument ostaje otvoren |
+
+Isto kao lista: 1) F11; 2) red u sredini; 3) zvuk; 4) papir; 5) cilj; 6) nazad u prozor.
+
+## 4gp. Pero: fraze i sinonimi (1. januar 2027, runda 116)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | U dokumentu ukucaj `;;danas` i razmak | današnji datum |
+| 2 | Napiši svoje ime i telefon, obeleži ih, F9, 5, ukucaj `potpis`, Enter, Esc | *Sačuvano* |
+| 3 | U novom redu ukucaj `;;potpis` i razmak | tvoje ime i telefon |
+| 4 | F9, 5; strelice; Enter | ubacuje se izabrana fraza |
+| 5 | Ukucaj `a quick walk`; desni klik na *quick* › *Sinonimi (engleski)…*; klikni *speedy* | *a speedy walk* |
+| 6 | Isto na srpskoj reči | *Nema sinonima za ovu reč*, ili je red siv |
+
+Isto kao lista: 1) datum; 2) sačuvaj frazu; 3) pozovi je; 4) izaberi iz liste; 5) sinonim; 6) reč bez sinonima.
+
+## 4go. Pero: brzi ispravljač (1. januar 2027, runda 115)
+
+Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Otvori dokument i ukucaj `Kaže "zdravo" -- dobro...` i razmak | srpski navodnici, crta, tri tačke; poruka na dnu kaže šta je promenjeno |
+| 2 | Ukucaj `nebi`, razmak, pa Ctrl+U | *ne bi*, a posle Ctrl+U opet *nebi* |
+| 3 | Ukucaj `Kraj. onda` | *Kraj. Onda* |
+| 4 | F9, U; klikni *Crte*; × ; ukucaj `a -- b` | dve crtice ostaju |
+| 5 | F9, U; ukucaj `npm na primer`, Enter; Esc; ukucaj `npm` i razmak | *na primer* |
+| 6 | Prefs › Jezik i tastatura › *Pero: brzi ispravljač* › Isključen, otvori Pero ponovo | ništa se ne ispravlja |
+
+Isto kao lista: 1) navodnici, crta, tačke; 2) poništi jednu ispravku; 3) veliko slovo; 4) isključi pravilo; 5) svoj par; 6) Prefs.
+
 ## 4gn. Pero: komandna linija i tvoji tasteri (1. januar 2027, runda 114)
 
 Oko 10 minuta. Do sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**

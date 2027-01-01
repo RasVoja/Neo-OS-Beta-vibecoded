@@ -66,7 +66,7 @@ pub fn folder(file: &str) -> &str {
 
 /// Reads a document's text; how long it is.
 pub fn read(shell: &Shell, file: &str, to: &mut [u8]) -> Option<usize> {
-    if crate::office::kind(file).is_some() {
+    if crate::office::known(shell, file).is_some() {
         return crate::office::read_md(shell, file, to);
     }
     let n = shell.read_all(file, to);
@@ -222,6 +222,17 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     } else if is("keys", "tasteri") {
         // Step 1662.
         crate::quillkeys::dos(shell, rest);
+    } else if is("fix", "ispravljac") {
+        // Step 1663.
+        crate::quillfix::dos(shell, rest);
+    } else if is("macro", "makro") {
+        // Step 1666.
+        if let Some(file) = crate::quillmacro::dos(shell, rest) {
+            crate::quillwin::open(shell, file, None);
+        }
+    } else if is("phrase", "fraza") || is("phrases", "fraze") {
+        // Step 1664.
+        crate::quillphrase::dos(shell, rest);
     } else if is("codes", "oznake") {
         // Step 1661.
         let word = w.next().unwrap_or("");

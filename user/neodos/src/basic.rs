@@ -36,6 +36,20 @@ impl neo_basic::Host for DosHost<'_> {
         out[..n].copy_from_slice(&t.as_str().as_bytes()[..n]);
         n
     }
+    fn synonyms(&mut self, word: &str, out: &mut [u8]) -> usize {
+        crate::quillphrase::basic(self.shell, word, out)
+    }
+    fn formats(&mut self, out: &mut [u8]) -> usize {
+        crate::formats::basic(out)
+    }
+    /// Step 1666: `ADDRESS QUILL "bold"`.
+    fn address(&mut self, port: &str, words: &str) -> i64 {
+        if port.eq_ignore_ascii_case("quill") || port.eq_ignore_ascii_case("pero") {
+            crate::quillmacro::address(words)
+        } else {
+            -1
+        }
+    }
     fn lux(&mut self, words: &str) -> i64 {
         crate::libapis::lux(self.shell, self.hist, words);
         0
@@ -317,26 +331,14 @@ pub fn help_after_error() -> bool {
 
 /// Step 258: the Neo BASIC machine lives here, not on the stack, which
 /// is left for procedures calling procedures (programs have 64 KiB).
-/// The interpreter, made on first use: as an uninitialised static it lies
-/// in .bss, not 57 KB of .data in BOOT: (Zen check, round 19).
-static mut MACHINE: core::mem::MaybeUninit<neo_basic::Basic<'static>> = core::mem::MaybeUninit::uninit();
-static mut MACHINE_MADE: bool = false;
+/// Made by the compiler: building it at run time took 96 KB of stack, and
+/// a macro's program runs inside Quill's window (step 1666). Its 57 KB of
+/// zeros are packed away on BOOT:.
+static mut MACHINE: neo_basic::Basic<'static> = neo_basic::Basic::empty();
 
-/// Never inlined: the 57 KB it makes the machine in would otherwise stay on
-/// the stack for as long as the program runs, and a deep command (a PDF, a
-/// long document) had no room left.
-#[inline(never)]
 fn machine() -> &'static mut neo_basic::Basic<'static> {
-    // Safe: Neo DOS runs one command at a time; the value is written once
-    // before the first reference to it is made.
-    unsafe {
-        let m = &mut *core::ptr::addr_of_mut!(MACHINE);
-        if !MACHINE_MADE {
-            m.write(neo_basic::Basic::empty());
-            MACHINE_MADE = true;
-        }
-        m.assume_init_mut()
-    }
+    // Safe: Neo DOS runs one command at a time.
+    unsafe { &mut *core::ptr::addr_of_mut!(MACHINE) }
 }
 static mut BUSY: bool = false;
 /// A one-line program, apart from the shell's own line.
