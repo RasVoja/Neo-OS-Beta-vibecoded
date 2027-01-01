@@ -210,7 +210,10 @@ expect "Neo Boing Platinum OS disk DH0:"
 expect "DH0:> crash"
 expect "crash was stopped by the system; Neo DOS carries on"
 expect "nope: unknown command or program"
-expect "BOOT:> echo Zdravo, Neo!"
+# The line as it was typed is looked for in HISTORY: on the serial line the
+# kernel's own words (the Grim Reaper window) can come in the middle of it.
+expect "^ 10  echo Zdravo, Neo!"
+expect "^Zdravo, Neo!"
 # Line editing over the serial line (VT100 keys): Home, Left, Backspace, End, Delete.
 expect "^Strelice rade"
 expect "^Brisanje radi!"
