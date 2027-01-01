@@ -119,6 +119,7 @@ mod everyday;
 mod eyefx;
 mod fluid;
 mod fonts;
+mod formats;
 mod gamesound;
 mod geos;
 mod gestures;
@@ -2540,6 +2541,8 @@ const COMMANDS: &[&str] = &[
     "radio",
     "production",
     "charset",
+    "filters",
+    "formati",
     "deskpic",
     "suitcase",
     "starapisma",
@@ -6322,6 +6325,8 @@ fn run_command(shell: &mut Shell, hist: &History, text: &str, depth: u8) -> Opti
     } else if is("deskpic") || is("slikastola") {
         // DESKPIC <file>|FILL|WHOLE|OFF (step 1563).
         deskpic::command(shell, arg);
+    } else if is("filters") || is("formati") {
+        formats::command(shell, arg);
     } else if is("charset") || is("starapisma") {
         // CHARSET [GUESS|FIX|LIST] (step 1578).
         oldtext::command(shell, arg);

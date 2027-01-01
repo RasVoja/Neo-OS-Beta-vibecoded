@@ -5,7 +5,7 @@
 resolver = "2"
 # Vendored third-party crates (their own licences, see each folder).
 exclude = ["vendor"]
-members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send", "neo-guide", "neo-dos", "neo-hw", "neo-look", "neo-locale", "neo-lux", "neo-basic", "neo-wave", "neo-disc", "neo-zip", "neo-office", "neo-jpeg", "neo-png", "neo-print", "neo-zim", "neo-font", "neo-ui", "neo-trophy", "neo-arena22", "arena22", "neo-3dgui", "neo-25dgui", "neo-3dsound", "neo-sound", "neo-net", "neo-studio", "neo-page", "neo-assist", "neo-fast", "neo-snaps", "neo-suitcase", "neo-xe", "neo-bluetooth", "bluetooth"]
+members = ["neo-rt", "hello-rust", "crash", "runner", "neodos", "console", "hello-console", "keyboard", "display", "hello-window", "neo-gfx", "terminal", "neo-keys", "neo-ring", "ring-send", "neo-guide", "neo-dos", "neo-hw", "neo-look", "neo-locale", "neo-lux", "neo-basic", "neo-wave", "neo-disc", "neo-zip", "neo-office", "filters", "neo-jpeg", "neo-png", "neo-print", "neo-zim", "neo-font", "neo-ui", "neo-trophy", "neo-arena22", "arena22", "neo-3dgui", "neo-25dgui", "neo-3dsound", "neo-sound", "neo-net", "neo-studio", "neo-page", "neo-assist", "neo-fast", "neo-snaps", "neo-suitcase", "neo-xe", "neo-bluetooth", "bluetooth"]
 
 [profile.dev]
 panic = "abort"

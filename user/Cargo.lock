@@ -50,6 +50,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "filters"
+version = "0.1.0"
+dependencies = [
+ "neo-office",
+ "neo-rt",
+]
+
+[[package]]
 name = "hello-console"
 version = "0.0.1"
 dependencies = [
@@ -194,6 +202,7 @@ version = "0.1.0"
 name = "neo-office"
 version = "0.1.0"
 dependencies = [
+ "neo-locale",
  "neo-page",
  "neo-zip",
 ]

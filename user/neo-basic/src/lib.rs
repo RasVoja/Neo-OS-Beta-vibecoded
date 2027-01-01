@@ -64,6 +64,11 @@ pub trait Host {
     fn synonyms(&mut self, _word: &str, _out: &mut [u8]) -> usize {
         0
     }
+    /// `FILTERS$()` (step 1667): the endings of the documents Quill reads,
+    /// `+` after those it writes too.
+    fn formats(&mut self, _out: &mut [u8]) -> usize {
+        0
+    }
     /// `BEEP ms[, hz]` (step 264): a tone; nothing where there is no sound.
     fn beep(&mut self, _ms: i64, _hz: i64) {}
     /// Step 260: reads `path` (a Neo DOS path) from byte `offset` into
@@ -3195,6 +3200,17 @@ impl<'p> Basic<'p> {
                 break;
             }
             return Ok(Some((func(f, &args[..n], self.marks)?, q)));
+        }
+        if let Some(q) = self.kw(p, end, "FILTERS$(").or_else(|| self.kw(p, end, "FORMATI$(")) {
+            let q = self.ws(q, end);
+            if q >= end || self.src[q] != b')' {
+                return Err("syntax error");
+            }
+            let mut b = [0u8; 200];
+            let n = host.formats(&mut b).min(b.len());
+            let mut t = Text::new();
+            t.push(&b[..n]);
+            return Ok(Some((Val::Str(t), q + 1)));
         }
         let synonym = self.kw(p, end, "SYNONYM$(").or_else(|| self.kw(p, end, "SINONIM$("));
         if let Some(q) = synonym.or_else(|| self.kw(p, end, "SOUND$(")).or_else(|| self.kw(p, end, "ZVUK$(")) {

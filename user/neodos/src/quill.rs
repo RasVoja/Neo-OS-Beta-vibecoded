@@ -774,7 +774,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
         println!("QUILL {} <file>", first);
         return;
     };
-    let long = if crate::office::kind(file).is_some() {
+    let long = if crate::office::known(shell, file).is_some() {
         IN_MAX
     } else {
         let n = shell.open(file).map_or(0, |h| crate::close_after(h, neo_rt::file_size(h).unwrap_or(0)));
@@ -788,7 +788,7 @@ pub fn command(shell: &mut Shell, arg: &str) {
     let Some(mut inbuf) = room(long) else { return };
     let inbuf = &mut inbuf[..];
     // Step 766: DOCX and ODT are read as Markdown first.
-    let n = if crate::office::kind(file).is_some() {
+    let n = if crate::office::known(shell, file).is_some() {
         let Some(n) = crate::office::read_md(shell, file, inbuf) else { return };
         n
     } else {
@@ -1010,10 +1010,14 @@ pub fn command(shell: &mut Shell, arg: &str) {
                 let _ = pages;
                 (".pdf", b.n, "PDF")
             }
-            b'd' | b'o' => {
+            b'd' | b'o' | b'r' => {
                 // Step 766: Word's DOCX or LibreOffice's ODT, written by
                 // neo-office.library.
-                let ext = if kindw.to_ascii_lowercase_first() == b'd' { ".docx" } else { ".odt" };
+                let ext = match kindw.to_ascii_lowercase_first() {
+                    b'd' => ".docx",
+                    b'r' => ".rtf",
+                    _ => ".odt",
+                };
                 let mut name = [0u8; 128];
                 let name = match target {
                     Some(t) => t,
@@ -1023,10 +1027,10 @@ pub fn command(shell: &mut Shell, arg: &str) {
                     }
                 };
                 let name = if crate::office::kind(name).is_none() {
-                    if ext == ".docx" {
-                        "out.docx"
-                    } else {
-                        "out.odt"
+                    match ext {
+                        ".docx" => "out.docx",
+                        ".rtf" => "out.rtf",
+                        _ => "out.odt",
                     }
                 } else {
                     name

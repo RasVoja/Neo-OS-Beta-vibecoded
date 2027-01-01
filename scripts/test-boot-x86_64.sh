@@ -3189,7 +3189,7 @@ scan job to ram:j.xml color
 scan caps ram:j.xml
 fonts boot:README
 fonts boot:fonts/Sysfont.otf
-fonts boot:fonts/NotoSans-Regular.ttf.z
+fonts boot:fonts/NotoSans-Regular.ttf
 sound map ritam 1
 wifi
 jpeg test
@@ -3205,7 +3205,7 @@ expect "^SCAN: an eSCL scan job (300 dpi, colour, JPEG) written to ram:j.xml."
 expect "^Scanner: glass, 300-300 dpi, colour, JPEG"
 expect "^FONTS: boot:README: not a TrueType or OpenType font"
 expect "^boot:fonts/Sysfont.otf: Sysfont"
-expect "^boot:fonts/NotoSans-Regular.ttf.z: Noto Sans Regular"
+expect "^boot:fonts/NotoSans-Regular.ttf: Noto Sans Regular"
 expect "^  Has every Serbian letter, Latin and Cyrillic."
 expect "^  Ritam 8 *───> 1"
 expect "^Wi-Fi adapters:"

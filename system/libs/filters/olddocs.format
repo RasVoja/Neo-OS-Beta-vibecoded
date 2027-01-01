@@ -1,0 +1,13 @@
+name Old documents
+ime Stari dokumenti
+en QL Quill, WordStar, ProWrite, Wordworth, Final Writer, IFF FTXT, printer codes, YUSCII
+sr QL Quill, WordStar, ProWrite, Wordworth, Final Writer, IFF FTXT, kodovi za štampač, YUSCII
+ends ws ws3 ws4 wst ftxt fw _doc
+starts 2 vrm1qdf0
+starts 8 FTXT
+starts 8 WOWO
+starts 8 SWRT
+starts 8 WORD
+starts 0 \x1d\x7d
+does read
+program olddocs.filter

@@ -39,6 +39,9 @@ impl neo_basic::Host for DosHost<'_> {
     fn synonyms(&mut self, word: &str, out: &mut [u8]) -> usize {
         crate::quillphrase::basic(self.shell, word, out)
     }
+    fn formats(&mut self, out: &mut [u8]) -> usize {
+        crate::formats::basic(out)
+    }
     /// Step 1666: `ADDRESS QUILL "bold"`.
     fn address(&mut self, port: &str, words: &str) -> i64 {
         if port.eq_ignore_ascii_case("quill") || port.eq_ignore_ascii_case("pero") {

@@ -29,6 +29,10 @@ fi
 layout="s l libs devs prefs tools expansion fonts"
 if [ "$kind" = boot ]; then
     cp -r "$root"/system/* "$stage/"
+    # The document filters (step 1667): programs beside their *.format.
+    for f in rtf olddocs; do
+        cp "$root/target/user/$triple/release/$f" "$stage/libs/filters/$f.filter"
+    done
     # The speed budget (step 919), read by SPEED BUDGET as BOOT:s/speed-budget.
     cp "$root/scripts/speed-budget.txt" "$stage/s/speed-budget"
     # The tester's task lists (step 691c) packed as raw deflate (.z): the
@@ -48,15 +52,6 @@ how = {"id": lzma.FILTER_LZMA1, "preset": 9 | lzma.PRESET_EXTREME, "dict_size": 
 open(sys.argv[1] + ".z", "wb").write(struct.pack("<I", len(d)) + lzma.compress(d, format=lzma.FORMAT_RAW, filters=[how]))
 PY
     rm "$stage/tools/thesaurus/en.txt"
-    # FONTS: (step 1398): fonts over 64 KiB go in packed as raw deflate
-    # (.z), about half the size; FONTS unpacks them. The small classic
-    # fonts, the README and the licences stay as they are.
-    for f in "$stage"/fonts/*.ttf "$stage"/fonts/*.otf; do
-        [ -f "$f" ] || continue
-        [ "$(wc -c <"$f")" -gt 65536 ] || continue
-        python3 -I -c 'import sys,zlib; c=zlib.compressobj(9,zlib.DEFLATED,-15); d=open(sys.argv[1],"rb").read(); open(sys.argv[1]+".z","wb").write(c.compress(d)+c.flush())' "$f"
-        rm "$f"
-    done
     # Neo's own small Knowledge Library (step 748): the program manual as
     # a ZIM file, read with KNOW BOOT:tools/neo-znanje.zim.
     python3 -I "$root/scripts/make-zim.py" "$stage/tools/neo-znanje.zim" "$root/docs/PROGRAMS.md" "$root/docs/PROGRAMS.sr.md"
@@ -115,6 +110,23 @@ open(p + ".z", "wb").write(struct.pack("<I", len(d)) + lzma.compress(d, format=l
 PY
         rm "$stage/bin/$big"
     done
+    # Everything else of some size the same way, as <name>.lz (round 119):
+    # fonts, filters, licences, the small library. Programs see these under
+    # their own names, unpacked when first read.
+    python3 -I - "$stage" $layout <<'PY'
+import lzma, os, struct, sys
+how = {"id": lzma.FILTER_LZMA1, "preset": 9 | lzma.PRESET_EXTREME, "dict_size": 1 << 23, "lc": 3, "lp": 0, "pb": 2}
+for folder in sys.argv[2:]:
+    for at, _, files in os.walk(os.path.join(sys.argv[1], folder)):
+        for p in (os.path.join(at, f) for f in files):
+            d = open(p, "rb").read()
+            if len(d) < 4096 or p.endswith(".z"):
+                continue
+            z = struct.pack("<I", len(d)) + lzma.compress(d, format=lzma.FORMAT_RAW, filters=[how])
+            if len(z) < len(d) * 9 // 10:
+                open(p + ".lz", "wb").write(z)
+                os.remove(p)
+PY
     # shellcheck disable=SC2086
     tar --format=ustar --owner=0 --group=0 --numeric-owner -cf "$image" -C "$stage" README SYSTEM.sha256 bin $layout
 fi

@@ -702,15 +702,21 @@ pub fn query(shell: &Shell, arg: &str) {
 // ---------------------------------------------------- OPEN, OPENWITH
 
 /// Each type's program: extension, the command (the file goes after).
-const OPEN_WITH: [(&str, &str); 29] = [
+const OPEN_WITH: [(&str, &str); 35] = [
     ("txt", "type"),
     ("md", "type"),
     // Step 766: Word and LibreOffice documents open in Quill's window.
     ("docx", "quill open"),
     ("odt", "quill open"),
-    // Old formats: Quill says what to do with them.
+    // Steps 1667 and 1668: formats that are add-ons, old documents.
     ("doc", "quill open"),
     ("rtf", "quill open"),
+    ("ws", "quill open"),
+    ("ws3", "quill open"),
+    ("ws4", "quill open"),
+    ("wst", "quill open"),
+    ("ftxt", "quill open"),
+    ("fw", "quill open"),
     ("csv", "table"),
     ("tsv", "table"),
     ("xlsx", "sheet"),
@@ -757,6 +763,11 @@ pub fn open_file(shell: &Shell, file: &str) -> Option<Txt> {
     }
     let ext = ext_of(file);
     let cmd = own_choice(ext).or_else(|| OPEN_WITH.iter().find(|o| o.0.eq_ignore_ascii_case(ext)).map(|o| o.1));
+    // A format of your own, or one told by what stands in the file.
+    let cmd = match cmd {
+        None | Some("type") if crate::office::known(shell, file).is_some() => Some("quill open"),
+        c => c,
+    };
     match cmd {
         // Quill takes a name with spaces in quotes.
         Some(c) if c.starts_with("quill") && file.contains(' ') => Some(line_of(&[c, " \"", file, "\""])),

@@ -1158,11 +1158,12 @@ fn folder_of(file: &str) -> &str {
     }
 }
 
-/// The kinds Quill opens; an old .doc or an .rtf is shown too, so Quill
-/// can say what to do with it.
+/// The kinds Quill opens, with those its add-ons read; a .doc of Word 97
+/// is shown too, so Quill can say what to do with it.
 pub fn opens(name: &str) -> bool {
     let end = name.rsplit_once('.').map_or("", |x| x.1);
-    ["md", "txt", "html", "htm", "docx", "odt", "doc", "rtf"].iter().any(|e| end.eq_ignore_ascii_case(e))
+    ["md", "txt", "html", "htm", "doc"].iter().any(|e| end.eq_ignore_ascii_case(e))
+        || crate::office::kind(name).is_some()
 }
 
 /// Open (F3): the file requester, on any disk; it starts in the
@@ -1197,12 +1198,12 @@ fn ask_save(shell: &Shell, win: &Window, folder: &str, name: &str, rich: bool) -
 fn cannot(shell: &Shell, win: &Window, file: &str) -> Option<neo_rt::lang::Txt> {
     let why = crate::office::why_not();
     let end = file.rsplit_once('.').map_or("", |x| x.1);
-    let old = end.eq_ignore_ascii_case("doc") || end.eq_ignore_ascii_case("rtf");
+    let old = end.eq_ignore_ascii_case("doc");
     let (first, second) = if old {
         (
             tr(
-                "Ovo je stari oblik (.doc ili .rtf), Pero ga još ne čita.",
-                "This is an old format (.doc or .rtf); Quill cannot read it yet.",
+                "Ovo je .doc iz Word-a 97 do 2003, Pero ga još ne čita.",
+                "This is a .doc of Word 97 to 2003; Quill cannot read it yet.",
             ),
             tr(
                 "U Word-u ili LibreOffice-u: Sačuvaj kao .docx, pa ga otvori ovde.",
@@ -1441,9 +1442,13 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let Some(mut mem) = Moment::new(MAX) else { return cannot(shell, win, file) };
     let buf: &mut [u8] = &mut mem[..MAX];
     // Step 766: a Word or LibreOffice document opens as Markdown.
+    // Step 1668: an old document is read here and goes on as an ODT.
+    let old = file;
+    let on = crate::office::goes_on(shell, old);
+    let file = on.as_ref().map_or(old, |t| t.as_str());
     let office = crate::office::kind(file);
     let end = file.rsplit_once('.').map_or("", |x| x.1);
-    if ["doc", "rtf"].iter().any(|e| end.eq_ignore_ascii_case(e)) && shell.open(file).map(neo_rt::close).is_some() {
+    if end.eq_ignore_ascii_case("doc") && shell.open(file).map(neo_rt::close).is_some() {
         return cannot(shell, win, file);
     }
     // More than fits is not opened at all: saving would lose the rest.
@@ -1453,8 +1458,9 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
         return cannot(shell, win, file);
     }
     let n = if office.is_some() {
-        match crate::office::read_md(shell, file, &mut buf[..]) {
+        match crate::office::read_md(shell, old, &mut buf[..]) {
             Some(n) => n,
+            None if on.is_some() => return cannot(shell, win, old),
             // A new name, or a file Quill cannot read: start empty, but never
             // write over a file that is there and could not be read.
             None if shell.open(file).map(neo_rt::close).is_some() => return cannot(shell, win, file),
@@ -1478,10 +1484,12 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     crate::session::opened(shell, file, at);
     let lower_md = office.is_some() || (file.len() > 3 && file[file.len() - 3..].eq_ignore_ascii_case(".md"));
     let is_html = file.len() >= 5 && file[file.len() - 5..].eq_ignore_ascii_case(".html");
-    let mode = if office == Some(neo_office::Kind::Docx) {
+    let mode = if office == Some(crate::office::Kind::Docx) {
         "Markdown · DOCX"
-    } else if office == Some(neo_office::Kind::Odt) {
+    } else if office == Some(crate::office::Kind::Odt) {
         "Markdown · ODT"
+    } else if let Some(crate::office::Kind::Add(k)) = office {
+        crate::formats::title(k)
     } else if lower_md {
         "Markdown"
     } else if is_html {
@@ -1561,7 +1569,18 @@ fn open_in(shell: &mut Shell, win: &Window, file: &str, show: Option<Show>, font
     let mut picking = false;
     // Step 1412: the right-click menu, shared with the other windows.
     let mut ctx = crate::ctxrun::Ctx::new();
-    let mut note: &str = "";
+    // What the old document was and what was left out of it.
+    let was = match &on {
+        Some(_) => {
+            let mut t = crate::formats::said();
+            t.push(
+                tr("; original ostaje kakav je, ovo je novi ODT", "; the original stays, this is a new ODT").as_str(),
+            );
+            t
+        }
+        None => crate::Txt::new(),
+    };
+    let mut note: &str = was.as_str();
     let mut next: Option<neo_rt::lang::Txt> = None;
     // Steps 1602 to 1611: the lists and forms of the page view, what the
     // mouse pulls, the click before (for a double one), what Counting says.

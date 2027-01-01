@@ -66,7 +66,7 @@ pub fn folder(file: &str) -> &str {
 
 /// Reads a document's text; how long it is.
 pub fn read(shell: &Shell, file: &str, to: &mut [u8]) -> Option<usize> {
-    if crate::office::kind(file).is_some() {
+    if crate::office::known(shell, file).is_some() {
         return crate::office::read_md(shell, file, to);
     }
     let n = shell.read_all(file, to);
