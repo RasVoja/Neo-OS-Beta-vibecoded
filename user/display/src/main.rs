@@ -6033,6 +6033,58 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             85,
             &["quill write mode sound off", "quill write mode sound on"],
         ),
+        // Step 1675: Quill's tabs.
+        Ctl::Choice(
+            ("Pero: dugmad", "Quill: buttons"),
+            &[("Kartice", "Tabs"), ("Traka", "Strip"), ("Bez", "None")],
+            91,
+            &["quill bar tabs", "quill bar strip", "quill bar off"],
+        ),
+        Ctl::Switch(
+            ("Pero: reči ispod sličica", "Quill: words under the pictures"),
+            92,
+            "quill bar words on",
+            "quill bar words off",
+        ),
+        // Step 1676.
+        Ctl::Choice(
+            ("Pero: panel", "Quill: panel"),
+            &[("Bez", "None"), ("Desno", "Right"), ("Levo", "Left")],
+            93,
+            &["quill panel off", "quill panel right", "quill panel left"],
+        ),
+        // Step 1677.
+        Ctl::Switch(
+            ("Pero: mala traka nad obeleženim", "Quill: small bar over marked words"),
+            94,
+            "quill minibar on",
+            "quill minibar off",
+        ),
+        // Step 1678.
+        Ctl::Choice(
+            ("Pero: papir", "Quill: paper"),
+            &[("Beli", "White"), ("Krem", "Cream"), ("Noćni", "Night")],
+            95,
+            &["quill paper white", "quill paper cream", "quill paper night"],
+        ),
+        Ctl::Switch(
+            ("Pero: taman sto ispod strane", "Quill: dark desk under the page"),
+            96,
+            "quill paper desk dark",
+            "quill paper desk light",
+        ),
+        Ctl::Switch(
+            ("Pero: strane jedna pored druge", "Quill: pages side by side"),
+            97,
+            "quill paper side on",
+            "quill paper side off",
+        ),
+        Ctl::Switch(
+            ("Pero: senka ispod strane", "Quill: shadow under the page"),
+            98,
+            "quill paper shadow on",
+            "quill paper shadow off",
+        ),
         Ctl::Drop(
             ("Režim pisanja: papir", "Writing mode: paper"),
             &[("Bela", "White"), ("Krem", "Cream"), ("Noć", "Night")],
@@ -6469,6 +6521,12 @@ fn prefs_now(id: u8) -> Option<u64> {
         84 | 85 => Some(QUILL.load(Ordering::Relaxed) >> (id - 60) & 1),
         86 | 87 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 86) * 2 + 26) & 3),
         88 => Some(QUILL.load(Ordering::Relaxed) >> 30 & 7),
+        91 => Some(QUILL.load(Ordering::Relaxed) >> 40 & 3),
+        92 => Some(QUILL.load(Ordering::Relaxed) >> 42 & 1),
+        93 => Some(QUILL.load(Ordering::Relaxed) >> 43 & 3),
+        94 => Some(QUILL.load(Ordering::Relaxed) >> 46 & 1),
+        95 => Some(QUILL.load(Ordering::Relaxed) >> 47 & 3),
+        k @ 96..=98 => Some(QUILL.load(Ordering::Relaxed) >> (k - 47) & 1),
         89 => Some((LETTERS.0.load(Ordering::Relaxed) + 3) % 4),
         90 => Some(LETTERS.1.load(Ordering::Relaxed) - 9),
         83 => Some(QUILL.load(Ordering::Relaxed) >> 20 & 1),

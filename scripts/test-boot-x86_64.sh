@@ -1261,13 +1261,36 @@ expect "^New document: u.odt"
 expect "^  \[Cell 1, 1\]"
 expect "^Keys in Quill: WordPerfect"
 expect "^  footnote .*Ctrl+D  (Footnote)  yours"
-# The window on the page: words marked, a size picked from the strip, a
+# Step 1675: Quill's tabs, the strip, a button on Mine.
+input='quill bar add link\rquill bar add nothing\rquill bar strip\rquill bar tabs\rquill bar remove link\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "QUILL BAR: exit status $status, expected 33"
+expect "^Saved quillmine=link to ENVARC:"
+expect "^QUILL BAR ADD .*QUILL KEYS LIST"
+expect "^Quill.s bar: the strip"
+expect "^Quill.s bar: tabs with buttons"
+expect "^  Mine: link"
+# Steps 1676 to 1678: the panel, the small bar, the zoom and the paper.
+input='quill panel left slide\rquill panel off\rquill minibar bold,link\rquill minibar nothing\rquill zoom 120\rquill zoom 9\rquill paper night desk dark side off\rquill paper white\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "QUILL PANEL: exit status $status, expected 33"
+expect "^Quill.s panel: at the left, over the page"
+expect "^Quill.s panel: closed"
+expect "^The small bar over marked words: bold, link"
+expect "^QUILL MINIBAR ON|OFF|<action,action>"
+expect "^Saved quillzoom=120 to ENVARC:"
+expect "^QUILL ZOOM 20[.][.]400|WIDTH|WHOLE|PAIR"
+expect "^Paper: night, dark desk: yes, shadow: yes, pages side by side: no"
+expect "^Paper: white, dark desk: yes"
+# The window on the page: words marked, a size picked on the tab Home, a
 # note with fonts is kept as an ODT beside it; Ctrl and the wheel, undo.
 # Italics on, and off again by deleting their code (Alt+F3, step 1661);
 # closed from the command line (F9 and Q, step 1662).
 sock=$(mktemp -u)
 extra="-monitor unix:$sock,server,nowait"
-python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey f11}{sleep 0.8}{sendkey f11}{sleep 0.5}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rquill write mode goal 300\\rendcli\\r" &
+python3 scripts/sendkeys.py "$sock" 4 "setenv lang en\\recho Prvi red > ram:w.md\\rquill open ram:w.md page\\r{sleep 2}{sendkey ctrl-a}{sendkey f6}{sleep 0.3}{sendkey down}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey right}{sendkey ret}{sleep 0.3}{sendkey down}{sendkey ret}{sleep 0.3}{sendkey ctrl-i}{sleep 0.3}{sendkey alt-f3}{sleep 0.5}{sendkey left}{sleep 0.2}{sendkey delete}{sleep 0.3}{sendkey esc}{sleep 0.3}{sendkey ctrl-a}{sendkey ctrl-b}{sleep 0.3}{sendkey f11}{sleep 0.8}{sendkey f11}{sleep 0.5}{sendkey ctrl-s}{sleep 2}{sendkey f9}{sleep 0.4}q{sleep 1}quill save ram:w.odt as md ram:x.md\\rtype ram:x.md\\rtype ram:w.md\\rquill write mode goal 300\\rendcli\\r" &
 boot "neo.shell"
 extra=""
 [ "$status" -eq 33 ] || fail "Quill's page: exit status $status, expected 33"

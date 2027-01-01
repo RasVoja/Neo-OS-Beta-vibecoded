@@ -222,6 +222,20 @@ pub fn command(shell: &mut Shell, first: &str, rest: &str) -> bool {
     } else if is("keys", "tasteri") {
         // Step 1662.
         crate::quillkeys::dos(shell, rest);
+    } else if is("bar", "traka") {
+        // Step 1675.
+        crate::quilltabs::dos(rest);
+    } else if is("zoom", "velicina") {
+        // Step 1678.
+        crate::quillsheet::zoom_dos(rest);
+    } else if is("paper", "papir") {
+        crate::quillsheet::paper_dos(rest);
+    } else if is("minibar", "malatraka") {
+        // Step 1677.
+        crate::quillmini::dos(rest);
+    } else if is("panel", "panel") {
+        // Step 1676.
+        crate::quillside::dos(rest);
     } else if is("fix", "ispravljac") {
         // Step 1663.
         crate::quillfix::dos(shell, rest);

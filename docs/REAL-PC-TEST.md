@@ -630,6 +630,38 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gv. Quill: side panel, small bar, paper (1 January 2027, round 122)
+
+About 7 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | In Quill: *View › Panel* | the panel opens at the right and the page moves over |
+| 2 | Mark a paragraph; in the panel change colour, size, line spacing, alignment | the page changes at every click and the words stay marked |
+| 3 | In the panel: *Page* and *Styles* | paper, margins and styles change at once; Ctrl+U takes each back |
+| 4 | Mark words with the mouse | the small bar stands over them; B and A+ work; it goes when you type |
+| 5 | Pull the slider at the bottom right | the page grows and shrinks; write down if it is slow |
+| 6 | Make the window as large as the screen, with a text of 3 pages or more | pages stand side by side; a click lands where you click on each |
+| 7 | Prefs › User and profiles › *Quill: paper*: Cream, Night | the paper changes; pictures keep their colours; a PDF stays white |
+
+The same as a list: 1) open the panel; 2) change a paragraph; 3) change the page; 4) use the small bar; 5) pull the slider; 6) look at pages side by side; 7) try cream and night.
+
+## 4gu. Quill's tabs (1 January 2027, round 121)
+
+About 5 minutes. So far tried only in tests and in a virtual machine. **Write down your BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Open Quill; click *Insert*, *Page*, *Review*, *View*, *Home* | the buttons under the tabs change, the page does not jump |
+| 2 | On *Home*: mark a word, pick a font, a size, B, a colour | the same as the old strip did; lists open under their button |
+| 3 | Click the arrow at the right, then a tab | the buttons fold away and come back |
+| 4 | Right click a button twice | first it says what it is, then the button is on the tab *Mine* too |
+| 5 | F6, arrow down, arrows, Enter | every button works without the mouse |
+| 6 | Prefs › User and profiles › *Quill: buttons*: Strip, None, Tabs | the old strip comes back, then no buttons, then the tabs |
+| 7 | Win+L to another look with Quill open | the tabs take the colours of the look |
+
+The same as a list: 1) click through the tabs; 2) format a word; 3) fold and unfold; 4) put a button on Mine; 5) try F6; 6) try the old strip; 7) change the look.
+
 ## 4gt. Smooth letters and real bold (1 January 2027, round 120)
 
 About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**

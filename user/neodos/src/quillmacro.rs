@@ -864,7 +864,8 @@ impl Macros {
 /// The red sign while recording: a click on it ends the record.
 const SIGN: i32 = 56;
 fn sign() -> (i32, i32) {
-    (w() - SIGN - 8, 20)
+    // Left of the small buttons, which stand at the end of the tabs.
+    (w() - SIGN - if crate::quilltabs::on() { 104 } else { 8 }, 20)
 }
 pub fn on_sign(x: i32, y: i32) -> bool {
     records() && y < sign().1 && x >= sign().0

@@ -126,7 +126,12 @@ pub fn dress(c: &Canvas, part: (i32, i32, i32, i32), lit: (i32, i32)) {
         c.each((x, y, wide, a - y), pale);
         c.each((x, b, wide, y + high - b), pale);
     }
-    match PAPER.load(Relaxed) {
+    colour(c, part, PAPER.load(Relaxed));
+}
+
+/// Gives what is drawn in `part` the paper's colour: 1 cream, 2 night.
+pub fn colour(c: &Canvas, part: (i32, i32, i32, i32), paper: u8) {
+    match paper {
         1 => c.tint(part, (250, 244, 228)),
         2 => c.each(part, |p| {
             let (r, g, b) = (p >> 16 & 255, p >> 8 & 255, p & 255);

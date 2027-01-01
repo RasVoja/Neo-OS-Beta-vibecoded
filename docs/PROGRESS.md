@@ -4440,6 +4440,35 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 122 of 1 January 2027: Quill's side panel, small bar and paper (1676, 1677, 1678)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1676 | *View › Panel*: *Text*, *Paragraph*, *Page* and *Styles* beside the page; every click shows at once | `QUILL PANEL ON\|OFF\|LEFT\|RIGHT\|PIN\|SLIDE`, `ENVARC:quillside`, F6 twice, arrows, Tab, F9 then 9 |
+| 1677 | Words marked with the mouse get a small bar over them: font, smaller, larger, bold, italics, underlined, colour, marker, link | `QUILL MINIBAR ON\|OFF\|<action,action>`, `ENVARC:quillmini` |
+| 1678 | A zoom slider at the bottom right, a soft shadow, pages side by side where there is room, cream and night paper, a dark desk | `QUILL ZOOM 20..400\|WIDTH\|WHOLE\|PAIR`, `QUILL PAPER …`, `ENVARC:quillpaper`, `quillzoom` |
+
+- The panel and the bar end in the same code as the lists and forms, so undo and macros know them.
+- Paper and desk colours are for the screen only. Print and PDF stay as they were. The shadow goes when effects are off.
+- **Kernel:** `delay_us` is measured with the time stamp counter. A write to port 0x80 is far shorter than a microsecond on a quick PC, so waits for hardware came out short (CI found it: an igb card's link).
+- **Said plainly:** the small bar is solid, not see-through, and the slider jumps when the mouse button is let go, because a window does not hear the pointer move yet. The page scrolls as before.
+- Checked: host tests, the boot test, by hand in QEMU with the mouse and the keys. Not tried on a real PC yet (REAL-PC-TEST 4gv).
+- About 520 h (3.25 person-months). Running total about 367.9 person-months, 6.88 % of 5 350.
+
+## Round 121 of 1 January 2027: tabs in Quill (1675, first part of 1753)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1675 | One slim row of tabs, *File*, *Home*, *Insert*, *Page*, *Review* and *View*, with clear buttons for that job under it. The arrow at the right folds them away. Right click says what a button is; a second one puts it on your own tab, *Mine*. Prefs brings the old strip back | `QUILL BAR TABS\|STRIP\|OFF`, `WORDS ON\|OFF`, `ADD\|REMOVE <action>`, `ENVARC:quillbar`, `ENVARC:quillmine`, F6 and the arrows |
+| 1753, first part | the same tabs and buttons can be used by every program | `neo-ui` `shell`: where tabs and buttons stand; `shellbar`: 45 line pictures, colours from the look |
+
+- Save, undo and redo stay at the right of the tabs. Lists open under their own button.
+- In a narrow window the words under the pictures go first, then the buttons that do not fit; they stay in F9.
+- The draft and marks views keep their short strip.
+- Checked: host tests of the layout, the boot test, by hand in QEMU with the mouse and the keys, both languages, dark contrast, the strip. Not tried on a real PC yet (REAL-PC-TEST 4gu).
+- Not yet: a macro on *Mine*; the side panel, start screen and Alt+Q of the shell (1676 to 1682).
+- About 320 h (2 person-months). Running total about 364.6 person-months, 6.81 % of 5 350.
+
 ## Round 120 of 1 January 2027: real bold and italic faces, smooth letters everywhere (1686, 1683)
 
 | Step | End user | Power user |

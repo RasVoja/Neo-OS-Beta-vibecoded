@@ -66,6 +66,9 @@ pub fn hit(x: i32) -> Option<usize> {
 
 /// The place of the button that types these keys, for its panel.
 pub fn under(keys: &[u8]) -> i32 {
+    if crate::quilltabs::on() {
+        return crate::quilltabs::under(keys).unwrap_or(4);
+    }
     ALL.iter().position(|b| b.keys == keys).map_or(4, |k| at(k).0)
 }
 
