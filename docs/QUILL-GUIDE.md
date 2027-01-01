@@ -77,7 +77,7 @@ Quill is **not** built on LibreOffice and does not need it. LibreOffice comes la
 | Limit | When it goes | Recommendation for the end user |
 | --- | --- | --- |
 | one document up to 46 KiB of text in the window (about 20 pages) | **Plan**, 1660 big documents (adopted, first in Quill's next block) | split a long book into chapters, one file each |
-| bold and italics made from the regular letters | **Plan**, 1686 real faces (adopted) | it prints well; for a book cover export to PDF and check |
+| bold and italics | **Today** (round 120), 1686 the font's real faces | Programs › *Fonts* shows which font has which face; where one is missing, Quill thickens or leans the plain one |
 | Neo does not send a job to the printer by itself | **Plan**, 708 to 711 (HP LaserJet) | export to PDF and print from a phone or another PC, or copy the `.pcl` |
 | comments, columns, track changes | **Plan, 1.1**, 1612 and 1613 | keep the `.orig.docx` Quill saved and send it back |
 | real footnotes in DOCX/ODT (today: text at the end with a raised number) | **Plan** | fine for school papers; for a thesis check with your professor |

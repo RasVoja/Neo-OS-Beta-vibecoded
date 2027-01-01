@@ -630,6 +630,22 @@ Oko 25 minuta. Do sada probano samo u virtuelnoj mašini.
 
 Isto kao lista: 1) Neo meni i klik pored njega; 2) slova; 3) stilovi; 4) pasus i lenjir; 5) tabela; 6) slika; 7) strana i zaglavlje; 8) uvećanje; 9) beleška koja postaje ODT; 10) šabloni; 11) PDF; 12) Word i nazad; 13) stari Word dokument; 14) štampa; 15) Podešavanja; 16) komande, pomoć, lekcija.
 
+## 4gt. Glatka slova i prava masna (1. januar 2027, runda 120)
+
+Oko 5 minuta. Za sada probano samo u testovima i u virtuelnoj mašini. **Zapiši BitLocker ključ pre testa.**
+
+| # | Probaj | Očekuj |
+| --- | --- | --- |
+| 1 | Pogledaj menije, Traku i Podešavanja | glatka slova, ništa nije odsečeno niti prelazi ivicu |
+| 2 | Podešavanja › Izgled › *Slova*: PT Sans, Inter, pa Neo 8x16, pa ono koje ti se sviđa | sve se menja odmah; zapiši koji se najbolje čita na tvom ekranu |
+| 3 | *Veličina slova* 9, pa 12 | sve i dalje staje; zapiši gde ne staje |
+| 4 | Programi › *Fontovi*; strelice, + i - | svaki font napisan sobom: obično, masno, koso i oboje |
+| 5 | U Peru otvori Word fajl u Arialu ili Timesu sa masnim i kosim slovima | redovi se lome gde i u Wordu; masno je pravo masno |
+| 6 | Izvezi ga kao PDF i otvori u Windowsu | izgleda isto |
+| 7 | Win+L do izgleda Workbench ili Spectrum, pa nazad | tamo ostaju pikselska slova, zatim se vraćaju glatka |
+
+Isto kao lista: 1) pogledaj okolo; 2) izaberi slova; 3) izaberi veličinu; 4) pogledaj fontove; 5) otvori Word fajl; 6) napravi PDF; 7) probaj stari izgled.
+
 ## 4gs. Pero: RTF i stari dokumenti (1. januar 2027, runda 119)
 
 Oko 5 minuta. Do sada probano samo u testovima i u virtuelnoj mašini, a stari formati samo na uzorcima koje smo sami napravili, pa tvoj stari fajl vredi najviše. **Zapiši BitLocker ključ pre testa.**

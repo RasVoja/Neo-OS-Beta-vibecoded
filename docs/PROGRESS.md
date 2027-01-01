@@ -4440,6 +4440,22 @@ Each step has an easy entry (end user) and a power layer underneath (power user)
 - Not tried on a real PC yet.
 - About 2 900 h (18.1 person-months of the 21 planned; the rest is in *Not yet*). Running total about 320.1 person-months, 5.98 % of 5 350.
 
+## Round 120 of 1 January 2027: real bold and italic faces, smooth letters everywhere (1686, 1683)
+
+| Step | End user | Power user |
+| --- | --- | --- |
+| 1686 | Bold and italics in Quill and in PDFs are the real letters of the font. A Word file in Arial, Times or Courier keeps its lines. Programs › *Fonts* shows every font, each written in itself | `FONTS`, `FONTS LIST`, `FONTS CHECK`, `FONTS <file>`; your own faces as `Name-Bold.ttf`, `Name-Italic.ttf` in `DH0:Fonts/` |
+| 1683 | Menus, titles, buttons, Prefs, the Bar, icon names and right-click menus in smooth letters: Noto Sans, or PT Sans or Inter in Prefs › Look › *Letters*, with the size under it | `FONTS SYSTEM "PT Sans" 11`, `FONTS SYSTEM 9..12`, `FONTS SYSTEM OFF`, `ENVARC:sysfont`, S in the Fonts window |
+
+- 17 families. *Neo Press* Sans, Serif and Mono (Liberation under another name, as its licence asks) have all four faces; Noto has bold and italics, others what `FONTS LIST` shows. Where a face is missing, Quill thickens or leans the plain one and the window says so.
+- The letters are drawn once, kept as pictures of greys and laid a quarter of a pixel apart. Stems across are fitted to the rows of the screen. No colour fringes.
+- The desk, its menus and right-click menus use each letter's own width. Text in program windows keeps columns of 8 pixels (JetBrains Mono), so nothing moved in them. Neo DOS keeps its pixel font.
+- The looks with pixel letters of their own keep them: Workbench, GEOS, Spectrum, SymbOS, Retro Window, GEM, MiNT and First Desk. The easy reading font goes before the smooth one.
+- Checked: host tests, the boot test, by hand in QEMU on several looks and in both languages. PDFs looked at with other programs. The desk came up no slower in QEMU (1.16 s).
+- **Said plainly:** at SCALE the finished picture is enlarged, so letters get larger but not sharper. That part of 1683 waits for a desk that draws at its real size (1740, 1753).
+- Not tried on a real PC yet (REAL-PC-TEST 4gt).
+- About 640 h (4 person-months). Running total about 362.6 person-months, 6.78 % of 5 350.
+
 ## Round 119 of 1 January 2027: document formats as add-ons, and old documents (1667, 1668)
 
 | Step | End user | Power user |

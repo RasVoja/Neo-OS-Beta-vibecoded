@@ -630,6 +630,22 @@ About 25 minutes. So far tried only in the virtual machine.
 
 The same as a list: 1) the Neo menu and a click beside it; 2) letters; 3) styles; 4) paragraph and ruler; 5) a table; 6) a picture; 7) the page and the header; 8) the zoom; 9) a note that becomes ODT; 10) templates; 11) PDF; 12) Word and back; 13) an old Word document; 14) print; 15) Prefs; 16) commands, help, lesson.
 
+## 4gt. Smooth letters and real bold (1 January 2027, round 120)
+
+About 5 minutes. Tried only in the tests and in a virtual machine so far. **Write down the BitLocker key before the test.**
+
+| # | Try | Expect |
+| --- | --- | --- |
+| 1 | Look at the menus, the Bar and Prefs | smooth letters, nothing cut off or running over its edge |
+| 2 | Prefs › Look › *Letters*: PT Sans, Inter, then Neo 8x16, then the one you like | everything changes at once; write down which reads best on your screen |
+| 3 | *Size of the letters* 9, then 12 | everything still fits; write down where it does not |
+| 4 | Programs › *Fonts*; arrows, + and - | each font in itself, plain, bold, italic and both |
+| 5 | In Quill open a Word file written in Arial or Times with bold and italics | the lines break where they do in Word; the bold is real bold |
+| 6 | Export it as PDF and open that in Windows | it looks the same |
+| 7 | Win+L to Workbench or Spectrum, and back | there the pixel letters stay, then the smooth ones return |
+
+The same as a list: 1) look around; 2) choose letters; 3) choose a size; 4) look at the fonts; 5) open a Word file; 6) make a PDF; 7) try an old look.
+
 ## 4gs. Quill: RTF and old documents (1 January 2027, round 119)
 
 About 5 minutes. Tried only in the tests and in a virtual machine so far, and the old formats only on samples we made ourselves, so an old file of yours is worth the most. **Write down the BitLocker key before the test.**

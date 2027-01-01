@@ -412,8 +412,8 @@ pub const PAGES: [Page; 36] = [
             ("Svoj .ttf kopiraj u DH0:Fonts/ i biće na spisku.", "Copy a .ttf of yours to DH0:Fonts/ and it is in the list."),
         ],
         keys_help: (
-            "Strelice, + i - veličina, miš, desni klik, Esc; FONTS LIST, FONTS CHECK, FONTS <fajl.ttf>.",
-            "Arrows, + and - the size, the mouse, right click, Esc; FONTS LIST, FONTS CHECK, FONTS <file.ttf>.",
+            "Strelice, + i - veličina, S: tim fontom piše sistem (Noto Sans, PT Sans, Inter), desni klik, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF.",
+            "Arrows, + and - the size, S: the system writes in it (Noto Sans, PT Sans, Inter), right click, Esc; FONTS LIST, CHECK, SYSTEM \"PT Sans\" 11, SYSTEM OFF.",
         ),
     },
     Page {

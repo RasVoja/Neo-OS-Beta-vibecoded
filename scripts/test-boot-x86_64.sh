@@ -3955,7 +3955,7 @@ cp system/fonts/NeoPressMono-Regular.ttf "$old/Fonts/Moj Font.ttf"
 cp system/fonts/NeoPressMono-Bold.ttf "$old/Fonts/MojFont-Bold.ttf"
 tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" Fonts
 truncate -s 32M "$rwdisk"
-input='fonts list\rfonts check\rendcli\r'
+input='fonts list\rfonts check\rfonts system pt sans 11\rfonts system 20\rfonts system off\rendcli\r'
 boot "neo.shell"
 input=""
 [ "$status" -eq 33 ] || fail "FONTS LIST: exit status $status, expected 33"
@@ -3963,6 +3963,10 @@ expect "^  Neo Press Serif    Regular, Bold, Italic, Bold italic"
 expect "^  Noto Sans          Bold italic"
 expect "^FONTS: 14 families lack a face"
 expect "^  Moj Font           Regular, Bold$"
+# Step 1683: the system's letters.
+expect "^The system writes in PT Sans 11[.]"
+expect "^FONTS SYSTEM .Noto Sans., .PT Sans., Inter or OFF, size 9 to 12[.]"
+expect "^The system writes in the pixel font Neo 8x16[.]"
 rm -r "$old"
 
 # Steps 1560 and 1563 (round 104): the suitcase. A stick with a small

@@ -77,7 +77,7 @@ Quill **nije** napravljen na LibreOffice-u i ne treba mu. LibreOffice dolazi kas
 | Granica | Kad nestaje | Preporuka za krajnjeg korisnika |
 | --- | --- | --- |
 | jedan dokument do 46 KiB teksta u prozoru (oko 20 strana) | **Plan**, 1660 veliki dokumenti (usvojeno, prvi u sledećem Quill bloku) | dugu knjigu podelite na poglavlja, svako u svom fajlu |
-| podebljano i kurziv napravljeni od običnih slova | **Plan**, 1686 prava slova (usvojeno) | štampa se dobro; za korice knjige izvezite u PDF i proverite |
+| podebljano i kurziv | **Danas** (runda 120), 1686 prava slova fonta | Programi › *Fontovi* pokazuju koji font ima koji rez; gde ga nema, Pero samo podeblja ili nagne obična |
 | Neo još sam ne šalje posao štampaču | **Plan**, 708 do 711 (HP LaserJet) | izvezite u PDF i štampajte sa telefona ili drugog računara, ili kopirajte `.pcl` |
 | komentari, kolone, praćene izmene | **Plan, 1.1**, 1612 i 1613 | sačuvajte `.orig.docx` koji je Quill napravio i njega vratite |
 | prave fusnote u DOCX/ODT (danas: tekst na kraju sa podignutim brojem) | **Plan** | dovoljno za seminarski; za diplomski proverite sa profesorom |
