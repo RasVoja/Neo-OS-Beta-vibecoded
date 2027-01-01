@@ -21,6 +21,7 @@ pub mod gadgets;
 pub mod icons;
 pub mod kit;
 pub mod residents;
+pub mod smooth;
 pub mod theme;
 pub mod thumb;
 
@@ -267,9 +268,17 @@ impl Canvas {
     /// Text in the 8x16 font, `scale` times as large; returns where the
     /// next character would go. Characters the font lacks leave a gap.
     /// With `set_system_font(true)` the heavy "Neo System" font is used.
-    pub fn text(&self, mut x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
+    pub fn text(&self, x: i32, y: i32, s: &str, scale: i32, c: u32) -> i32 {
         let c = contrast::ink(c);
+        let smooth = smooth();
+        let mut x4 = x * 4;
         for ch in s.chars() {
+            if let Some(l) = smooth.and_then(|f| (f.letter)(ch, scale, (x4 & 3) as u8)) {
+                self.ink((x4 >> 2) + l.x, y + LINE * scale - l.y, l.w, l.ink, c);
+                x4 += l.wide;
+                continue;
+            }
+            let x = (x4 + 3) >> 2;
             if let Some(i) = font::CHARS.chars().position(|f| f == ch) {
                 for (row, bits) in letter(i).iter().enumerate() {
                     for col in 0..8 {
@@ -279,10 +288,110 @@ impl Canvas {
                     }
                 }
             }
-            x += 8 * scale;
+            x4 = (x + 8 * scale) * 4;
         }
-        x
+        (x4 + 3) >> 2
     }
+
+    /// Colours a picture of greys, `w` to a row: 0 leaves what is there,
+    /// 255 is the colour itself.
+    pub fn ink(&self, x: i32, y: i32, w: i32, ink: &[u8], c: u32) {
+        let (x0, y0, x1, y1) = self.clip.get();
+        if w <= 0 || x >= x1 || x + w <= x0 {
+            return;
+        }
+        let (r, g, b) = (c >> 16 & 255, c >> 8 & 255, c & 255);
+        for (k, row) in ink.chunks(w as usize).enumerate() {
+            let yy = y + k as i32;
+            if !(y0..y1).contains(&yy) {
+                continue;
+            }
+            for (k, &a) in row.iter().enumerate() {
+                let xx = x + k as i32;
+                if a == 0 || !(x0..x1).contains(&xx) {
+                    continue;
+                }
+                let a = a as u32 + (a as u32 >> 7);
+                let old = self.get(xx, yy);
+                let mix = |new: u32, old: u32| (new * a + old * (256 - a)) >> 8;
+                self.put(xx, yy, mix(r, old >> 16 & 255) << 16 | mix(g, old >> 8 & 255) << 8 | mix(b, old & 255));
+            }
+        }
+    }
+}
+
+/// The row of the 8x16 font that letters stand on.
+const LINE: i32 = 13;
+
+/// A smooth letter (step 1683): how far the next one is, in quarters of a
+/// pixel, and its picture from the line it stands on.
+pub struct Letter {
+    pub wide: i32,
+    pub x: i32,
+    pub y: i32,
+    pub w: i32,
+    pub ink: &'static [u8],
+}
+
+/// Who draws the smooth letters: a font, the scale, and where in a pixel
+/// the letter begins (quarters). `None`: no such letter, the 8x16 one
+/// stands there.
+pub struct Smooth {
+    pub wide: fn(char, i32) -> Option<i32>,
+    pub letter: fn(char, i32, u8) -> Option<Letter>,
+}
+
+static SMOOTH: core::sync::atomic::AtomicPtr<Smooth> = core::sync::atomic::AtomicPtr::new(core::ptr::null_mut());
+
+/// `Canvas::text` draws with this font from now on, or with the 8x16 one.
+pub fn set_smooth(font: Option<&'static Smooth>) {
+    let p = font.map_or(core::ptr::null_mut(), |f| f as *const Smooth as *mut Smooth);
+    SMOOTH.store(p, core::sync::atomic::Ordering::Relaxed);
+}
+
+static TOLD_SMOOTH: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
+static ON_SMOOTH: core::sync::atomic::AtomicPtr<()> = core::sync::atomic::AtomicPtr::new(core::ptr::null_mut());
+
+/// Sets a function that runs when the desk turns smooth letters on or off
+/// (step 1683), the first time as the program's first window opens.
+pub fn on_smooth(f: fn(bool)) {
+    ON_SMOOTH.store(f as *mut (), core::sync::atomic::Ordering::Relaxed);
+}
+
+/// The smooth font, when letters are drawn with it now: the readable font
+/// (step 1507) and Neo System (step 1012) go before it.
+pub fn smooth() -> Option<&'static Smooth> {
+    if readable_font() || system_font() {
+        return None;
+    }
+    // Safe: only `set_smooth` stores here, and it takes a `'static`.
+    unsafe { SMOOTH.load(core::sync::atomic::Ordering::Relaxed).as_ref() }
+}
+
+/// How wide `Canvas::text` draws a line.
+pub fn text_width(s: &str, scale: i32) -> i32 {
+    let Some(f) = smooth() else { return s.chars().count() as i32 * 8 * scale };
+    let wide = s.chars().fold(0, |x, ch| match (f.wide)(ch, scale) {
+        Some(w) => x + w,
+        None => (((x + 3) >> 2) + 8 * scale) * 4,
+    });
+    (wide + 3) >> 2
+}
+
+/// As much of a line as fits in `room` pixels.
+pub fn text_fit(s: &str, scale: i32, room: i32) -> &str {
+    let Some(f) = smooth() else {
+        return s.char_indices().nth((room / (8 * scale)).max(0) as usize).map_or(s, |(i, _)| &s[..i]);
+    };
+    let (mut x, mut end) = (0, s.len());
+    for (i, ch) in s.char_indices() {
+        x = (f.wide)(ch, scale).map_or((((x + 3) >> 2) + 8 * scale) * 4, |w| x + w);
+        if (x + 3) >> 2 > room {
+            end = i;
+            break;
+        }
+    }
+    &s[..end]
 }
 
 /// How `Canvas::glyph` draws a letter: its height in pixels (its width is
@@ -376,11 +485,22 @@ pub fn readable_font() -> bool {
 
 /// What the desk says about the look (`EVENT_LOOK`): the contrast, and
 /// from step 1507 `a1`: the kind of colours in the low byte, then a bit
-/// for the readable font. Returns true when something changed.
+/// for the readable font, and a bit for smooth letters (step 1683).
+/// Returns true when something changed.
 fn take_look(a0: u64, a1: u64) -> bool {
+    let smooth = a1 >> 9 & 1 != 0;
+    let turned = TOLD_SMOOTH.swap(smooth, core::sync::atomic::Ordering::Relaxed) != smooth;
+    if turned {
+        let f = ON_SMOOTH.load(core::sync::atomic::Ordering::Relaxed);
+        if !f.is_null() {
+            // Safe: only `on_smooth` stores here, and it takes a `fn(bool)`.
+            let f = unsafe { core::mem::transmute::<*mut (), fn(bool)>(f) };
+            f(smooth);
+        }
+    }
     let (font, kind) = (a1 >> 8 & 1 != 0, a1 as u8);
     if contrast::mode() == a0 as u8 && colours::kind() == kind && readable_font() == font {
-        return false;
+        return turned;
     }
     contrast::set(a0 as u8);
     colours::set(kind);

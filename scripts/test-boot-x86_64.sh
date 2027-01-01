@@ -3190,8 +3190,6 @@ scan caps ram:j.xml
 fonts boot:README
 fonts boot:fonts/Sysfont.otf
 fonts boot:fonts/NotoSans-Regular.ttf
-fonts list
-fonts check
 sound map ritam 1
 wifi
 jpeg test
@@ -3209,9 +3207,6 @@ expect "^FONTS: boot:README: not a TrueType or OpenType font"
 expect "^boot:fonts/Sysfont.otf: Sysfont"
 expect "^boot:fonts/NotoSans-Regular.ttf: Noto Sans Regular"
 expect "^  Has every Serbian letter, Latin and Cyrillic."
-expect "^  Neo Press Serif    Regular, Bold, Italic, Bold italic"
-expect "^  Noto Sans          Bold italic"
-expect "^FONTS: 13 families lack a face"
 expect "^  Ritam 8 *───> 1"
 expect "^Wi-Fi adapters:"
 expect "^Airplane mode: off"
@@ -3950,6 +3945,24 @@ expect "^dh0:old/amiga: "
 expect "^  Ima \*\*jako\*\*."
 expect "^FILTERS: RTF off"
 expect "^docx+ odt+ .*rtf+"
+rm -r "$old"
+
+# Step 1686 (round 120): the fonts' real faces; one of the user's own.
+fresh_disk
+old=$(mktemp -d)
+mkdir -p "$old/Fonts"
+cp system/fonts/NeoPressMono-Regular.ttf "$old/Fonts/Moj Font.ttf"
+cp system/fonts/NeoPressMono-Bold.ttf "$old/Fonts/MojFont-Bold.ttf"
+tar --format=ustar --owner=0 --group=0 --numeric-owner -rf "$rwdisk" -C "$old" Fonts
+truncate -s 32M "$rwdisk"
+input='fonts list\rfonts check\rendcli\r'
+boot "neo.shell"
+input=""
+[ "$status" -eq 33 ] || fail "FONTS LIST: exit status $status, expected 33"
+expect "^  Neo Press Serif    Regular, Bold, Italic, Bold italic"
+expect "^  Noto Sans          Bold italic"
+expect "^FONTS: 14 families lack a face"
+expect "^  Moj Font           Regular, Bold$"
 rm -r "$old"
 
 # Steps 1560 and 1563 (round 104): the suitcase. A stick with a small

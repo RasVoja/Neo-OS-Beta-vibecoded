@@ -21,6 +21,7 @@
 mod tests;
 
 pub mod draw;
+pub mod screen;
 
 pub const ALIAS: &str = "diskfont.library";
 pub const VERSION: &str = "0.2";

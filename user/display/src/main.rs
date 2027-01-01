@@ -68,6 +68,28 @@ const FRAMEBUFFER: Handle = 0;
 const CONTROL: Handle = 1;
 const CLOCK: Handle = 2;
 const FOCUS: Handle = 3;
+/// The boot volume, for the letters: after the card's registers, when the
+/// service has those (step 1683).
+const BOOT: [Handle; 2] = [5, 4];
+/// The font of the desk (`neo_gfx::smooth::FONTS`) and its size in points.
+static LETTERS: (AtomicU64, AtomicU64) = (AtomicU64::new(1), AtomicU64::new(10));
+/// Looks that keep their own pixel letters: Workbench, GEOS, Spectrum,
+/// SymbOS, Retro Window, GEM, MiNT and First Desk.
+const PIXEL_LOOKS: [u64; 8] = [10, 13, SPECTRUM_LOOK, 15, 18, 21, 22, FIRST_DESK_LOOK];
+fn smooth_wanted() -> bool {
+    LETTERS.0.load(Ordering::Relaxed) != 0 && !PIXEL_LOOKS.contains(&LOOK.load(Ordering::Relaxed))
+}
+/// Reads the chosen font; without it the desk writes in the 8x16 one.
+fn take_letters() {
+    let k = if smooth_wanted() { LETTERS.0.load(Ordering::Relaxed) as usize } else { 0 };
+    // 96 dots an inch, in quarters of a pixel.
+    let size = (LETTERS.1.load(Ordering::Relaxed) as u32 * 16).div_ceil(3);
+    let file = neo_gfx::smooth::FONTS.get(k).map_or("", |f| f.1);
+    neo_gfx::set_smooth(None);
+    if !file.is_empty() {
+        let _ = BOOT.iter().any(|dir| neo_gfx::smooth::start(*dir, file, size, false));
+    }
+}
 #[cfg(target_arch = "x86_64")]
 const DISPI: Handle = 4;
 /// The message that ends the service.
@@ -391,7 +413,7 @@ static EYE: AtomicU64 = AtomicU64::new(0);
 fn eye_now() -> u64 {
     let e = EYE.load(Ordering::Relaxed);
     let kind = if e & 0x100 == 0 { e } else { 0 };
-    kind | (neo_gfx::readable_font() as u64) << 8
+    kind | (neo_gfx::readable_font() as u64) << 8 | (smooth_wanted() as u64) << 9
 }
 /// The filter of the whole screen, 0 none.
 fn screen_eye() -> u8 {
@@ -1341,9 +1363,9 @@ fn halo_of(ink: u32) -> u32 {
 /// Inspired by: the outlined icon labels of the Amiga Workbench 3.5
 /// (1999) and of Windows' desktop (Windows XP, 2001).
 fn icon_label(s: &Screen, (x, y): (i32, i32), t: &str, lit: bool) {
-    let n = t.chars().count() as i32;
+    let n = neo_gfx::text_width(t, 1);
     if lit {
-        soft_box(s, (x - 4, y - 1, n * 8 + 8, 16), pal().accent, pal().accent, 7);
+        soft_box(s, (x - 4, y - 1, n + 8, 16), pal().accent, pal().accent, 7);
         s.text(x, y, t, 1, pal().page);
         return;
     }
@@ -2359,11 +2381,11 @@ fn draw_overview(s: &Screen, windows: &[Option<Window>]) {
         }
         let name = lang::pick_joined(task_name(&w));
         let shown = cut(name.as_str(), (cw / 8).max(1) as usize);
-        let nx = x + (cw - shown.chars().count() as i32 * 8) / 2;
+        let nx = x + (cw - neo_gfx::text_width(shown, 1)) / 2;
         // The name right under its picture.
         let ny = (ty + th + 6).min(y + ch - 18);
         if lit {
-            s.rect(nx - 4, ny - 1, shown.chars().count() as i32 * 8 + 8, 18, pal().accent);
+            s.rect(nx - 4, ny - 1, neo_gfx::text_width(shown, 1) + 8, 18, pal().accent);
         }
         s.text(nx, ny, shown, 1, pal().page);
     }
@@ -3465,7 +3487,7 @@ impl Calc {
             }
             None => number(self.shown as u64, &mut buf),
         };
-        let width = 8 * text.chars().count() as i32;
+        let width = neo_gfx::text_width(text, 1);
         s.text(dx + dw - 6 - width, dy + 3, text, 1, if self.error.is_some() { pal().amber } else { pal().ink });
         for (row, keys) in KEYS.iter().enumerate() {
             for (col, &k) in keys.iter().enumerate() {
@@ -3661,7 +3683,7 @@ fn meter(s: &Screen) {
     s.text(mx_at() + 10, my_at() + 118, lang::pick("Procesi", "Proc.").as_str(), 1, pal().muted);
     let t = THREADS.load(Ordering::Relaxed);
     let n = number(t, &mut d);
-    s.text(mx_at() + MW - 10 - 8 * n.len() as i32, my_at() + 118, n, 1, pal().ink);
+    s.text(mx_at() + MW - 10 - neo_gfx::text_width(n, 1), my_at() + 118, n, 1, pal().ink);
     // Step 579b: the processor's draw in watts between the label and the
     // count, where the counter answers ("18 W").
     let mw = ENERGY_MW.load(Ordering::Relaxed);
@@ -3671,7 +3693,7 @@ fn meter(s: &Screen) {
         wt.push(number((mw + 500) / 1000, &mut e));
         wt.push(" W");
         s.text(
-            mx_at() + MW - 26 - 8 * (n.len() + wt.as_str().len()) as i32,
+            mx_at() + MW - 26 - neo_gfx::text_width(n, 1) - neo_gfx::text_width(wt.as_str(), 1),
             my_at() + 118,
             wt.as_str(),
             1,
@@ -3708,7 +3730,7 @@ fn small_gauge(s: &Screen, y: i32, label: &str, used: u64, all: u64) {
         t.push(" MB");
     }
     let text = cut(t.as_str(), 12);
-    s.text(mx_at() + MW - 10 - 8 * text.chars().count() as i32, y, text, 1, pal().ink);
+    s.text(mx_at() + MW - 10 - neo_gfx::text_width(text, 1), y, text, 1, pal().ink);
     let (bx, by, bw) = (mx_at() + 10, y + 15, MW - 20);
     s.rect(bx, by, bw, 2, pal().page);
     if all > 0 {
@@ -3919,7 +3941,7 @@ fn goodbye(s: &Screen) {
         (_, true) => ("Дијани је жао што одлазиш", "Dijana is sad to see you go"),
     };
     let line = |text: &str, y: i32, scale: i32, c: u32| {
-        let tw = text.chars().count() as i32 * 8 * scale;
+        let tw = neo_gfx::text_width(text, scale);
         s.text((w - tw) / 2, y, text, scale, c);
     };
     line(sr, py + 190, 2, pal().ink);
@@ -4021,7 +4043,7 @@ fn lock_screen(s: &Screen, time: (i32, i32, i32)) {
     t[4] = b'0' + (time.1 % 10) as u8;
     let clock = core::str::from_utf8(&t).unwrap_or("--:--");
     let line = |text: &str, y: i32, scale: i32, c: u32| {
-        let tw = text.chars().count() as i32 * 8 * scale;
+        let tw = neo_gfx::text_width(text, scale);
         s.text((w - tw) / 2, y, text, scale, c);
     };
     let top = (h / 2 - 220).max(20);
@@ -4456,16 +4478,16 @@ fn menu_w() -> i32 {
     let longest = (0..MENU_ITEMS.len())
         .map(|i| {
             let (sr, en) = (menu_word(i, MENU_ITEMS[i].0), MENU_ITEMS[i].1);
-            let a = sr.as_str().chars().count();
+            let (a, b) = (neo_gfx::text_width(sr.as_str(), 1), neo_gfx::text_width(en, 1));
             if both {
-                a + 3 + en.chars().count()
+                a + neo_gfx::text_width(" · ", 1) + b
             } else {
-                a.max(en.chars().count())
+                a.max(b)
             }
         })
         .max()
-        .unwrap_or(0) as i32;
-    (longest * 8 + 34).max(300).min(desk_w() - 8)
+        .unwrap_or(0);
+    (longest + 34).max(300).min(desk_w() - 8)
 }
 static MENU_OPEN: core::sync::atomic::AtomicBool = core::sync::atomic::AtomicBool::new(false);
 
@@ -5258,10 +5280,10 @@ fn mrow_words(r: MRow) -> (lang::Txt, lang::Txt) {
 }
 
 /// How many characters a pair takes in the language shown.
-fn pair_len(sr: &str, en: &str) -> usize {
-    let (a, b) = (sr.chars().count(), en.chars().count());
+fn pair_len(sr: &str, en: &str) -> i32 {
+    let (a, b) = (neo_gfx::text_width(sr, 1), neo_gfx::text_width(en, 1));
     if lang::get() == lang::BOTH {
-        a + 3 + b
+        a + neo_gfx::text_width(" · ", 1) + b
     } else if lang::one(sr, en).is_some_and(|t| t.as_str() == en) {
         b
     } else {
@@ -5278,11 +5300,11 @@ fn mbar_menu_w(t: usize) -> i32 {
         .iter()
         .map(|r| {
             let (sr, en) = mrow_words(*r);
-            pair_len(sr.as_str(), en.as_str()) + if matches!(r, MRow::Act(MAct::Sub(_), _)) { 3 } else { 0 }
+            pair_len(sr.as_str(), en.as_str()) + if matches!(r, MRow::Act(MAct::Sub(_), _)) { 24 } else { 0 }
         })
         .max()
-        .unwrap_or(0) as i32;
-    (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() - 16)
+        .unwrap_or(0);
+    (longest + 24).max(MBAR_MENU_W).min(desk_w() - 16)
 }
 
 /// A long menu in columns (the Tools menu passed the screen's bottom on
@@ -5317,7 +5339,7 @@ fn desk_top() -> i32 {
 fn mbar_title_x(t: usize) -> (i32, i32) {
     let mut x = 8;
     for (k, ((sr, en), _, _)) in MBAR.iter().enumerate() {
-        let w = lang::pick_one(sr, en).as_str().chars().count() as i32 * 8 + 20;
+        let w = neo_gfx::text_width(lang::pick_one(sr, en).as_str(), 1) + 20;
         if k == t {
             return (x, w);
         }
@@ -5360,8 +5382,8 @@ fn mbar_sub_at(t: usize, k: usize) -> Rect {
             pair_len(sr.as_str(), en.as_str())
         })
         .max()
-        .unwrap_or(0) as i32;
-    let w = (longest * 8 + 24).max(MBAR_MENU_W).min(desk_w() - 16);
+        .unwrap_or(0);
+    let w = (longest + 24).max(MBAR_MENU_W).min(desk_w() - 16);
     let h = ITEM_H * n + 8;
     let (_, cw, _, _) = mbar_layout(t);
     let (cx, cy) = mbar_group_row(t, k).unwrap_or((0, MBAR_H));
@@ -5438,23 +5460,24 @@ fn draw_mrow(s: &Screen, r: MRow, (ix, iy): (i32, i32), cw: i32, lit: bool) {
     if group {
         s.text(ix + cw - 18, iy + 5, "›", 1, ink);
     }
-    let room = ((cw - if group { 40 } else { 16 }) / 8).max(4) as usize;
-    let sr = cut(sr.as_str(), room);
+    let room = (cw - if group { 40 } else { 16 }).max(32);
+    let sr = neo_gfx::text_fit(sr.as_str(), 1, room);
     let en = en.as_str();
-    if lang::get() == lang::BOTH && sr.chars().count() + 3 + en.chars().count() > room {
+    let gap = neo_gfx::text_width(" · ", 1);
+    if lang::get() == lang::BOTH && neo_gfx::text_width(sr, 1) + gap + neo_gfx::text_width(en, 1) > room {
         // Both languages in a narrow column ran into the next column
         // (Prikaz on 800x600, 24 December 2026): the English part
         // gets what is left, or the line stays Serbian.
-        let left = room.saturating_sub(sr.chars().count() + 3);
-        if left >= 6 {
+        let left = room - neo_gfx::text_width(sr, 1) - gap;
+        if left >= 48 {
             let after = s.text(x0, iy + 5, sr, 1, ink);
             let after = s.text(after, iy + 5, " · ", 1, muted);
-            s.text(after, iy + 5, cut(en, left), 1, muted);
+            s.text(after, iy + 5, neo_gfx::text_fit(en, 1, left), 1, muted);
         } else {
             s.text(x0, iy + 5, sr, 1, ink);
         }
     } else {
-        lang::draw(s, x0, iy + 5, (sr, cut(en, room)), ink, muted);
+        lang::draw(s, x0, iy + 5, (sr, neo_gfx::text_fit(en, 1, room)), ink, muted);
     }
 }
 
@@ -5680,8 +5703,8 @@ fn menu_bar(s: &Screen, windows: &[Option<Window>]) {
         None => "Neo Boing Platinum OS",
     };
     let picked = lang::pick_joined(name);
-    let n = picked.as_str().chars().count() as i32;
-    s.text(lang_box_at().0 - 10 - n * 8, 4, picked.as_str(), 1, pal().muted);
+    let n = neo_gfx::text_width(picked.as_str(), 1);
+    s.text(lang_box_at().0 - 10 - n, 4, picked.as_str(), 1, pal().muted);
     draw_lang_box(s);
     if open == 0 {
         return;
@@ -5827,6 +5850,19 @@ const HUB_CTLS: [&[Ctl]; 9] = [
             "menu set deskicons off",
         ),
         // Step 430a: the see-through Bar and menu bar.
+        // Step 1683: the letters of the whole system.
+        Ctl::Drop(
+            ("Slova", "Letters"),
+            &[("Noto Sans", "Noto Sans"), ("PT Sans", "PT Sans"), ("Inter", "Inter"), ("Neo 8x16", "Neo 8x16")],
+            89,
+            &["fonts system \"Noto Sans\"", "fonts system \"PT Sans\"", "fonts system Inter", "fonts system off"],
+        ),
+        Ctl::Drop(
+            ("Veličina slova", "Size of the letters"),
+            &[("9", "9"), ("10", "10"), ("11", "11"), ("12", "12")],
+            90,
+            &["fonts system 9", "fonts system 10", "fonts system 11", "fonts system 12"],
+        ),
         // Step 617 (K40): the button sets of programs built with Neo Kit.
         Ctl::Drop(
             ("Dugmad u programima", "Buttons in programs"),
@@ -6425,6 +6461,8 @@ fn prefs_now(id: u8) -> Option<u64> {
         84 | 85 => Some(QUILL.load(Ordering::Relaxed) >> (id - 60) & 1),
         86 | 87 => Some(QUILL.load(Ordering::Relaxed) >> ((id - 86) * 2 + 26) & 3),
         88 => Some(QUILL.load(Ordering::Relaxed) >> 30 & 7),
+        89 => Some((LETTERS.0.load(Ordering::Relaxed) + 3) % 4),
+        90 => Some(LETTERS.1.load(Ordering::Relaxed) - 9),
         83 => Some(QUILL.load(Ordering::Relaxed) >> 20 & 1),
         82 => Some(QUILL.load(Ordering::Relaxed) >> 16 & 3),
         81 => Some(QUILL.load(Ordering::Relaxed) >> 12 & 1),
@@ -6457,6 +6495,10 @@ fn menu_setting(key: u64, v: u64) {
         20 => ARENA22.store(v, Ordering::Relaxed),
         25 => GAME_MIX.store(v, Ordering::Relaxed),
         21 => QUILL.store(v, Ordering::Relaxed),
+        26 => {
+            LETTERS.0.store(v & 0xFF, Ordering::Relaxed);
+            LETTERS.1.store((v >> 8).clamp(9, 12), Ordering::Relaxed);
+        }
         22 => HANDS.store(v, Ordering::Relaxed),
         23 => MUSIC_QUALITY.store(v.min(2), Ordering::Relaxed),
         24 => HOURS12.store(v != 0, Ordering::Relaxed),
@@ -6662,7 +6704,7 @@ fn prefs_ctl_x(c: &Ctl, right: i32) -> (i32, i32) {
     (right - w, w)
 }
 fn choice_w((sr, en): Pair) -> i32 {
-    lang::pick_one(sr, en).as_str().chars().count() as i32 * 8 + 16
+    neo_gfx::text_width(lang::pick_one(sr, en).as_str(), 1) + 16
 }
 /// The Back button of a hub.
 fn prefs_back_at() -> Rect {
@@ -6712,17 +6754,17 @@ fn prefs_window(s: &Screen) {
             s.frame(tx + 6, ty + 4, tw - 12, th - 8, pal().line);
             hub_icon(s, k, (tx + tw / 2, ty + th / 2 - 12));
             let name = lang::pick_one(sr, en);
-            let n = name.as_str().chars().count() as i32;
+            let n = neo_gfx::text_width(name.as_str(), 1);
             s.text(
-                tx + (tw - n * 8) / 2,
+                tx + (tw - n) / 2,
                 ty + th - if lang::get() == lang::BOTH { 42 } else { 30 },
                 name.as_str(),
                 1,
                 pal().ink,
             );
             if lang::get() == lang::BOTH {
-                let m = en.chars().count() as i32;
-                s.text(tx + (tw - m * 8) / 2, ty + th - 25, en, 1, pal().muted);
+                let m = neo_gfx::text_width(en, 1);
+                s.text(tx + (tw - m) / 2, ty + th - 25, en, 1, pal().muted);
             }
         }
         return;
@@ -6844,8 +6886,8 @@ fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
             h / 2,
         );
         let t = lang::pick_one(sr, en);
-        let n = t.as_str().chars().count() as i32;
-        s.text(x + (w - n * 8) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
+        let n = neo_gfx::text_width(t.as_str(), 1);
+        s.text(x + (w - n) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
         return;
     }
     s.rect(x, y, w, h, if lit { pal().accent } else { pal().window });
@@ -6860,8 +6902,8 @@ fn button(s: &Screen, (x, y, w, h): Rect, (sr, en): Pair, lit: bool) {
     let edge = if neon() { NEON_COLOURS[if lit { 0 } else { 1 }] } else { pal().line };
     s.frame(x, y, w, h, edge);
     let t = lang::pick_one(sr, en);
-    let n = t.as_str().chars().count() as i32;
-    s.text(x + (w - n * 8) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
+    let n = neo_gfx::text_width(t.as_str(), 1);
+    s.text(x + (w - n) / 2, y + (h - 12) / 2, t.as_str(), 1, if lit { pal().page } else { pal().ink });
 }
 
 fn draw_switch(s: &Screen, (x, y): (i32, i32), on: bool) {
@@ -6913,8 +6955,8 @@ fn draw_ctl(s: &Screen, c: &Ctl, y: i32, right: i32) {
                     s.rect(bx, y + 8, 1, 12, pal().line);
                 }
                 let t = lang::pick_one(o.0, o.1);
-                let n = t.as_str().chars().count() as i32;
-                s.text(bx + (bw - n * 8) / 2, y + 8, t.as_str(), 1, if lit { pal().page } else { pal().ink });
+                let n = neo_gfx::text_width(t.as_str(), 1);
+                s.text(bx + (bw - n) / 2, y + 8, t.as_str(), 1, if lit { pal().page } else { pal().ink });
                 bx += bw - 1;
             }
         }
@@ -6960,11 +7002,11 @@ fn draw_ctl(s: &Screen, c: &Ctl, y: i32, right: i32) {
 fn draw_pair_cut(s: &Screen, (x, y): (i32, i32), (sr, en): Pair, room: usize) {
     if lang::get() == lang::BOTH {
         let sr = cut(sr, room);
-        let left = room.saturating_sub(sr.chars().count() + 3);
+        let left = room as i32 * 8 - neo_gfx::text_width(sr, 1) - neo_gfx::text_width(" · ", 1);
         let after = s.text(x, y, sr, 1, pal().ink);
-        if left >= 5 {
+        if left >= 40 {
             let after = s.text(after, y, " · ", 1, pal().muted);
-            s.text(after, y, cut(en, left), 1, pal().muted);
+            s.text(after, y, neo_gfx::text_fit(en, 1, left), 1, pal().muted);
         }
     } else {
         let t = lang::pick_one(sr, en);
@@ -7859,8 +7901,11 @@ fn bar(s: &Screen, (h, m, _): (i32, i32, i32), windows: &[Option<Window>]) {
         (true, b'0') => &digits[1..],
         _ => &digits[..],
     };
-    let x = desk_w() - if twelve { 2 + shown.len() as i32 * 8 } else { 56 };
-    s.text(x, desk_h() - 28, core::str::from_utf8(shown).unwrap_or(""), 1, pal().ink);
+    let shown = core::str::from_utf8(shown).unwrap_or("");
+    let wide = neo_gfx::text_width(shown, 1);
+    // Where the 8x16 digits stood, in the middle of their room.
+    let (x, room) = if twelve { (2 + shown.len() as i32 * 8, shown.len() as i32 * 8) } else { (56, 40) };
+    s.text(desk_w() - x + (room - wide) / 2, desk_h() - 28, shown, 1, pal().ink);
     let (x, y, w, bh) = look_box_at();
     soft_box(s, (x, y, w, bh), pal().page, pal().line, BAR_R);
     for (k, c) in look_swatch(next_look()).iter().enumerate() {
@@ -8133,8 +8178,8 @@ fn draw_desk_things(s: &Screen, lit: Option<usize>) {
                 lang::pick_one(sr, en)
             }
         };
-        let n = t.as_str().chars().count() as i32;
-        let tx = x + (w - n * 8) / 2;
+        let n = neo_gfx::text_width(t.as_str(), 1);
+        let tx = x + (w - n) / 2;
         icon_label(s, (tx, by + size + 2), t.as_str(), on);
     }
 }
@@ -8168,7 +8213,7 @@ fn draw_icons(s: &Screen, windows: &[Option<Window>], lit: Option<u32>) {
         }
         let name = task_name(&w);
         let cut = name.char_indices().nth(9).map_or(name.len(), |(k, _)| k);
-        let tx = x + (iw - name[..cut].chars().count() as i32 * 8) / 2;
+        let tx = x + (iw - neo_gfx::text_width(&name[..cut], 1)) / 2;
         icon_label(s, (tx, by + side + 4), &name[..cut], on);
     }
 }
@@ -8260,8 +8305,8 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
                 s.put(x + c, y + r, pal().ink);
             }
         }
-        let n = title.chars().count() as i32;
-        s.rect(x + 6, y + 4, n * 8 + 8, TITLE_H - 8, pal().page);
+        let n = neo_gfx::text_width(title, 1);
+        s.rect(x + 6, y + 4, n + 8, TITLE_H - 8, pal().page);
     }
     if pal().rulers {
         // Press Desk (step 324): a ruler under the title, one mark a
@@ -8287,8 +8332,8 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         for k in 0..4 {
             s.rect(x + 4, y + 5 + 3 * k, w - 8, 1, pal().ink);
         }
-        let n = title.chars().count() as i32;
-        s.rect(x + 6, y + 3, n * 8 + 8, TITLE_H - 6, pal().page);
+        let n = neo_gfx::text_width(title, 1);
+        s.rect(x + 6, y + 3, n + 8, TITLE_H - 6, pal().page);
     }
     if first_desk() {
         // First Desk (step 1012): seven thin black stripes across the title
@@ -8297,9 +8342,9 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
         for k in 0..7 {
             s.rect(x + 3, y + 4 + 3 * k, w - 6, 1, pal().ink);
         }
-        let n = title.chars().count() as i32;
-        let tx = x + (w - n * 8) / 2;
-        s.rect(tx - 6, y + 2, n * 8 + 12, TITLE_H - 4, pal().page);
+        let n = neo_gfx::text_width(title, 1);
+        let tx = x + (w - n) / 2;
+        s.rect(tx - 6, y + 2, n + 12, TITLE_H - 4, pal().page);
         s.rect(x + 6, y + 2, 20, TITLE_H - 4, pal().page);
         s.rect(x + min_dot(w).0 - 10, y + 2, w - min_dot(w).0 + 4, TITLE_H - 4, pal().page);
     }
@@ -8397,8 +8442,8 @@ fn frame(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32), title: &str) {
     max_box(s, (x + zoom_dot(w).0, y + zoom_dot(w).1));
     if first_desk() {
         // The name in the middle of the stripes.
-        let n = title.chars().count() as i32;
-        s.text(x + (w - n * 8) / 2, y + 6, title, 1, pal().title_ink);
+        let n = neo_gfx::text_width(title, 1);
+        s.text(x + (w - n) / 2, y + 6, title, 1, pal().title_ink);
     } else {
         s.text(x + 10, y + 6, title, 1, pal().title_ink);
     }
@@ -8688,7 +8733,7 @@ fn reaper_page(s: &Screen, (x, y): (i32, i32), (w, wh): (i32, i32)) {
 
 /// Text cut to `n` letters, for the narrow rows.
 fn cut(t: &str, n: usize) -> &str {
-    t.char_indices().nth(n).map_or(t, |(i, _)| &t[..i])
+    neo_gfx::text_fit(t, 1, n as i32 * 8)
 }
 
 /// The Rečnik (step 597): the word of the day large, its meaning, then
@@ -10538,8 +10583,8 @@ impl Dijana {
                     }
                 }
             }
-            let widest = lines[..n].iter().map(|(l, _)| l.chars().count() as i32).max().unwrap_or(0);
-            let bw = (widest * 8 + 20).clamp(140, mw);
+            let widest = lines[..n].iter().map(|(l, _)| neo_gfx::text_width(l, 1)).max().unwrap_or(0);
+            let bw = (widest + 20).clamp(140, mw);
             let body = n as i32 * BUBBLE_LINE_H + 12;
             let (bx, by) = (mx + mw - bw, my + mh - body - 12);
             s.rect(bx, by, bw, body, pal().page);
@@ -11169,8 +11214,12 @@ impl Desk {
 
     /// `set_look`; `quiet` (a preview) leaves out greetings and firsts.
     fn set_look_as(&mut self, look: u64, quiet: bool) -> bool {
+        let smooth = smooth_wanted();
         if LOOK.swap(look, Ordering::Relaxed) == look {
             return false;
+        }
+        if smooth_wanted() != smooth {
+            take_letters();
         }
         // Ја волим Србију: everything in Cyrillic, and back when it goes.
         lang::force_cyrillic(look == SRBIJA_LOOK);
@@ -12407,6 +12456,7 @@ fn neo_main() -> i64 {
     let mut screen = unsafe { Screen::new(back as *mut u32, desk_w(), desk_h()) };
     // The wallpaper's picture, as large (without it the wallpaper is drawn
     // every time).
+    take_letters();
     WALL.store(picture_memory(desk_w(), desk_h()), Ordering::Relaxed);
     paint_wall();
     let mut out = Compositor {
@@ -14380,6 +14430,14 @@ fn neo_main() -> i64 {
                         add(mbar_area());
                         menu_setting(m.a0, m.a1);
                         add(mbar_area());
+                        if m.a0 == 26 {
+                            // Everything is drawn again in the new letters.
+                            take_letters();
+                            paint_wall();
+                            desk.restyle();
+                            desk.tell_contrast();
+                            add(full_at());
+                        }
                         if m.a0 == 13 {
                             add(bar_area_at());
                             add(mbar_area());

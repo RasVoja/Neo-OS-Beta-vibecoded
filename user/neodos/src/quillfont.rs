@@ -11,6 +11,7 @@
 
 use crate::Shell;
 use neo_font::draw::{Cut, Face as Outline, Shape};
+use neo_font::screen::Shelf;
 use neo_gfx::{contrast, Canvas};
 use neo_page::sheet::{Face, Types};
 use neo_rt::lang::Txt;
@@ -98,13 +99,6 @@ const KNOWN: usize = 0x500;
 const GLYPHS: usize = 4096;
 const INK_ROOM: usize = 5 << 20;
 
-#[derive(Clone, Copy)]
-struct Kept {
-    key: u64,
-    at: u32,
-    shape: Shape,
-}
-
 struct Store {
     n: usize,
     name: [Txt; MOST],
@@ -119,10 +113,7 @@ struct Store {
     cuts: usize,
     looks: [u8; FACES],
     cut: [[u8; 4]; MOST],
-    glyphs: Option<&'static mut [Kept]>,
-    ink: Option<&'static mut [u8]>,
-    used: usize,
-    count: usize,
+    shelf: Option<Shelf>,
     shell: Option<&'static Shell>,
 }
 
@@ -137,10 +128,7 @@ static mut STORE: Store = Store {
     cuts: 0,
     looks: [0; FACES],
     cut: [[0; 4]; MOST],
-    glyphs: None,
-    ink: None,
-    used: 0,
-    count: 0,
+    shelf: None,
     shell: None,
 };
 
@@ -433,46 +421,12 @@ pub fn beside(folder: &str, file: &str) -> Txt {
 
 /// The picture of a letter, drawn the first time it is needed.
 fn picture(font: usize, glyph: u16, cut: Cut) -> Option<(Shape, &'static [u8])> {
+    let face = outline(font)?;
     let s = store();
-    if s.glyphs.is_none() {
-        let m = memory(GLYPHS * core::mem::size_of::<Kept>())?;
-        // Safe: page aligned and long enough; zeroes are an empty `Kept`.
-        s.glyphs = Some(unsafe { core::slice::from_raw_parts_mut(m.as_mut_ptr() as *mut Kept, GLYPHS) });
-        s.ink = Some(memory(INK_ROOM)?);
+    if s.shelf.is_none() {
+        s.shelf = Shelf::new(memory(INK_ROOM)?, GLYPHS, 2 << 20);
     }
-    let (table, ink) = (s.glyphs.as_mut()?, s.ink.as_mut()?);
-    let key = 1u64 << 63
-        | glyph as u64
-        | (font as u64) << 16
-        | (cut.bold as u64) << 24
-        | (cut.slant as u64) << 25
-        | (cut.part as u64) << 26
-        | (cut.size as u64 & 0xFFFF_FFFF) << 28;
-    let mut at = (key.wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 52) as usize % GLYPHS;
-    while table[at].key != 0 {
-        if table[at].key == key {
-            let k = table[at];
-            let n = (k.shape.w * k.shape.h) as usize;
-            return Some((k.shape, &ink[k.at as usize..k.at as usize + n]));
-        }
-        at = (at + 1) % GLYPHS;
-    }
-    // Scratch for the shape at the end of the room, four bytes a cell.
-    const ROOM: usize = 2 << 20;
-    if s.count >= GLYPHS * 3 / 4 || s.used + (ROOM / 4) > INK_ROOM - ROOM {
-        table.iter_mut().for_each(|k| k.key = 0);
-        (s.used, s.count) = (0, 0);
-        at = (key.wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 52) as usize % GLYPHS;
-    }
-    let (ink, room) = ink.split_at_mut(INK_ROOM - ROOM);
-    // Safe: page aligned (the room is whole megabytes from a page's start).
-    let room = unsafe { core::slice::from_raw_parts_mut(room.as_mut_ptr() as *mut i32, ROOM / 4) };
-    let shape = outline(font)?.draw(glyph, cut, room, &mut ink[s.used..])?;
-    let n = (shape.w * shape.h) as usize;
-    table[at] = Kept { key, at: s.used as u32, shape };
-    s.count += 1;
-    s.used += n;
-    Some((shape, &ink[s.used - n..s.used]))
+    s.shelf.as_mut()?.get(face, font as u8, glyph, cut)
 }
 
 /// Draws one letter: `x4` is a quarter of a pixel, `y` the line it stands
@@ -484,33 +438,10 @@ pub fn letter(c: &Canvas, f: &Face, ch: char, x4: i32, y: i32, size: u32, color:
     }
     let (font, glyph) = find(f, ch);
     let (bold, slant) = lacks(f, font);
-    let cut = Cut { size, bold, slant, part: (x4 & 3) as u8 };
+    let cut = Cut { size, bold, slant, part: (x4 & 3) as u8, fit: false };
     let Some((s, ink)) = picture(font, glyph, cut) else { return };
     let (x, y) = ((x4 >> 2) + s.x, y - s.y);
-    let color = contrast::ink(color);
-    let (cr, cg, cb) = (color >> 16 & 255, color >> 8 & 255, color & 255);
-    let (x0, y0, x1, y1) = c.clip();
-    if x >= x1 || x + s.w <= x0 {
-        return;
-    }
-    for yy in y.max(y0)..(y + s.h).min(y1) {
-        let row = &ink[((yy - y) * s.w) as usize..][..s.w as usize];
-        for (k, &a) in row.iter().enumerate() {
-            let xx = x + k as i32;
-            match a {
-                0 => {}
-                255 => c.put(xx, yy, color),
-                a if xx >= x0 && xx < x1 => {
-                    let b = c.get(xx, yy);
-                    let a = a as u32 + (a as u32 >> 7);
-                    let mix = |new: u32, old: u32| (new * a + old * (256 - a)) >> 8;
-                    let rgb = mix(cr, b >> 16 & 255) << 16 | mix(cg, b >> 8 & 255) << 8 | mix(cb, b & 255);
-                    c.put(xx, yy, rgb);
-                }
-                _ => {}
-            }
-        }
-    }
+    c.ink(x, y, s.w, ink, contrast::ink(color));
 }
 
 /// How wide a line is, in pixels.

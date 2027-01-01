@@ -5098,6 +5098,7 @@ fn set_var(arg: &str) {
     ambient::apply_env(name, text);
     gramwin::apply_env(name, text);
     hifi::apply_env(name, text);
+    fonts::apply_env(name, text);
     // Steps 1468 and 1473: the desk's moments and clicks.
     soundfont::apply_env(name, text);
     // Round 44: the night light, the zoom lens and the CRT come back.
@@ -8242,6 +8243,8 @@ fn startup(arg: &str) {
 
 #[no_mangle]
 fn neo_main() -> i64 {
+    // Step 1683: the letters in this program's windows.
+    neo_gfx::on_smooth(|on| neo_gfx::smooth::cells(0, on));
     neo_rt::keep_version!();
     println!("Neo DOS 0.7. Type HELP for the commands.");
     let mut shell = Shell { current: 0, stopped: [0; 32], stopped_len: 0, reaper_quiet: false };

@@ -16,7 +16,7 @@ use crate::quillfont;
 use crate::{tr, Shell};
 use core::fmt::Write;
 use neo_gfx::ctxmenu::Colors;
-use neo_gfx::{Canvas, Event, Window};
+use neo_gfx::{smooth, Canvas, Event, Window};
 use neo_page::sheet::Face;
 use neo_rt::lang::Txt;
 use neo_rt::println;
@@ -29,6 +29,9 @@ pub fn command(shell: &Shell, arg: &str) {
     let is = |a: &str, b: &str| file.eq_ignore_ascii_case(a) || file.eq_ignore_ascii_case(b);
     if is("list", "spisak") || is("list family", "list families") || is("check", "provera") {
         return list(shell, is("check", "provera"));
+    }
+    if let Some(rest) = after_system(file) {
+        return system(rest);
     }
     let Some(buf) = crate::printing::block(1, 4 << 20) else {
         println!("{}", tr("Nema memorije.", "No memory."));
@@ -96,6 +99,63 @@ pub fn command(shell: &Shell, arg: &str) {
     }
 }
 
+/// What follows `SYSTEM` (`SISTEM`), or `None`.
+fn after_system(arg: &str) -> Option<&str> {
+    let word = arg.split(' ').next()?;
+    ["system", "sistem"].iter().any(|w| word.eq_ignore_ascii_case(w)).then(|| arg[word.len()..].trim())
+}
+
+/// The system's letters now: the font's number in `smooth::FONTS`, points.
+fn letters() -> (usize, u32) {
+    let t = crate::var_value(b"sysfont").and_then(|v| core::str::from_utf8(v).ok()).unwrap_or("");
+    smooth::parse(t).unwrap_or((1, 10))
+}
+
+/// Tells the desk which letters to write in (from SETENV, so at start too).
+pub fn apply_env(name: &str, _text: &str) {
+    if name.eq_ignore_ascii_case("sysfont") {
+        let (k, size) = letters();
+        neo_rt::tell_desk(neo_rt::MENU_PREFS, 26, k as u64 | (size as u64) << 8);
+    }
+}
+
+/// `FONTS SYSTEM ["Noto Sans"|"PT Sans"|Inter|OFF] [9..12]` (step 1683).
+fn system(arg: &str) {
+    let (now, size) = letters();
+    let mut t = Txt::new();
+    if let Ok(n) = arg.parse::<u32>() {
+        let _ = write!(t, "{} {}", smooth::FONTS[now.max(1)].0, n);
+    } else if !arg.is_empty() {
+        t.push(arg.get(..40).unwrap_or(arg));
+        // A font without a size keeps the size.
+        if !arg.rsplit(' ').next().is_some_and(|w| w.parse::<u32>().is_ok()) {
+            let _ = write!(t, " {}", size);
+        }
+    }
+    if !arg.is_empty() {
+        let Some((k, size)) = smooth::parse(t.as_str()) else {
+            println!(
+                "{}",
+                tr(
+                    "FONTS SYSTEM \"Noto Sans\", \"PT Sans\", Inter ili OFF, veličina 9 do 12.",
+                    "FONTS SYSTEM \"Noto Sans\", \"PT Sans\", Inter or OFF, size 9 to 12."
+                )
+            );
+            crate::scripts::set_rc(10);
+            return;
+        };
+        let mut line = Txt::new();
+        let _ = write!(line, "{} {}", if k == 0 { "off" } else { smooth::FONTS[k].0 }, size);
+        crate::looks::keep("sysfont", line.as_str());
+    }
+    let (k, size) = letters();
+    if k == 0 {
+        println!("{}", tr("Sistem piše pikselskim slovima Neo 8x16.", "The system writes in the pixel font Neo 8x16."));
+    } else {
+        println!("{} {} {}.", tr("Sistem piše fontom", "The system writes in"), smooth::FONTS[k].0, size);
+    }
+}
+
 const FACE: [(&str, &str); 4] =
     [("Obična", "Regular"), ("Masna", "Bold"), ("Kosa", "Italic"), ("Masna kosa", "Bold italic")];
 
@@ -155,11 +215,18 @@ const RH: i32 = 22;
 const LW: i32 = 196;
 const SX: i32 = 212;
 
-static MENU: [Row; 3] = [
+static MENU: [Row; 4] = [
     row("Veća slova", "Larger letters", ("+", "+"), b"+"),
     row("Manja slova", "Smaller letters", ("-", "-"), b"-").under(),
+    row("Ovim fontom piše sistem", "The system writes in this font", ("S", "S"), b"s").under(),
     row("Zatvori", "Close", ("Esc", "Esc"), b"\x1b"),
 ];
+
+/// The family's number among the fonts the system can write in.
+fn in_system(sel: usize) -> Option<usize> {
+    let name = quillfont::names()[sel].as_str();
+    smooth::FONTS.iter().position(|f| f.0 == name && !f.1.is_empty())
+}
 
 fn draw(c: &Canvas, sel: usize, px: i32) {
     let names = quillfont::names();
@@ -238,7 +305,7 @@ fn window(shell: &Shell) {
     'run: loop {
         while let Some(ev) = ctx.next_key(&win) {
             redraw = true;
-            if ctx.table(&ev, (W, H), |_, _| (&MENU, 0b111)) {
+            if ctx.table(&ev, (W, H), |_, _| (&MENU, if in_system(sel).is_some() { 0b1111 } else { 0b1011 })) {
                 continue;
             }
             match ev {
@@ -255,6 +322,14 @@ fn window(shell: &Shell) {
                 }
                 Event::Key(b'+' | b'=') => (esc, px) = (0, (px + 2).min(36)),
                 Event::Key(b'-') => (esc, px) = (0, (px - 2).max(10)),
+                Event::Key(b's' | b'S') => {
+                    esc = 0;
+                    if let Some(k) = in_system(sel) {
+                        let mut t = Txt::new();
+                        let _ = write!(t, "\"{}\"", smooth::FONTS[k].0);
+                        system(t.as_str());
+                    }
+                }
                 Event::Key(_) => esc = 0,
                 Event::Click { x, y, buttons } if buttons & 1 != 0 && (8..8 + LW).contains(&x) => {
                     let r = (y - LY - 1).div_euclid(RH);
