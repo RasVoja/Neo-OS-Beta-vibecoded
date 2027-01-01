@@ -22,6 +22,8 @@ About 268 of the 5 350 person-months of 1.0 are done (5.0 %), in 60 coding round
 
 ## Tags
 
+**What does not work, said first:** [WHAT-DOES-NOT-WORK.md](WHAT-DOES-NOT-WORK.md) (today's gaps, what can never work, what waits for upstream).
+
 **ARM / aarch64: UNTESTED, UNFIXED.** The project has no Raspberry Pi 5 or other ARM machine, so aarch64 runs only in QEMU; an intermittent boot failure is known and not fixed. ARM testers, please report as an Issue: [fortress/src/arch/aarch64/README.md](../fortress/src/arch/aarch64/README.md).
 
 Every item below and in [FEATURES.md](FEATURES.md) carries one tag: **[done]** works and is tested in CI · **[next]** being built now · **[1.0]**, **[1.1]**, **[1.2]**, **[1.3]** planned for that version of Neo Boing Platinum OS · **[later]** after 1.3, no version yet, on generic x86_64 and ARM, can enter the plan now · **[concept]** needs Neo hardware that does not exist (concept hardware). Anything that does not need Neo hardware gets the version it is planned for, [1.0] unless the roadmap says 1.1, 1.2, 1.3 or later. A build tuned for Neo hardware would only be an optimisation sub-version of the same OS, not a separate edition.
